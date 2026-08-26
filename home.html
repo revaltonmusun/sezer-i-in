@@ -27,7 +27,7 @@ width:100%;
 height:100%;
 overflow:hidden;
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial;
-background:#0b1013;
+background:#080d10;
 }
 
 #map{
@@ -35,9 +35,7 @@ position:absolute;
 inset:0;
 }
 
-/* =========================
- ÜST BAR
-========================= */
+/* ÜST */
 
 .top{
 position:absolute;
@@ -46,8 +44,9 @@ top:10px;
 left:10px;
 right:10px;
 height:55px;
-background:rgba(10,16,19,.95);
-border:1px solid #39464c;
+
+background:rgba(8,14,17,.96);
+border:1px solid #35434a;
 border-radius:16px;
 
 display:flex;
@@ -63,7 +62,7 @@ box-shadow:0 5px 25px #0009;
 .logo{
 font-size:16px;
 font-weight:800;
-letter-spacing:.4px;
+letter-spacing:.5px;
 }
 
 .live{
@@ -72,26 +71,26 @@ color:#5cff98;
 }
 
 .live.error{
-color:#ff7272;
+color:#ff6969;
 }
 
-
-/* =========================
- KATMANLAR
-========================= */
+/* KATMAN */
 
 .layers{
 position:absolute;
 z-index:3000;
+
 top:76px;
 left:10px;
+
 width:190px;
 
-background:rgba(10,16,19,.95);
-border:1px solid #39464c;
+background:rgba(8,14,17,.96);
+border:1px solid #35434a;
 border-radius:15px;
 
 padding:10px;
+
 color:white;
 
 box-shadow:0 5px 25px #0009;
@@ -110,19 +109,16 @@ display:flex;
 align-items:center;
 justify-content:space-between;
 
-border-bottom:1px solid #273238;
+border-bottom:1px solid #263238;
 
 font-size:13px;
 }
 
 .layer:last-child{
-border-bottom:0;
+border:0;
 }
 
-
-/* =========================
- SWITCH
-========================= */
+/* SWITCH */
 
 .switch{
 width:38px;
@@ -161,20 +157,15 @@ transition:.2s;
 left:19px;
 }
 
-
-/* =========================
- ARAMA
-========================= */
+/* ARAMA */
 
 .search{
 position:absolute;
-
 z-index:3000;
 
 top:76px;
 
 left:210px;
-
 right:65px;
 }
 
@@ -184,9 +175,9 @@ height:43px;
 
 border-radius:12px;
 
-border:1px solid #39464c;
+border:1px solid #35434a;
 
-background:rgba(10,16,19,.95);
+background:rgba(8,14,17,.96);
 
 color:white;
 
@@ -198,25 +189,19 @@ font-size:12px;
 }
 
 .search input::placeholder{
-color:#7e8b91;
+color:#7d8a90;
 }
 
-
-/* =========================
- SAĞ BUTONLAR
-========================= */
+/* BUTONLAR */
 
 .tools{
 position:absolute;
-
 z-index:3000;
 
 right:10px;
-
 top:128px;
 
 display:flex;
-
 flex-direction:column;
 
 gap:7px;
@@ -228,9 +213,9 @@ height:44px;
 
 border-radius:12px;
 
-border:1px solid #39464c;
+border:1px solid #35434a;
 
-background:rgba(10,16,19,.95);
+background:rgba(8,14,17,.96);
 
 color:white;
 
@@ -240,31 +225,26 @@ box-shadow:0 4px 15px #0008;
 }
 
 .tool:active{
-transform:scale(.93);
+transform:scale(.92);
 }
 
-
-/* =========================
- ALT PANEL
-========================= */
+/* PANEL */
 
 .panel{
 position:absolute;
-
 z-index:3000;
 
 left:10px;
 right:10px;
-
 bottom:10px;
 
 max-height:43vh;
 
 overflow:auto;
 
-background:rgba(10,16,19,.98);
+background:rgba(8,14,17,.98);
 
-border:1px solid #39464c;
+border:1px solid #35434a;
 
 border-radius:18px;
 
@@ -277,13 +257,10 @@ box-shadow:0 -5px 25px #000a;
 
 .panel-title{
 display:flex;
-
 align-items:center;
-
 justify-content:space-between;
 
 font-size:15px;
-
 font-weight:bold;
 
 margin-bottom:9px;
@@ -294,7 +271,6 @@ width:30px;
 height:30px;
 
 border:0;
-
 border-radius:8px;
 
 background:#293238;
@@ -302,7 +278,6 @@ background:#293238;
 color:white;
 
 font-size:15px;
-
 font-weight:bold;
 }
 
@@ -312,14 +287,12 @@ transform:scale(.9);
 
 .empty{
 font-size:12px;
-
 color:#859197;
-
 line-height:1.6;
 }
 
 .hidden{
-display:none !important;
+display:none!important;
 }
 
 .badge{
@@ -340,86 +313,73 @@ margin-bottom:9px;
 
 .grid{
 display:grid;
-
 grid-template-columns:1fr 1fr;
-
 gap:7px;
 }
 
 .item{
 background:#151e22;
-
 border-radius:8px;
-
 padding:8px;
 }
 
 .full{
-grid-column:1 / 3;
+grid-column:1/3;
 }
 
 .label{
 display:block;
-
 font-size:9px;
-
 color:#829097;
 }
 
 .value{
 display:block;
-
 font-size:12px;
-
 font-weight:700;
-
 margin-top:3px;
-
 word-break:break-word;
 }
 
 .copy{
 width:100%;
-
 height:42px;
 
 margin-top:9px;
 
 border:0;
-
 border-radius:10px;
 
 background:#187342;
 
 color:white;
-
 font-weight:bold;
 }
 
-
-/* =========================
- UÇAK İKONU
-========================= */
+/* UÇAK */
 
 .air-icon{
+background:transparent;
+border:0;
+}
+
+.plane{
+font-size:23px;
+
+filter:
+drop-shadow(0 2px 3px #000);
+
+display:flex;
+align-items:center;
+justify-content:center;
+
 width:34px;
 height:34px;
 
-display:flex;
-
-align-items:center;
-
-justify-content:center;
-
-font-size:22px;
-
-filter:drop-shadow(0 2px 4px #000);
+transition:transform .3s;
 }
 
-
-/* =========================
- YÜKLENİYOR
-========================= */
+/* YÜKLENİYOR */
 
 .loading{
 position:absolute;
@@ -427,14 +387,13 @@ position:absolute;
 z-index:5000;
 
 top:50%;
-
 left:50%;
 
 transform:translate(-50%,-50%);
 
 background:#10181c;
 
-border:1px solid #39464c;
+border:1px solid #35434a;
 
 color:white;
 
@@ -455,9 +414,7 @@ display:none;
 <div id="map"></div>
 
 
-<!-- =========================
- ÜST BAR
-========================= -->
+<!-- ÜST -->
 
 <div class="top">
 
@@ -466,15 +423,13 @@ display:none;
 </div>
 
 <div id="live" class="live">
-● HAZIR
+● BAĞLANIYOR
 </div>
 
 </div>
 
 
-<!-- =========================
- KATMANLAR
-========================= -->
+<!-- KATMANLAR -->
 
 <div class="layers">
 
@@ -494,7 +449,6 @@ onclick="toggleAircraft()">
 
 </div>
 
-
 <div class="layer">
 
 <span>🚁 Helikopter</span>
@@ -506,7 +460,6 @@ onclick="toggleHelicopters()">
 </div>
 
 </div>
-
 
 <div class="layer">
 
@@ -523,24 +476,20 @@ onclick="toggleGrid()">
 </div>
 
 
-<!-- =========================
- ARAMA
-========================= -->
+<!-- ARAMA -->
 
 <div class="search">
 
 <input
 id="search"
-placeholder="Çağrı kodu veya ICAO ara..."
+placeholder="Çağrı kodu / ICAO / tescil ara..."
 onkeydown="searchAircraft(event)"
 >
 
 </div>
 
 
-<!-- =========================
- ARAÇLAR
-========================= -->
+<!-- BUTONLAR -->
 
 <div class="tools">
 
@@ -571,9 +520,7 @@ onclick="map.zoomOut()">
 </div>
 
 
-<!-- =========================
- BİLGİ PANELİ
-========================= -->
+<!-- BİLGİ PANELİ -->
 
 <div
 id="panel"
@@ -598,21 +545,18 @@ onclick="closePanel()">
 id="empty"
 class="empty">
 
-Haritada bir noktaya dokun.
+Haritada bir uçak veya noktaya dokun.
 
 <br><br>
 
-✈️ Uçak veya 🚁 helikoptere dokunarak
-bilgilerini görebilirsin.
-
-<br><br>
-
-📐 MGRS<br>
+✈️ Uçak bilgileri<br>
+📐 MGRS koordinatı<br>
 📐 UTM Zone<br>
 📍 Enlem / Boylam<br>
 🛫 İrtifa<br>
 💨 Hız<br>
-🧭 Yön
+🧭 Yön<br>
+📡 ICAO / çağrı kodu
 
 </div>
 
@@ -624,12 +568,10 @@ class="hidden">
 <div
 id="badge"
 class="badge">
-NESNE
+UÇAK
 </div>
 
-
 <div class="grid">
-
 
 <div class="item full">
 
@@ -645,7 +587,6 @@ class="value">
 
 </div>
 
-
 <div class="item">
 
 <span class="label">
@@ -659,7 +600,6 @@ class="value">
 </span>
 
 </div>
-
 
 <div class="item">
 
@@ -675,7 +615,6 @@ class="value">
 
 </div>
 
-
 <div class="item">
 
 <span class="label">
@@ -689,7 +628,6 @@ class="value">
 </span>
 
 </div>
-
 
 <div class="item">
 
@@ -705,7 +643,6 @@ class="value">
 
 </div>
 
-
 <div class="item">
 
 <span class="label">
@@ -719,7 +656,6 @@ class="value">
 </span>
 
 </div>
-
 
 <div class="item">
 
@@ -735,7 +671,6 @@ class="value">
 
 </div>
 
-
 <div class="item">
 
 <span class="label">
@@ -750,6 +685,33 @@ class="value">
 
 </div>
 
+<div class="item">
+
+<span class="label">
+TESCİL
+</span>
+
+<span
+id="registration"
+class="value">
+-
+</span>
+
+</div>
+
+<div class="item">
+
+<span class="label">
+MODEL
+</span>
+
+<span
+id="model"
+class="value">
+-
+</span>
+
+</div>
 
 <div class="item">
 
@@ -765,7 +727,6 @@ class="value">
 
 </div>
 
-
 <div class="item">
 
 <span class="label">
@@ -779,7 +740,6 @@ class="value">
 </span>
 
 </div>
-
 
 <div class="item">
 
@@ -795,6 +755,33 @@ class="value">
 
 </div>
 
+<div class="item">
+
+<span class="label">
+VERTİKAL HIZ
+</span>
+
+<span
+id="vertical"
+class="value">
+-
+</span>
+
+</div>
+
+<div class="item">
+
+<span class="label">
+SQUAWK
+</span>
+
+<span
+id="squawk"
+class="value">
+-
+</span>
+
+</div>
 
 <div class="item">
 
@@ -810,9 +797,7 @@ class="value">
 
 </div>
 
-
 </div>
-
 
 <button
 class="copy"
@@ -858,9 +843,7 @@ L.tileLayer(
 "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
 {
 maxZoom:19,
-
-attribution:
-"© OpenStreetMap"
+attribution:"© OpenStreetMap"
 }
 ).addTo(map);
 
@@ -879,24 +862,19 @@ const gridLayer =
 L.layerGroup();
 
 
-let aircraftOn = true;
+let aircraftOn=true;
 
-let helicopterOn = true;
+let helicopterOn=true;
 
-let gridOn = false;
+let gridOn=false;
 
+let aircraftData=[];
 
-/* =====================================================
- VERİ
-===================================================== */
+let markers={};
 
-let aircraftData = [];
+let selected=null;
 
-let markers = {};
-
-let selected = null;
-
-let panelTimer = null;
+let panelTimer=null;
 
 
 /* =====================================================
@@ -905,48 +883,38 @@ let panelTimer = null;
 
 function getUTM(lat,lon){
 
-let zone =
+let zone=
 Math.floor(
-(lon + 180) / 6
-) + 1;
+(lon+180)/6
+)+1;
 
+if(lon===180)
+zone=60;
 
-if(lon === 180)
-zone = 60;
-
-
-let epsg =
-lat >= 0
+let epsg=
+lat>=0
 ?
-"EPSG:" + (32600 + zone)
+"EPSG:"+(32600+zone)
 :
-"EPSG:" + (32700 + zone);
+"EPSG:"+(32700+zone);
 
-
-let result =
+let result=
 proj4(
 "EPSG:4326",
 epsg,
 [lon,lat]
 );
 
-
-return {
+return{
 
 zone:zone,
 
 hemisphere:
-lat >= 0
-?
-"N"
-:
-"S",
+lat>=0?"N":"S",
 
-easting:
-result[0],
+easting:result[0],
 
-northing:
-result[1]
+northing:result[1]
 
 };
 
@@ -959,289 +927,229 @@ result[1]
 
 function getMGRS(lat,lon){
 
-const u =
+const u=
 getUTM(lat,lon);
 
-
-const bands =
+const bands=
 "CDEFGHJKLMNPQRSTUVWXX";
 
-
-let bandIndex =
+let index=
 Math.floor(
-(lat + 80) / 8
+(lat+80)/8
 );
 
-
-bandIndex =
+index=
 Math.max(
 0,
 Math.min(
 19,
-bandIndex
+index
 )
 );
 
+const band=
+bands[index];
 
-const band =
-bands[bandIndex];
-
-
-const columnSets = [
-
+const columnSets=[
 "ABCDEFGH",
-
 "JKLMNPQR",
-
 "STUVWXYZ"
-
 ];
 
+const set=
+(u.zone-1)%3;
 
-const set =
-(u.zone - 1) % 3;
-
-
-const column =
+const column=
 Math.floor(
-u.easting / 100000
+u.easting/100000
 );
 
+const columnLetter=
+columnSets[set][column-1]||"?";
 
-const columnLetter =
-columnSets[set][column - 1]
-||
-"?";
-
-
-const rowSets = [
-
+const rowSets=[
 "ABCDEFGHJKLMNPQR",
-
 "FGHJKLMNPQRSTUV",
-
 "ABCDEFGHJKLMNPQR"
-
 ];
 
-
-let row =
+let row=
 Math.floor(
-u.northing / 100000
-) % 20;
+u.northing/100000
+)%20;
 
+if(u.zone%2===0){
 
-if(u.zone % 2 === 0){
-
-row += 5;
-
-row %= 20;
+row+=5;
+row%=20;
 
 }
 
+const rowLetter=
+rowSets[set][row]||"?";
 
-const rowLetter =
-rowSets[set][row]
-||
-"?";
-
-
-const east =
+const east=
 Math.floor(
-u.easting % 100000
+u.easting%100000
 )
 .toString()
-.padStart(
-5,
-"0"
-);
+.padStart(5,"0");
 
-
-const north =
+const north=
 Math.floor(
-u.northing % 100000
+u.northing%100000
 )
 .toString()
-.padStart(
-5,
-"0"
-);
+.padStart(5,"0");
 
-
-return (
-
-u.zone +
-band +
-" " +
-columnLetter +
-rowLetter +
-" " +
-east +
-" " +
+return(
+u.zone+
+band+
+" "+
+columnLetter+
+rowLetter+
+" "+
+east+
+" "+
 north
-
 );
 
 }
 
 
 /* =====================================================
- PANEL AÇ
+ PANEL
 ===================================================== */
 
 function showObject(data){
 
-selected = data;
+selected=data;
 
-
-const u =
+const u=
 getUTM(
 data.lat,
 data.lon
 );
 
-
-const mgrs =
-getMGRS(
-data.lat,
-data.lon
-);
-
-
 document
 .getElementById("empty")
 .classList.add("hidden");
-
 
 document
 .getElementById("details")
 .classList.remove("hidden");
 
-
 document
 .getElementById("badge")
-.innerText =
-data.type ||
-"NESNE";
-
+.innerText=
+data.type||"UÇAK";
 
 document
 .getElementById("mgrs")
-.innerText =
-mgrs;
-
+.innerText=
+getMGRS(
+data.lat,
+data.lon
+);
 
 document
 .getElementById("zone")
-.innerText =
-u.zone +
-" " +
-u.hemisphere;
-
+.innerText=
+u.zone+" "+u.hemisphere;
 
 document
 .getElementById("east")
-.innerText =
-Math.round(
-u.easting
-) +
-" m";
-
+.innerText=
+Math.round(u.easting)+" m";
 
 document
 .getElementById("north")
-.innerText =
-Math.round(
-u.northing
-) +
-" m";
-
+.innerText=
+Math.round(u.northing)+" m";
 
 document
 .getElementById("lat")
-.innerText =
+.innerText=
 data.lat.toFixed(6);
-
 
 document
 .getElementById("lon")
-.innerText =
+.innerText=
 data.lon.toFixed(6);
-
 
 document
 .getElementById("callsign")
-.innerText =
-data.callsign ||
-"—";
-
+.innerText=
+data.callsign||"—";
 
 document
 .getElementById("icao")
-.innerText =
-data.icao ||
-"—";
+.innerText=
+data.icao||"—";
 
+document
+.getElementById("registration")
+.innerText=
+data.registration||"—";
+
+document
+.getElementById("model")
+.innerText=
+data.model||"—";
 
 document
 .getElementById("altitude")
-.innerText =
-data.altitude != null
+.innerText=
+data.altitude!=null
 ?
-Math.round(
-data.altitude
-) +
-" m"
+Math.round(data.altitude)+" m"
 :
 "—";
-
 
 document
 .getElementById("speed")
-.innerText =
-data.speed != null
+.innerText=
+data.speed!=null
 ?
-Math.round(
-data.speed
-) +
-" km/h"
+Math.round(data.speed)+" km/h"
 :
 "—";
-
 
 document
 .getElementById("heading")
-.innerText =
-data.heading != null
+.innerText=
+data.heading!=null
 ?
-Math.round(
-data.heading
-) +
-"°"
+Math.round(data.heading)+"°"
 :
 "—";
 
+document
+.getElementById("vertical")
+.innerText=
+data.vertical!=null
+?
+Math.round(data.vertical)+" ft/min"
+:
+"—";
+
+document
+.getElementById("squawk")
+.innerText=
+data.squawk||"—";
 
 document
 .getElementById("statusText")
-.innerText =
-data.status ||
-"—";
+.innerText=
+data.status||"HAVADA";
 
-
-/* 15 saniye sonra kapat */
 
 if(panelTimer)
 clearTimeout(panelTimer);
 
-
-panelTimer =
+panelTimer=
 setTimeout(
-function(){
-
-closePanel();
-
-},
+closePanel,
 15000
 );
 
@@ -1258,22 +1166,17 @@ document
 .getElementById("details")
 .classList.add("hidden");
 
-
 document
 .getElementById("empty")
 .classList.remove("hidden");
 
-
-selected = null;
-
+selected=null;
 
 if(panelTimer){
 
-clearTimeout(
-panelTimer
-);
+clearTimeout(panelTimer);
 
-panelTimer = null;
+panelTimer=null;
 
 }
 
@@ -1281,7 +1184,7 @@ panelTimer = null;
 
 
 /* =====================================================
- HARİTAYA TIKLAMA
+ HARİTAYA TIK
 ===================================================== */
 
 map.on(
@@ -1300,78 +1203,69 @@ status:"HARİTA"
 
 });
 
-}
-);
+});
 
 
 /* =====================================================
- UÇAKLARI AL
+ ADSB.LOL
 ===================================================== */
 
 async function refreshAircraft(){
 
-const loading =
+const loading=
 document.getElementById(
 "loading"
 );
 
-loading.style.display =
+loading.style.display=
 "block";
 
 
 try{
 
-const bounds =
-map.getBounds();
+/*
+Haritanın merkezini alıyoruz.
+*/
+
+const center=
+map.getCenter();
+
+const lat=
+center.lat;
+
+const lon=
+center.lng;
 
 
-const lamin =
-Math.max(
--90,
-bounds.getSouth()
-);
+/*
+Yaklaşık 250 km yarıçap.
+
+ADSB.lol maksimum 250nm
+çevre sorgusunu destekliyor.
+*/
+
+const radius=250;
 
 
-const lamax =
-Math.min(
-90,
-bounds.getNorth()
-);
+/*
+ADSB.lol API
+*/
+
+const url=
+"https://api.adsb.lol/v2/lat/"
++
+lat.toFixed(4)
++
+"/lon/"
++
+lon.toFixed(4)
++
+"/dist/"
++
+radius;
 
 
-const lomin =
-Math.max(
--180,
-bounds.getWest()
-);
-
-
-const lomax =
-Math.min(
-180,
-bounds.getEast()
-);
-
-
-/* OpenSky */
-
-const url =
-"https://opensky-network.org/api/states/all" +
-
-"?lamin=" +
-encodeURIComponent(lamin) +
-
-"&lamax=" +
-encodeURIComponent(lamax) +
-
-"&lomin=" +
-encodeURIComponent(lomin) +
-
-"&lomax=" +
-encodeURIComponent(lomax);
-
-
-const response =
+const response=
 await fetch(
 url,
 {
@@ -1383,102 +1277,139 @@ cache:"no-store"
 if(!response.ok){
 
 throw new Error(
-"HTTP " +
-response.status
+"HTTP "+response.status
 );
 
 }
 
 
-const json =
+const json=
 await response.json();
 
 
-aircraftData = [];
-
-
-/* Markerları temizle */
+/*
+Eski uçakları temizle.
+*/
 
 aircraftLayer.clearLayers();
 
 helicopterLayer.clearLayers();
 
-markers = {};
+markers={};
+
+aircraftData=[];
 
 
-/* Verileri işle */
+/*
+API aircraft dizisi.
+*/
 
-if(
-json.states &&
-Array.isArray(
-json.states
-)
-){
+const aircraft=
+Array.isArray(json.aircraft)
+?
+json.aircraft
+:
+[];
 
-json.states.forEach(
-state => {
 
-const icao =
-state[0];
-
-const callsign =
-(state[1] || "")
-.trim();
-
-const lon =
-state[5];
-
-const lat =
-state[6];
-
-const altitude =
-state[7];
-
-const onGround =
-state[8];
-
-const velocity =
-state[9];
-
-const heading =
-state[10];
-
+aircraft.forEach(
+a=>{
 
 if(
-lat == null ||
-lon == null
+a.lat==null||
+a.lon==null
 )
 return;
 
 
-/* m/s → km/h */
+/*
+Çağrı kodu
+*/
 
-const speed =
-velocity != null
+const callsign=
+(a.flight||"")
+.trim();
+
+
+/*
+Hız:
+knots -> km/h
+*/
+
+const speed=
+a.gs!=null
 ?
-velocity * 3.6
+a.gs*1.852
 :
 null;
 
 
-const data = {
+/*
+İrtifa:
+feet -> metre
+*/
 
-icao:icao,
+let altitude=null;
+
+if(
+typeof a.alt_baro==="number"
+){
+
+altitude=
+a.alt_baro*0.3048;
+
+}
+
+
+/*
+Helikopter kategorisi.
+
+ADS-B category:
+A7/A8/A9 gibi bazı kategoriler
+rotorcraft olarak değerlendirilebilir.
+Ayrıca tip kodunda H varsa
+ikinci kontrol yapıyoruz.
+*/
+
+const type=
+(a.t||"")
+.toUpperCase();
+
+
+const isHelicopter=
+/^(H|R)/.test(type);
+
+
+/*
+Nesne
+*/
+
+const data={
+
+icao:a.hex||"",
 
 callsign:callsign,
 
-lat:lat,
+registration:a.r||"",
 
-lon:lon,
+model:a.t||"",
+
+lat:Number(a.lat),
+
+lon:Number(a.lon),
 
 altitude:altitude,
 
 speed:speed,
 
-heading:heading,
+heading:a.track,
+
+vertical:a.baro_rate,
+
+squawk:a.squawk||"",
 
 status:
-onGround
+a.on_ground
 ?
 "YERDE"
 :
@@ -1487,58 +1418,55 @@ onGround
 };
 
 
-aircraftData.push(
-data
-);
+aircraftData.push(data);
 
 
-/* Basit helikopter tespiti */
+/*
+Uçak ikonu.
+*/
 
-const isHelicopter =
-/heli|helicopter|rotor/i
-.test(
-callsign
-);
-
-
-/* İkon */
-
-const icon =
+const icon=
 L.divIcon({
 
-className:
-"air-icon",
+className:"air-icon",
 
 html:
-isHelicopter
-?
-"🚁"
-:
-"✈️",
+`
+<div
+class="plane"
+style="transform:rotate(${Number(a.track||0)}deg)">
+${isHelicopter?"🚁":"✈️"}
+</div>
+`,
 
-iconSize:
-[34,34],
+iconSize:[34,34],
 
-iconAnchor:
-[17,17]
+iconAnchor:[17,17]
 
 });
 
 
-const marker =
+const marker=
 L.marker(
-[lat,lon],
+[
+data.lat,
+data.lon
+],
 {
 icon:icon
 }
 );
 
 
-/* Tıklama */
+/*
+Tıklama
+*/
 
 marker.on(
 "click",
-function(){
+function(e){
+
+L.DomEvent.stopPropagation(e);
 
 showObject({
 
@@ -1559,33 +1487,34 @@ isHelicopter
 if(isHelicopter){
 
 helicopterLayer
-.addLayer(
-marker
-);
+.addLayer(marker);
 
 }
 else{
 
 aircraftLayer
-.addLayer(
-marker
-);
+.addLayer(marker);
 
 }
 
 
-markers[icao] =
+markers[
+data.icao
+]=
 marker;
 
 });
 
-}
 
+/*
+Durum
+*/
 
 document
 .getElementById("live")
-.innerText =
-"● CANLI VERİ";
+.innerText=
+"● "+aircraftData.length+
+" HAVA ARACI";
 
 document
 .getElementById("live")
@@ -1594,25 +1523,33 @@ document
 );
 
 
-}
-
-catch(error){
-
-console.log(
-"OpenSky:",
-error
-);
-
-
 /*
-Hata olduğunda kullanıcıya
-alert göstermiyoruz.
+Uçak yoksa da hata değil.
 */
+
+if(
+aircraftData.length===0
+){
 
 document
 .getElementById("live")
-.innerText =
-"● VERİ BAĞLANAMADI";
+.innerText=
+"● HAVA ARACI YOK";
+
+}
+
+}
+catch(error){
+
+console.error(
+"ADSB.lol:",
+error
+);
+
+document
+.getElementById("live")
+.innerText=
+"● VERİ ALINAMADI";
 
 document
 .getElementById("live")
@@ -1621,10 +1558,9 @@ document
 );
 
 }
-
 finally{
 
-loading.style.display =
+loading.style.display=
 "none";
 
 }
@@ -1633,14 +1569,13 @@ loading.style.display =
 
 
 /* =====================================================
- UÇAK KATMANI
+ UÇAK SWITCH
 ===================================================== */
 
 function toggleAircraft(){
 
-aircraftOn =
+aircraftOn=
 !aircraftOn;
-
 
 document
 .getElementById("airSwitch")
@@ -1648,7 +1583,6 @@ document
 "on",
 aircraftOn
 );
-
 
 if(aircraftOn)
 map.addLayer(
@@ -1663,14 +1597,13 @@ aircraftLayer
 
 
 /* =====================================================
- HELİKOPTER KATMANI
+ HELİKOPTER SWITCH
 ===================================================== */
 
 function toggleHelicopters(){
 
-helicopterOn =
+helicopterOn=
 !helicopterOn;
-
 
 document
 .getElementById("heliSwitch")
@@ -1678,7 +1611,6 @@ document
 "on",
 helicopterOn
 );
-
 
 if(helicopterOn)
 map.addLayer(
@@ -1698,9 +1630,8 @@ helicopterLayer
 
 function toggleGrid(){
 
-gridOn =
+gridOn=
 !gridOn;
-
 
 document
 .getElementById("gridSwitch")
@@ -1708,7 +1639,6 @@ document
 "on",
 gridOn
 );
-
 
 if(gridOn){
 
@@ -1734,41 +1664,32 @@ function drawGrid(){
 
 gridLayer.clearLayers();
 
-
-const bounds =
+const b=
 map.getBounds();
 
-
-const west =
+const west=
 Math.floor(
-bounds.getWest()
+b.getWest()
 );
 
-
-const east =
+const east=
 Math.ceil(
-bounds.getEast()
+b.getEast()
 );
 
-
-const south =
+const south=
 Math.floor(
-bounds.getSouth()
+b.getSouth()
 );
 
-
-const north =
+const north=
 Math.ceil(
-bounds.getNorth()
+b.getNorth()
 );
-
-
-/* Fazla uzak zoomlarda
-binlerce çizgi çizmesin */
 
 if(
-east - west > 30 ||
-north - south > 30
+east-west>30||
+north-south>30
 )
 return;
 
@@ -1787,7 +1708,7 @@ L.polyline(
 {
 color:"#00ff88",
 weight:1,
-opacity:.22
+opacity:.20
 }
 )
 .addTo(
@@ -1811,7 +1732,7 @@ L.polyline(
 {
 color:"#00ff88",
 weight:1,
-opacity:.22
+opacity:.20
 }
 )
 .addTo(
@@ -1834,7 +1755,7 @@ drawGrid();
 
 
 /* =====================================================
- TELEFON KONUMU
+ KONUMUM
 ===================================================== */
 
 function locateMe(){
@@ -1844,7 +1765,7 @@ if(
 ){
 
 alert(
-"Bu cihaz konum özelliğini desteklemiyor."
+"Konum desteklenmiyor."
 );
 
 return;
@@ -1858,21 +1779,27 @@ navigator
 
 function(position){
 
-const lat =
+const lat=
 position.coords.latitude;
 
-const lon =
+const lon=
 position.coords.longitude;
 
 
 map.setView(
-[lat,lon],
-16
+[
+lat,
+lon
+],
+10
 );
 
 
 L.marker(
-[lat,lon]
+[
+lat,
+lon
+]
 )
 .addTo(map)
 .bindPopup(
@@ -1893,6 +1820,14 @@ status:"GPS"
 
 });
 
+
+/*
+Konum çevresindeki uçakları
+hemen getir.
+*/
+
+refreshAircraft();
+
 },
 
 function(){
@@ -1904,13 +1839,9 @@ alert(
 },
 
 {
-
 enableHighAccuracy:true,
-
 timeout:10000,
-
 maximumAge:0
-
 }
 
 );
@@ -1925,12 +1856,12 @@ maximumAge:0
 function searchAircraft(event){
 
 if(
-event.key !== "Enter"
+event.key!=="Enter"
 )
 return;
 
 
-const q =
+const q=
 event.target.value
 .toLowerCase()
 .trim();
@@ -1940,23 +1871,29 @@ if(!q)
 return;
 
 
-const found =
+const found=
 aircraftData.find(
-a =>
+a=>
 
-(
-a.callsign ||
-""
-)
+(a.callsign||"")
 .toLowerCase()
 .includes(q)
 
 ||
 
-(
-a.icao ||
-""
-)
+(a.icao||"")
+.toLowerCase()
+.includes(q)
+
+||
+
+(a.registration||"")
+.toLowerCase()
+.includes(q)
+
+||
+
+(a.model||"")
 .toLowerCase()
 .includes(q)
 );
@@ -1965,7 +1902,7 @@ a.icao ||
 if(!found){
 
 alert(
-"Bu harita alanında araç bulunamadı."
+"Haritadaki canlı veride bulunamadı."
 );
 
 return;
@@ -1978,7 +1915,7 @@ map.setView(
 found.lat,
 found.lon
 ],
-12
+11
 );
 
 
@@ -1995,8 +1932,7 @@ if(
 markers[found.icao]
 ){
 
-markers[found.icao]
-.openPopup();
+markers[found.icao].openPopup();
 
 }
 
@@ -2013,30 +1949,29 @@ if(!selected)
 return;
 
 
-const u =
+const u=
 getUTM(
 selected.lat,
 selected.lon
 );
 
-
-const mgrs =
+const mgrs=
 getMGRS(
 selected.lat,
 selected.lon
 );
 
 
-const text =
-
+const text=
 `MGRS: ${mgrs}
 UTM: ${u.zone} ${u.hemisphere}
 EASTING: ${Math.round(u.easting)} m
 NORTHING: ${Math.round(u.northing)} m
 ENLEM: ${selected.lat.toFixed(6)}
 BOYLAM: ${selected.lon.toFixed(6)}
-NESNE: ${selected.type || ""}
-ÇAĞRI KODU: ${selected.callsign || ""}`;
+NESNE: ${selected.type||""}
+ÇAĞRI: ${selected.callsign||""}
+ICAO: ${selected.icao||""}`;
 
 
 if(
@@ -2050,19 +1985,15 @@ navigator.clipboard
 else{
 
 prompt(
-"Koordinatları kopyala:",
+"Kopyala:",
 text
 );
 
 }
 
-
-/* Kopyaladıktan sonra
-panel açık kalır */
-
 document
 .getElementById("live")
-.innerText =
+.innerText=
 "● KOPYALANDI";
 
 
@@ -2071,8 +2002,8 @@ function(){
 
 document
 .getElementById("live")
-.innerText =
-"● CANLI VERİ";
+.innerText=
+"● CANLI";
 
 },
 1500
@@ -2082,21 +2013,18 @@ document
 
 
 /* =====================================================
- BAŞLANGIÇ
+ BAŞLAT
 ===================================================== */
 
 /*
-Sayfa açıldığında
-mevcut harita alanındaki
-uçakları getir.
+İlk veri
 */
 
 refreshAircraft();
 
 
 /*
-30 saniyede bir
-güncelle.
+Her 30 saniyede güncelle.
 */
 
 setInterval(
