@@ -2,1070 +2,477 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0f172a">
-<title>Nöbet Takip</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nöbet Sistemi</title>
 
 <style>
-*{
-    box-sizing:border-box;
-    -webkit-tap-highlight-color:transparent;
+* {
+    box-sizing: border-box;
 }
 
-body{
-    margin:0;
-    background:#f1f5f9;
-    color:#0f172a;
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111827;
+    color: white;
 }
 
-.header{
-    background:#0f172a;
-    color:white;
-    padding:25px 18px 20px;
-    padding-top:calc(25px + env(safe-area-inset-top));
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
 }
 
-.header h1{
-    margin:0;
-    font-size:28px;
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
 }
 
-.header p{
-    margin:5px 0 0;
-    color:#94a3b8;
-    font-size:14px;
+.card {
+    background: #1f2937;
+    padding: 18px;
+    border-radius: 15px;
+    margin-bottom: 18px;
 }
 
-.container{
-    width:100%;
-    max-width:700px;
-    margin:auto;
-    padding:14px;
-    padding-bottom:50px;
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
 }
 
-.card{
-    background:white;
-    border-radius:18px;
-    padding:16px;
-    margin-bottom:14px;
-    box-shadow:0 3px 15px rgba(0,0,0,.06);
+textarea,
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    margin-bottom: 12px;
+    font-size: 16px;
 }
 
-.card-title{
-    font-size:19px;
-    font-weight:800;
-    margin-bottom:14px;
+textarea {
+    min-height: 130px;
+    resize: vertical;
 }
 
-input[type="text"],
-input[type="date"]{
-    width:100%;
-    border:1px solid #cbd5e1;
-    border-radius:12px;
-    padding:13px;
-    font-size:16px;
-    background:white;
-    outline:none;
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
-input:focus{
-    border-color:#2563eb;
+button:active {
+    transform: scale(.98);
 }
 
-.add-row{
-    display:flex;
-    gap:8px;
+.shift {
+    background: #374151;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 12px;
 }
 
-.add-row input{
-    flex:1;
+.shift-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
 }
 
-button{
-    border:none;
-    border-radius:12px;
-    padding:12px 15px;
-    font-size:15px;
-    font-weight:700;
-    cursor:pointer;
+.post {
+    background: #111827;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 7px;
 }
 
-.btn-primary{
-    background:#2563eb;
-    color:white;
+.small {
+    color: #9ca3af;
+    font-size: 13px;
 }
 
-.btn-dark{
-    background:#0f172a;
-    color:white;
+.person {
+    display: inline-block;
+    background: #2563eb;
+    padding: 6px 10px;
+    border-radius: 8px;
+    margin: 3px;
 }
 
-.btn-gray{
-    background:#e2e8f0;
-    color:#0f172a;
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+    gap: 8px;
 }
 
-.btn-red{
-    background:#fee2e2;
-    color:#b91c1c;
-}
-
-.stats{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:10px;
-}
-
-.stat{
-    background:#f8fafc;
-    border-radius:14px;
-    padding:15px;
-}
-
-.stat-number{
-    font-size:25px;
-    font-weight:800;
-}
-
-.stat-label{
-    font-size:12px;
-    color:#64748b;
-    margin-top:3px;
-}
-
-.shift{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:15px 0;
-    border-bottom:1px solid #e2e8f0;
-}
-
-.shift:last-child{
-    border-bottom:none;
-}
-
-.shift-time{
-    font-size:15px;
-    font-weight:800;
-}
-
-.shift-name{
-    margin-top:4px;
-    font-size:17px;
-}
-
-.shift-badge{
-    background:#dcfce7;
-    color:#166534;
-    border-radius:50px;
-    padding:6px 10px;
-    font-size:12px;
-    font-weight:700;
-}
-
-.person{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    padding:13px 0;
-    border-bottom:1px solid #e2e8f0;
-}
-
-.person:last-child{
-    border-bottom:none;
-}
-
-.person-info{
-    flex:1;
-}
-
-.person-name{
-    font-weight:700;
-    font-size:16px;
-}
-
-.person-status{
-    font-size:12px;
-    margin-top:3px;
-    color:#16a34a;
-}
-
-.person-status.off{
-    color:#dc2626;
-}
-
-.person-buttons{
-    display:flex;
-    gap:5px;
-}
-
-.person-buttons button{
-    padding:9px 10px;
-    font-size:13px;
-}
-
-.empty{
-    text-align:center;
-    color:#64748b;
-    padding:20px 5px;
-}
-
-.info{
-    color:#64748b;
-    font-size:12px;
-    line-height:1.5;
-    margin-top:12px;
-}
-
-.today{
-    font-size:13px;
-    color:#64748b;
-    margin-top:7px;
-}
-
-.footer{
-    text-align:center;
-    color:#94a3b8;
-    font-size:11px;
-    padding:10px;
+.stat {
+    background: #111827;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
 }
 </style>
 </head>
 
 <body>
 
-<div class="header">
-    <h1>🛡️ Nöbet Takip</h1>
-    <p>24 Saatlik · 4 Saatlik Nöbet Sistemi</p>
-</div>
-
 <div class="container">
 
-    <!-- TARİH -->
-    <div class="card">
-        <div class="card-title">📅 Nöbet Tarihi</div>
+<h1>🪖 NÖBET SİSTEMİ</h1>
 
-        <input
-            type="date"
-            id="dateInput"
-        >
+<div class="card">
 
-        <div class="today" id="dateText"></div>
-    </div>
+<label>Personel sayısı</label>
+<input id="personelSayisi" type="number" min="3" value="4">
 
+<label>Personel isimleri</label>
+<textarea id="isimler" placeholder="Her satıra bir isim yaz:
 
-    <!-- DURUM -->
-    <div class="card">
+Ahmet
+Mehmet
+Ali
+Veli"></textarea>
 
-        <div class="card-title">📊 Durum</div>
+<label>Kaç günlük nöbet çizelgesi?</label>
+<select id="gunSayisi">
+    <option value="1">1 Gün</option>
+    <option value="3">3 Gün</option>
+    <option value="7" selected>7 Gün</option>
+    <option value="15">15 Gün</option>
+    <option value="30">30 Gün</option>
+</select>
 
-        <div class="stats">
-
-            <div class="stat">
-                <div
-                    class="stat-number"
-                    id="activeCount"
-                >0</div>
-
-                <div class="stat-label">
-                    Aktif Personel
-                </div>
-            </div>
-
-            <div class="stat">
-                <div class="stat-number">6</div>
-
-                <div class="stat-label">
-                    4 Saatlik Nöbet
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- NÖBET ÇİZELGESİ -->
-    <div class="card">
-
-        <div class="card-title">
-            ⏰ Nöbet Çizelgesi
-        </div>
-
-        <div id="shiftList"></div>
-
-    </div>
-
-
-    <!-- PERSONEL EKLE -->
-    <div class="card">
-
-        <div class="card-title">
-            👤 Personel Ekle
-        </div>
-
-        <div class="add-row">
-
-            <input
-                type="text"
-                id="nameInput"
-                placeholder="İsim yaz..."
-                autocomplete="off"
-            >
-
-            <button
-                class="btn-primary"
-                onclick="addPerson()"
-            >
-                Ekle
-            </button>
-
-        </div>
-
-    </div>
-
-
-    <!-- PERSONELLER -->
-    <div class="card">
-
-        <div class="card-title">
-            👥 Personel Listesi
-        </div>
-
-        <div id="personList"></div>
-
-        <div class="info">
-            🟢 Aktif personel nöbet sistemine dahil edilir.<br>
-            🔴 Pasif yaptığın kişi o gün nöbete yazılmaz.<br>
-            Pasif personeli tekrar Aktif yaptığında sisteme geri girer.
-        </div>
-
-    </div>
-
-
-    <!-- SIFIRLAMA -->
-    <div class="card">
-
-        <button
-            class="btn-gray"
-            style="width:100%;"
-            onclick="resetAll()"
-        >
-            🗑️ Tüm Personeli Sil
-        </button>
-
-    </div>
-
-    <div class="footer">
-        Nöbet Takip · Veriler bu telefonda saklanır
-    </div>
+<button onclick="nobetOlustur()">NÖBETİ OLUŞTUR</button>
 
 </div>
 
+<div id="sonuc"></div>
+
+</div>
 
 <script>
 
-/* =====================================================
-   VERİLER
-===================================================== */
-
-const STORAGE_KEY = "NOBET_TAKIP_PERSONEL_V1";
-
-const SHIFT_TIMES = [
-
-    {
-        start:"00:00",
-        end:"04:00"
-    },
-
-    {
-        start:"04:00",
-        end:"08:00"
-    },
-
-    {
-        start:"08:00",
-        end:"12:00"
-    },
-
-    {
-        start:"12:00",
-        end:"16:00"
-    },
-
-    {
-        start:"16:00",
-        end:"20:00"
-    },
-
-    {
-        start:"20:00",
-        end:"00:00"
-    }
-
+const nobetler = [
+    {bas:"06:00", bit:"09:00", saat:3},
+    {bas:"09:00", bit:"12:00", saat:3},
+    {bas:"12:00", bit:"15:00", saat:3},
+    {bas:"15:00", bit:"18:00", saat:3},
+    {bas:"18:00", bit:"22:00", saat:4},
+    {bas:"22:00", bit:"02:00", saat:4},
+    {bas:"02:00", bit:"06:00", saat:4}
 ];
 
 
-let people = [];
+/*
+-------------------------------------------------------
+NÖBET UYGUNLUK SİSTEMİ
 
-try{
+Her nöbetin ardından kişinin hangi nöbetlere
+daha uygun olduğu burada belirleniyor.
 
-    people =
-        JSON.parse(
-            localStorage.getItem(STORAGE_KEY)
-        ) || [];
+Özellikle:
 
-}catch(e){
+22-02 -> 09-12 / 15-18 / 02-06
+18-22 -> 06-09 / 12-15 / 22-02
 
-    people = [];
+kurallarını sisteme dahil ediyoruz.
+-------------------------------------------------------
+*/
 
+function uygunlukOncekiNobete(previous, current) {
+
+    if (previous === -1) return 0;
+
+    // 22-02 sonrası
+    if (previous === 5) {
+        if ([1,3,6].includes(current)) return 0;
+        return 100;
+    }
+
+    // 18-22 sonrası
+    if (previous === 4) {
+        if ([0,2,5].includes(current)) return 0;
+        return 100;
+    }
+
+    // Diğer nöbetlerde de mümkün olduğunca
+    // yakın arka arkaya nöbet vermiyoruz.
+
+    const fark = Math.abs(current - previous);
+
+    if (fark === 1) return 80;
+    if (fark === 2) return 30;
+
+    return 0;
 }
 
 
-/* =====================================================
-   ELEMENTLER
-===================================================== */
+/*
+Personelin o güne kadar kaç nöbet tuttuğunu hesaplar.
+Adalet için en az nöbet tutanı öne çıkarıyoruz.
+*/
+function adaletPuani(person, gun, nobet) {
 
-const dateInput =
-    document.getElementById("dateInput");
+    let puan = 0;
 
-const nameInput =
-    document.getElementById("nameInput");
+    // Toplam nöbet sayısı
+    puan += person.toplam * 20;
 
-const shiftList =
-    document.getElementById("shiftList");
+    // Toplam saat
+    puan += person.saat * 5;
 
-const personList =
-    document.getElementById("personList");
+    // Son nöbetle uyumluluk
+    puan += uygunlukOncekiNobete(person.sonNobet, nobet);
 
-const activeCount =
-    document.getElementById("activeCount");
+    // Aynı nöbeti sürekli vermemek
+    if (person.sonNobet === nobet) {
+        puan += 50;
+    }
 
-const dateText =
-    document.getElementById("dateText");
+    // Aynı kişiyi aynı gün çok fazla kullanmamak
+    if (person.bugun >= 1) {
+        puan += 100;
+    }
 
+    // Aynı kişiye arka arkaya nöbet vermemek
+    if (person.sonNobet !== -1) {
 
-/* =====================================================
-   BUGÜNÜ AYARLA
-===================================================== */
+        const fark = Math.abs(nobet - person.sonNobet);
 
-function getToday(){
+        if (fark === 1) {
+            puan += 150;
+        }
+    }
 
-    const d = new Date();
+    // Rastgele küçük değer:
+    // eşit kişiler arasında sürekli aynı kişi seçilmesin.
+    puan += Math.random() * 5;
 
-    const year =
-        d.getFullYear();
-
-    const month =
-        String(d.getMonth()+1)
-        .padStart(2,"0");
-
-    const day =
-        String(d.getDate())
-        .padStart(2,"0");
-
-    return `${year}-${month}-${day}`;
-
+    return puan;
 }
 
 
-dateInput.value = getToday();
+function siralaPersoneller(personeller, nobet) {
+
+    return [...personeller].sort((a,b) => {
+
+        const pa = adaletPuani(a,0,nobet);
+        const pb = adaletPuani(b,0,nobet);
+
+        return pa - pb;
+    });
+}
 
 
-/* =====================================================
-   KAYDET
-===================================================== */
+/*
+İki farklı nöbet yeri için iki kişi seçer.
+*/
+function ikiKisiSec(personeller, nobet) {
 
-function save(){
+    let sirali = siralaPersoneller(personeller, nobet);
 
-    localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(people)
+    // Uygun olanları önceliklendir
+    let uygun = sirali.filter(p => {
+
+        if (p.sonNobet === -1) return true;
+
+        return uygunlukOncekiNobete(p.sonNobet,nobet) < 100;
+    });
+
+    if (uygun.length < 2) {
+        uygun = sirali;
+    }
+
+    return [uygun[0], uygun[1]];
+}
+
+
+function nobetOlustur() {
+
+    const isimMetni = document.getElementById("isimler").value.trim();
+
+    if (!isimMetni) {
+        alert("Önce personel isimlerini yaz.");
+        return;
+    }
+
+    let isimler = isimMetni
+        .split("\n")
+        .map(x => x.trim())
+        .filter(x => x.length > 0);
+
+    const sayi = parseInt(
+        document.getElementById("personelSayisi").value
     );
 
-}
+    if (isimler.length !== sayi) {
 
-
-/* =====================================================
-   GÜVENLİ METİN
-===================================================== */
-
-function escapeHTML(text){
-
-    return String(text)
-        .replaceAll("&","&amp;")
-        .replaceAll("<","&lt;")
-        .replaceAll(">","&gt;")
-        .replaceAll('"',"&quot;")
-        .replaceAll("'","&#039;");
-
-}
-
-
-/* =====================================================
-   AKTİF PERSONEL
-===================================================== */
-
-function getActivePeople(){
-
-    return people.filter(
-        person => person.active === true
-    );
-
-}
-
-
-/* =====================================================
-   TARİH SAYISI
-===================================================== */
-
-function getDayNumber(){
-
-    const selected =
-        new Date(
-            dateInput.value +
-            "T12:00:00"
+        alert(
+            "Personel sayısı ile yazdığın isim sayısı aynı olmalı.\n\n" +
+            "Girilen isim: " + isimler.length +
+            "\nGirilen personel sayısı: " + sayi
         );
 
-    const base =
-        new Date(
-            "2026-01-01T12:00:00"
-        );
+        return;
+    }
 
-    return Math.floor(
-        (selected - base) /
-        86400000
+    const gunSayisi = parseInt(
+        document.getElementById("gunSayisi").value
     );
 
-}
+
+    /*
+    PERSONEL NESNELERİ
+    */
+
+    let personeller = isimler.map(isim => ({
+        isim: isim,
+        toplam: 0,
+        saat: 0,
+        sonNobet: -1,
+        bugun: 0,
+        nobetler: []
+    }));
 
 
-/* =====================================================
-   NÖBET SIRASI
-===================================================== */
+    let sonuc = [];
 
-function generateShifts(){
+    /*
+    HER GÜN
+    */
 
-    const active =
-        getActivePeople();
+    for (let gun = 1; gun <= gunSayisi; gun++) {
 
-    if(active.length === 0){
+        personeller.forEach(p => {
+            p.bugun = 0;
+        });
 
-        return [];
+        let gunSonucu = [];
 
+
+        /*
+        7 nöbeti sırayla dağıtıyoruz.
+        */
+
+        for (let n = 0; n < nobetler.length; n++) {
+
+            const secilenler = ikiKisiSec(personeller,n);
+
+
+            let yer1 = secilenler[0];
+            let yer2 = secilenler[1];
+
+
+            /*
+            Eğer aynı kişi yanlışlıkla seçilirse
+            başka kişi bul.
+            */
+
+            if (yer1 === yer2) {
+
+                let alternatif =
+                    personeller.find(p => p !== yer1);
+
+                if (alternatif) {
+                    yer2 = alternatif;
+                }
+            }
+
+
+            /*
+            SONUCA EKLE
+            */
+
+            gunSonucu.push({
+                nobet: n,
+                bas: nobetler[n].bas,
+                bit: nobetler[n].bit,
+                yer1: yer1.isim,
+                yer2: yer2.isim
+            });
+
+
+            /*
+            İSTATİSTİKLERİ GÜNCELLE
+            */
+
+            yer1.toplam++;
+            yer2.toplam++;
+
+            yer1.saat += nobetler[n].saat;
+            yer2.saat += nobetler[n].saat;
+
+            yer1.sonNobet = n;
+            yer2.sonNobet = n;
+
+            yer1.bugun++;
+            yer2.bugun++;
+
+            yer1.nobetler.push(
+                "Gün " + gun + " " +
+                nobetler[n].bas + "-" +
+                nobetler[n].bit
+            );
+
+            yer2.nobetler.push(
+                "Gün " + gun + " " +
+                nobetler[n].bas + "-" +
+                nobetler[n].bit
+            );
+        }
+
+        sonuc.push(gunSonucu);
     }
 
 
     /*
-       Her gün başlangıç noktası değişir.
-
-       Böylece:
-
-       1. gün
-       Ali
-       Mehmet
-       Ahmet
-       Burak
-       Hasan
-       Emre
-
-       2. gün
-       Mehmet
-       Ahmet
-       Burak
-       Hasan
-       Emre
-       Ali
-
-       şeklinde ilerler.
-
-       Böylece aynı kişi sürekli
-       aynı saatte kalmaz.
+    EKRANA YAZDIR
     */
 
-    const day =
-        getDayNumber();
-
-    const start =
-        (
-            day %
-            active.length +
-            active.length
-        ) %
-        active.length;
+    let html = "";
 
 
-    const result = [];
+    sonuc.forEach((gun, index) => {
 
+        html += `
+        <div class="card">
 
-    for(
-        let i = 0;
-        i < SHIFT_TIMES.length;
-        i++
-    ){
+        <h2>📅 ${index + 1}. GÜN</h2>
+        `;
 
-        const index =
-            (
-                start + i
-            ) %
-            active.length;
+        gun.forEach((n, i) => {
 
+            html += `
+            <div class="shift">
 
-        result.push({
+                <div class="shift-title">
+                    ${n.bas} – ${n.bit}
+                </div>
 
-            start:
-                SHIFT_TIMES[i].start,
+                <div class="post">
+                    📍 Nöbet Yeri 1:
+                    <span class="person">
+                        ${n.yer1}
+                    </span>
+                </div>
 
-            end:
-                SHIFT_TIMES[i].end,
+                <div class="post">
+                    📍 Nöbet Yeri 2:
+                    <span class="person">
+                        ${n.yer2}
+                    </span>
+                </div>
 
-            person:
-                active[index].name
-
+            </div>
+            `;
         });
 
-    }
-
-
-    return result;
-
-}
-
-
-/* =====================================================
-   ÇİZELGEYİ GÖSTER
-===================================================== */
-
-function renderShifts(){
-
-    const shifts =
-        generateShifts();
-
-
-    if(shifts.length === 0){
-
-        shiftList.innerHTML = `
-
-            <div class="empty">
-
-                Önce en az bir
-                aktif personel ekle.
-
-            </div>
-
-        `;
-
-        return;
-
-    }
-
-
-    shiftList.innerHTML =
-        shifts.map(
-            shift => `
-
-                <div class="shift">
-
-                    <div>
-
-                        <div class="shift-time">
-
-                            ${shift.start}
-                            –
-                            ${shift.end}
-
-                        </div>
-
-                        <div class="shift-name">
-
-                            ${escapeHTML(
-                                shift.person
-                            )}
-
-                        </div>
-
-                    </div>
-
-                    <div class="shift-badge">
-
-                        NÖBET
-
-                    </div>
-
-                </div>
-
-            `
-        ).join("");
-
-}
-
-
-/* =====================================================
-   PERSONELLERİ GÖSTER
-===================================================== */
-
-function renderPeople(){
-
-    activeCount.textContent =
-        getActivePeople().length;
-
-
-    if(people.length === 0){
-
-        personList.innerHTML = `
-
-            <div class="empty">
-
-                Henüz personel eklenmedi.
-
-            </div>
-
-        `;
-
-        return;
-
-    }
-
-
-    personList.innerHTML =
-        people.map(
-            (person,index) => `
-
-                <div class="person">
-
-                    <div class="person-info">
-
-                        <div class="person-name">
-
-                            ${escapeHTML(
-                                person.name
-                            )}
-
-                        </div>
-
-                        <div
-                            class="
-                                person-status
-                                ${
-                                    person.active
-                                    ? ""
-                                    : "off"
-                                }
-                            "
-                        >
-
-                            ${
-                                person.active
-                                ? "● Aktif"
-                                : "● Pasif / Dışarıda"
-                            }
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="person-buttons">
-
-                        <button
-                            class="btn-gray"
-                            onclick="
-                                togglePerson(${index})
-                            "
-                        >
-
-                            ${
-                                person.active
-                                ? "Pasif"
-                                : "Aktif"
-                            }
-
-                        </button>
-
-
-                        <button
-                            class="btn-red"
-                            onclick="
-                                deletePerson(${index})
-                            "
-                        >
-
-                            Sil
-
-                        </button>
-
-                    </div>
-
-                </div>
-
-            `
-        ).join("");
-
-}
-
-
-/* =====================================================
-   TARİH YAZISI
-===================================================== */
-
-function renderDateText(){
-
-    if(!dateInput.value){
-
-        dateText.textContent = "";
-
-        return;
-
-    }
-
-
-    const date =
-        new Date(
-            dateInput.value +
-            "T12:00:00"
-        );
-
-
-    const formatted =
-        date.toLocaleDateString(
-            "tr-TR",
-            {
-                weekday:"long",
-                day:"numeric",
-                month:"long",
-                year:"numeric"
-            }
-        );
-
-
-    dateText.textContent =
-        formatted;
-
-}
-
-
-/* =====================================================
-   HER ŞEYİ YENİLE
-===================================================== */
-
-function render(){
-
-    renderShifts();
-
-    renderPeople();
-
-    renderDateText();
-
-}
-
-
-/* =====================================================
-   PERSONEL EKLE
-===================================================== */
-
-function addPerson(){
-
-    const name =
-        nameInput.value.trim();
-
-
-    if(!name){
-
-        alert(
-            "Önce bir isim yaz."
-        );
-
-        return;
-
-    }
-
-
-    const exists =
-        people.some(
-            person =>
-                person.name.toLowerCase()
-                === name.toLowerCase()
-        );
-
-
-    if(exists){
-
-        alert(
-            "Bu isim zaten ekli."
-        );
-
-        return;
-
-    }
-
-
-    people.push({
-
-        id:
-            Date.now() +
-            Math.random(),
-
-        name:name,
-
-        active:true
-
+        html += `</div>`;
     });
-
-
-    nameInput.value = "";
-
-    save();
-
-    render();
-
-}
-
-
-/* =====================================================
-   AKTİF / PASİF
-===================================================== */
-
-function togglePerson(index){
-
-    if(!people[index]){
-
-        return;
-
-    }
-
-
-    people[index].active =
-        !people[index].active;
-
-
-    save();
-
-    render();
-
-}
-
-
-/* =====================================================
-   SİL
-===================================================== */
-
-function deletePerson(index){
-
-    if(!people[index]){
-
-        return;
-
-    }
-
-
-    const name =
-        people[index].name;
-
-
-    const answer =
-        confirm(
-            name +
-            " kişisini tamamen silmek istiyor musun?"
-        );
-
-
-    if(!answer){
-
-        return;
-
-    }
-
-
-    people.splice(
-        index,
-        1
-    );
-
-
-    save();
-
-    render();
-
-}
-
-
-/* =====================================================
-   HER ŞEYİ SİL
-===================================================== */
-
-function resetAll(){
-
-    if(people.length === 0){
-
-        return;
-
-    }
-
-
-    const answer =
-        confirm(
-            "Bütün personel listesini silmek istiyor musun?"
-        );
-
-
-    if(!answer){
-
-        return;
-
-    }
-
-
-    people = [];
-
-    save();
-
-    render();
-
-}
-
-
-/* =====================================================
-   ENTER İLE EKLE
-===================================================== */
-
-nameInput.addEventListener(
-    "keydown",
-    function(event){
-
-        if(event.key === "Enter"){
-
-            addPerson();
-
-        }
-
-    }
-);
-
-
-/* =====================================================
-   TARİH DEĞİŞİNCE
-===================================================== */
-
-dateInput.addEventListener(
-    "change",
-    function(){
-
-        render();
-
-    }
-);
-
-
-/* =====================================================
-   BAŞLAT
-===================================================== */
-
-render();
-
-</script>
-
-</body>
-</html>
