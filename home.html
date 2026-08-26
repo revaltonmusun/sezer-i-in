@@ -2,477 +2,484 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nöbet Sistemi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+<title>MGRS / UTM Harita</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/proj4/dist/proj4.js"></script>
 
 <style>
-* {
-    box-sizing: border-box;
+html,body{
+    margin:0;
+    padding:0;
+    width:100%;
+    height:100%;
+    font-family:Arial,sans-serif;
+    background:#111;
 }
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #111827;
-    color: white;
+#map{
+    width:100%;
+    height:100%;
 }
 
-.container {
-    max-width: 900px;
-    margin: auto;
-    padding: 20px;
+.panel{
+    position:absolute;
+    z-index:1000;
+    left:10px;
+    right:10px;
+    bottom:10px;
+    background:rgba(20,20,20,.95);
+    color:white;
+    border-radius:15px;
+    padding:15px;
+    box-shadow:0 5px 25px rgba(0,0,0,.5);
 }
 
-h1 {
-    text-align: center;
-    margin-bottom: 25px;
+.title{
+    font-size:19px;
+    font-weight:bold;
+    margin-bottom:10px;
 }
 
-.card {
-    background: #1f2937;
-    padding: 18px;
-    border-radius: 15px;
-    margin-bottom: 18px;
+.row{
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px solid #333;
+    padding:7px 0;
 }
 
-label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: bold;
+.label{
+    color:#aaa;
 }
 
-textarea,
-input,
-select {
-    width: 100%;
-    padding: 12px;
-    border-radius: 10px;
-    border: none;
-    margin-bottom: 12px;
-    font-size: 16px;
+.value{
+    font-weight:bold;
+    text-align:right;
 }
 
-textarea {
-    min-height: 130px;
-    resize: vertical;
+button{
+    width:100%;
+    border:0;
+    border-radius:10px;
+    padding:12px;
+    margin-top:10px;
+    font-size:16px;
+    font-weight:bold;
 }
 
-button {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 10px;
-    background: #2563eb;
-    color: white;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
+.location{
+    background:#1976d2;
+    color:white;
 }
 
-button:active {
-    transform: scale(.98);
+.copy{
+    background:#2e7d32;
+    color:white;
 }
 
-.shift {
-    background: #374151;
-    padding: 15px;
-    margin-bottom: 12px;
-    border-radius: 12px;
-}
-
-.shift-title {
-    font-size: 18px;
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-
-.post {
-    background: #111827;
-    padding: 10px;
-    border-radius: 8px;
-    margin-top: 7px;
-}
-
-.small {
-    color: #9ca3af;
-    font-size: 13px;
-}
-
-.person {
-    display: inline-block;
-    background: #2563eb;
-    padding: 6px 10px;
-    border-radius: 8px;
-    margin: 3px;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
-    gap: 8px;
-}
-
-.stat {
-    background: #111827;
-    padding: 10px;
-    border-radius: 10px;
-    text-align: center;
+#status{
+    text-align:center;
+    color:#aaa;
+    font-size:13px;
+    margin-top:7px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div id="map"></div>
 
-<h1>🪖 NÖBET SİSTEMİ</h1>
+<div class="panel">
 
-<div class="card">
+    <div class="title">🗺️ MGRS / UTM KOORDİNAT</div>
 
-<label>Personel sayısı</label>
-<input id="personelSayisi" type="number" min="3" value="4">
+    <div class="row">
+        <span class="label">Enlem</span>
+        <span class="value" id="lat">-</span>
+    </div>
 
-<label>Personel isimleri</label>
-<textarea id="isimler" placeholder="Her satıra bir isim yaz:
+    <div class="row">
+        <span class="label">Boylam</span>
+        <span class="value" id="lon">-</span>
+    </div>
 
-Ahmet
-Mehmet
-Ali
-Veli"></textarea>
+    <div class="row">
+        <span class="label">UTM Zone</span>
+        <span class="value" id="zone">-</span>
+    </div>
 
-<label>Kaç günlük nöbet çizelgesi?</label>
-<select id="gunSayisi">
-    <option value="1">1 Gün</option>
-    <option value="3">3 Gün</option>
-    <option value="7" selected>7 Gün</option>
-    <option value="15">15 Gün</option>
-    <option value="30">30 Gün</option>
-</select>
+    <div class="row">
+        <span class="label">Easting</span>
+        <span class="value" id="east">-</span>
+    </div>
 
-<button onclick="nobetOlustur()">NÖBETİ OLUŞTUR</button>
+    <div class="row">
+        <span class="label">Northing</span>
+        <span class="value" id="north">-</span>
+    </div>
 
-</div>
+    <div class="row">
+        <span class="label">MGRS</span>
+        <span class="value" id="mgrs">-</span>
+    </div>
 
-<div id="sonuc"></div>
+    <button class="location" onclick="getLocation()">
+        📍 KONUMUMU BUL
+    </button>
+
+    <button class="copy" onclick="copyCoordinates()">
+        📋 KOORDİNATLARI KOPYALA
+    </button>
+
+    <div id="status">
+        Haritada istediğin noktaya dokun.
+    </div>
 
 </div>
 
 <script>
 
-const nobetler = [
-    {bas:"06:00", bit:"09:00", saat:3},
-    {bas:"09:00", bit:"12:00", saat:3},
-    {bas:"12:00", bit:"15:00", saat:3},
-    {bas:"15:00", bit:"18:00", saat:3},
-    {bas:"18:00", bit:"22:00", saat:4},
-    {bas:"22:00", bit:"02:00", saat:4},
-    {bas:"02:00", bit:"06:00", saat:4}
-];
+/* =========================
+   HARİTA
+========================= */
+
+const map = L.map("map", {
+    zoomControl:true
+}).setView([35.1856,33.3823], 10);
 
 
-/*
--------------------------------------------------------
-NÖBET UYGUNLUK SİSTEMİ
+/* OpenStreetMap */
 
-Her nöbetin ardından kişinin hangi nöbetlere
-daha uygun olduğu burada belirleniyor.
+L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+        maxZoom:19,
+        attribution:"© OpenStreetMap"
+    }
+).addTo(map);
 
-Özellikle:
 
-22-02 -> 09-12 / 15-18 / 02-06
-18-22 -> 06-09 / 12-15 / 22-02
+/* =========================
+   DEĞİŞKENLER
+========================= */
 
-kurallarını sisteme dahil ediyoruz.
--------------------------------------------------------
-*/
+let marker = null;
 
-function uygunlukOncekiNobete(previous, current) {
+let currentData = {
+    lat:null,
+    lon:null,
+    zone:null,
+    easting:null,
+    northing:null,
+    mgrs:null
+};
 
-    if (previous === -1) return 0;
 
-    // 22-02 sonrası
-    if (previous === 5) {
-        if ([1,3,6].includes(current)) return 0;
-        return 100;
+/* =========================
+   UTM HESAPLAMA
+========================= */
+
+function getUTM(lat,lon){
+
+    let zone = Math.floor((lon + 180) / 6) + 1;
+
+    if(lon === 180){
+        zone = 60;
     }
 
-    // 18-22 sonrası
-    if (previous === 4) {
-        if ([0,2,5].includes(current)) return 0;
-        return 100;
+    let hemisphere = lat >= 0 ? "N" : "S";
+
+    let epsg;
+
+    if(lat >= 0){
+        epsg = "EPSG:" + (32600 + zone);
+    }else{
+        epsg = "EPSG:" + (32700 + zone);
     }
 
-    // Diğer nöbetlerde de mümkün olduğunca
-    // yakın arka arkaya nöbet vermiyoruz.
+    const result = proj4(
+        "EPSG:4326",
+        epsg,
+        [lon,lat]
+    );
 
-    const fark = Math.abs(current - previous);
-
-    if (fark === 1) return 80;
-    if (fark === 2) return 30;
-
-    return 0;
+    return {
+        zone:zone,
+        hemisphere:hemisphere,
+        easting:result[0],
+        northing:result[1]
+    };
 }
 
 
-/*
-Personelin o güne kadar kaç nöbet tuttuğunu hesaplar.
-Adalet için en az nöbet tutanı öne çıkarıyoruz.
-*/
-function adaletPuani(person, gun, nobet) {
+/* =========================
+   MGRS
+========================= */
 
-    let puan = 0;
+function getMGRS(lat,lon){
 
-    // Toplam nöbet sayısı
-    puan += person.toplam * 20;
+    const utm = getUTM(lat,lon);
 
-    // Toplam saat
-    puan += person.saat * 5;
+    const zone = utm.zone;
 
-    // Son nöbetle uyumluluk
-    puan += uygunlukOncekiNobete(person.sonNobet, nobet);
+    const easting = utm.easting;
+    const northing = utm.northing;
 
-    // Aynı nöbeti sürekli vermemek
-    if (person.sonNobet === nobet) {
-        puan += 50;
+    /*
+       Latitude band
+    */
+
+    const bands = "CDEFGHJKLMNPQRSTUVWXX";
+
+    let bandIndex = Math.floor((lat + 80) / 8);
+
+    if(bandIndex < 0) bandIndex = 0;
+    if(bandIndex > 19) bandIndex = 19;
+
+    const band = bands[bandIndex];
+
+
+    /*
+       100 km sütun harfleri
+    */
+
+    const columnSets = [
+        "ABCDEFGH",
+        "JKLMNPQR",
+        "STUVWXYZ"
+    ];
+
+    const set = (zone - 1) % 3;
+
+    const column = Math.floor(easting / 100000);
+
+    const columnLetter =
+        columnSets[set][column - 1] || "?";
+
+
+    /*
+       100 km satır harfleri
+    */
+
+    const rowSets = [
+        "ABCDEFGHJKLMNPQR",
+        "FGHJKLMNPQRSTUV",
+        "ABCDEFGHJKLMNPQR"
+    ];
+
+    let row = Math.floor(northing / 100000) % 20;
+
+    if(zone % 2 === 0){
+        row += 5;
+        row %= 20;
     }
 
-    // Aynı kişiyi aynı gün çok fazla kullanmamak
-    if (person.bugun >= 1) {
-        puan += 100;
-    }
+    const rowLetter = rowSets[set][row] || "?";
 
-    // Aynı kişiye arka arkaya nöbet vermemek
-    if (person.sonNobet !== -1) {
 
-        const fark = Math.abs(nobet - person.sonNobet);
+    /*
+       1 metre hassasiyet
+    */
 
-        if (fark === 1) {
-            puan += 150;
-        }
-    }
+    const eastRemainder =
+        Math.floor(easting % 100000)
+        .toString()
+        .padStart(5,"0");
 
-    // Rastgele küçük değer:
-    // eşit kişiler arasında sürekli aynı kişi seçilmesin.
-    puan += Math.random() * 5;
+    const northRemainder =
+        Math.floor(northing % 100000)
+        .toString()
+        .padStart(5,"0");
 
-    return puan;
+
+    return (
+        zone +
+        band +
+        " " +
+        columnLetter +
+        rowLetter +
+        " " +
+        eastRemainder +
+        " " +
+        northRemainder
+    );
 }
 
 
-function siralaPersoneller(personeller, nobet) {
+/* =========================
+   NOKTA SEÇ
+========================= */
 
-    return [...personeller].sort((a,b) => {
+function selectPoint(lat,lon){
 
-        const pa = adaletPuani(a,0,nobet);
-        const pb = adaletPuani(b,0,nobet);
+    const utm = getUTM(lat,lon);
 
-        return pa - pb;
-    });
-}
+    const mgrs = getMGRS(lat,lon);
+
+    currentData = {
+        lat:lat,
+        lon:lon,
+        zone:utm.zone + utm.hemisphere,
+        easting:utm.easting,
+        northing:utm.northing,
+        mgrs:mgrs
+    };
 
 
-/*
-İki farklı nöbet yeri için iki kişi seçer.
-*/
-function ikiKisiSec(personeller, nobet) {
+    document.getElementById("lat").innerText =
+        lat.toFixed(6);
 
-    let sirali = siralaPersoneller(personeller, nobet);
+    document.getElementById("lon").innerText =
+        lon.toFixed(6);
 
-    // Uygun olanları önceliklendir
-    let uygun = sirali.filter(p => {
+    document.getElementById("zone").innerText =
+        utm.zone + " " + utm.hemisphere;
 
-        if (p.sonNobet === -1) return true;
+    document.getElementById("east").innerText =
+        Math.round(utm.easting) + " m";
 
-        return uygunlukOncekiNobete(p.sonNobet,nobet) < 100;
-    });
+    document.getElementById("north").innerText =
+        Math.round(utm.northing) + " m";
 
-    if (uygun.length < 2) {
-        uygun = sirali;
+    document.getElementById("mgrs").innerText =
+        mgrs;
+
+    document.getElementById("status").innerText =
+        "Seçilen nokta güncellendi.";
+
+
+    if(marker){
+        map.removeLayer(marker);
     }
 
-    return [uygun[0], uygun[1]];
+    marker = L.marker([lat,lon])
+        .addTo(map)
+        .bindPopup(
+            "<b>MGRS</b><br>" +
+            mgrs +
+            "<br><br>" +
+            "<b>UTM:</b> " +
+            utm.zone + " " +
+            utm.hemisphere +
+            "<br>E: " +
+            Math.round(utm.easting) +
+            "<br>N: " +
+            Math.round(utm.northing)
+        )
+        .openPopup();
 }
 
 
-function nobetOlustur() {
+/* =========================
+   HARİTAYA TIKLAMA
+========================= */
 
-    const isimMetni = document.getElementById("isimler").value.trim();
+map.on("click",function(e){
 
-    if (!isimMetni) {
-        alert("Önce personel isimlerini yaz.");
+    selectPoint(
+        e.latlng.lat,
+        e.latlng.lng
+    );
+
+});
+
+
+/* =========================
+   TELEFON KONUMU
+========================= */
+
+function getLocation(){
+
+    if(!navigator.geolocation){
+
+        alert("Bu cihaz konum özelliğini desteklemiyor.");
         return;
     }
 
-    let isimler = isimMetni
-        .split("\n")
-        .map(x => x.trim())
-        .filter(x => x.length > 0);
+    document.getElementById("status").innerText =
+        "Konum aranıyor...";
 
-    const sayi = parseInt(
-        document.getElementById("personelSayisi").value
+    navigator.geolocation.getCurrentPosition(
+
+        function(position){
+
+            const lat =
+                position.coords.latitude;
+
+            const lon =
+                position.coords.longitude;
+
+            map.setView(
+                [lat,lon],
+                17
+            );
+
+            selectPoint(lat,lon);
+
+        },
+
+        function(error){
+
+            document.getElementById("status").innerText =
+                "Konum alınamadı. Tarayıcıdan konum izni ver.";
+
+            alert(
+                "Konum alınamadı.\n\n" +
+                "iPhone Ayarlar → Safari → Konum → İzin ver."
+            );
+
+        },
+
+        {
+            enableHighAccuracy:true,
+            timeout:10000,
+            maximumAge:0
+        }
     );
+}
 
-    if (isimler.length !== sayi) {
 
-        alert(
-            "Personel sayısı ile yazdığın isim sayısı aynı olmalı.\n\n" +
-            "Girilen isim: " + isimler.length +
-            "\nGirilen personel sayısı: " + sayi
-        );
+/* =========================
+   KOPYALA
+========================= */
 
+function copyCoordinates(){
+
+    if(!currentData.lat){
+
+        alert("Önce haritadan bir nokta seç.");
         return;
     }
 
-    const gunSayisi = parseInt(
-        document.getElementById("gunSayisi").value
-    );
+    const text =
+`MGRS: ${currentData.mgrs}
+UTM Zone: ${currentData.zone}
+Easting: ${Math.round(currentData.easting)} m
+Northing: ${Math.round(currentData.northing)} m
+Enlem: ${currentData.lat.toFixed(6)}
+Boylam: ${currentData.lon.toFixed(6)}`;
 
+    navigator.clipboard.writeText(text)
+    .then(function(){
 
-    /*
-    PERSONEL NESNELERİ
-    */
+        document.getElementById("status").innerText =
+            "Koordinatlar panoya kopyalandı.";
 
-    let personeller = isimler.map(isim => ({
-        isim: isim,
-        toplam: 0,
-        saat: 0,
-        sonNobet: -1,
-        bugun: 0,
-        nobetler: []
-    }));
+    })
+    .catch(function(){
 
+        alert(text);
 
-    let sonuc = [];
-
-    /*
-    HER GÜN
-    */
-
-    for (let gun = 1; gun <= gunSayisi; gun++) {
-
-        personeller.forEach(p => {
-            p.bugun = 0;
-        });
-
-        let gunSonucu = [];
-
-
-        /*
-        7 nöbeti sırayla dağıtıyoruz.
-        */
-
-        for (let n = 0; n < nobetler.length; n++) {
-
-            const secilenler = ikiKisiSec(personeller,n);
-
-
-            let yer1 = secilenler[0];
-            let yer2 = secilenler[1];
-
-
-            /*
-            Eğer aynı kişi yanlışlıkla seçilirse
-            başka kişi bul.
-            */
-
-            if (yer1 === yer2) {
-
-                let alternatif =
-                    personeller.find(p => p !== yer1);
-
-                if (alternatif) {
-                    yer2 = alternatif;
-                }
-            }
-
-
-            /*
-            SONUCA EKLE
-            */
-
-            gunSonucu.push({
-                nobet: n,
-                bas: nobetler[n].bas,
-                bit: nobetler[n].bit,
-                yer1: yer1.isim,
-                yer2: yer2.isim
-            });
-
-
-            /*
-            İSTATİSTİKLERİ GÜNCELLE
-            */
-
-            yer1.toplam++;
-            yer2.toplam++;
-
-            yer1.saat += nobetler[n].saat;
-            yer2.saat += nobetler[n].saat;
-
-            yer1.sonNobet = n;
-            yer2.sonNobet = n;
-
-            yer1.bugun++;
-            yer2.bugun++;
-
-            yer1.nobetler.push(
-                "Gün " + gun + " " +
-                nobetler[n].bas + "-" +
-                nobetler[n].bit
-            );
-
-            yer2.nobetler.push(
-                "Gün " + gun + " " +
-                nobetler[n].bas + "-" +
-                nobetler[n].bit
-            );
-        }
-
-        sonuc.push(gunSonucu);
-    }
-
-
-    /*
-    EKRANA YAZDIR
-    */
-
-    let html = "";
-
-
-    sonuc.forEach((gun, index) => {
-
-        html += `
-        <div class="card">
-
-        <h2>📅 ${index + 1}. GÜN</h2>
-        `;
-
-        gun.forEach((n, i) => {
-
-            html += `
-            <div class="shift">
-
-                <div class="shift-title">
-                    ${n.bas} – ${n.bit}
-                </div>
-
-                <div class="post">
-                    📍 Nöbet Yeri 1:
-                    <span class="person">
-                        ${n.yer1}
-                    </span>
-                </div>
-
-                <div class="post">
-                    📍 Nöbet Yeri 2:
-                    <span class="person">
-                        ${n.yer2}
-                    </span>
-                </div>
-
-            </div>
-            `;
-        });
-
-        html += `</div>`;
     });
+}
+
+</script>
+
+</body>
+</html>
