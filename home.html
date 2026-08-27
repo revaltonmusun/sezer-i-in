@@ -2,1672 +2,1555 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 
-<title>MGRS AIR MAP</title>
-
-<link rel="stylesheet"
-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-<script src="https://cdn.jsdelivr.net/npm/proj4@2.15.0/dist/proj4.js"></script>
+<title>Revalton Tools</title>
 
 <style>
+
 *{
- box-sizing:border-box;
- -webkit-tap-highlight-color:transparent;
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    -webkit-tap-highlight-color:transparent;
 }
 
 html,body{
- margin:0;
- width:100%;
- height:100%;
- overflow:hidden;
- font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial;
- background:#071014;
+    width:100%;
+    min-height:100%;
+    font-family:Arial,Helvetica,sans-serif;
+    color:white;
+    background:#03040a;
 }
 
-#map{
- position:absolute;
- inset:0;
+body{
+    overflow-x:hidden;
 }
 
-/* ÜST BAR */
+/* NEON ARKA PLAN */
 
-.top{
- position:absolute;
- z-index:5000;
- top:10px;
- left:10px;
- right:10px;
- height:55px;
+body::before{
+    content:"";
+    position:fixed;
+    inset:-30%;
+    background:
+        radial-gradient(
+            circle at 50% 110%,
+            rgba(0,255,255,.28),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 20% 80%,
+            rgba(0,120,255,.16),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(150,0,255,.16),
+            transparent 25%
+        );
+    filter:blur(35px);
+    pointer-events:none;
+    z-index:-3;
+}
 
- background:rgba(7,14,18,.96);
- border:1px solid #405057;
- border-radius:16px;
+/* GRID */
 
- display:flex;
- align-items:center;
- justify-content:space-between;
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+        linear-gradient(
+            rgba(0,255,255,.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0,255,255,.035) 1px,
+            transparent 1px
+        );
+    background-size:40px 40px;
+    mask-image:linear-gradient(
+        to bottom,
+        transparent,
+        black 30%,
+        black 70%,
+        transparent
+    );
+    pointer-events:none;
+    z-index:-2;
+}
 
- padding:0 14px;
- color:white;
+/* ALT REVALTON */
 
- box-shadow:0 5px 25px #0009;
+.neonBrand{
+    position:fixed;
+    left:50%;
+    bottom:-8px;
+    transform:translateX(-50%);
+    font-size:clamp(55px,17vw,190px);
+    font-weight:1000;
+    letter-spacing:10px;
+    white-space:nowrap;
+    color:transparent;
+    -webkit-text-stroke:1px rgba(0,255,255,.45);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.85),
+            rgba(0,255,255,.2)
+        );
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    filter:
+        drop-shadow(0 0 8px rgba(0,255,255,.45))
+        drop-shadow(0 0 35px rgba(0,150,255,.35));
+
+    opacity:.25;
+    z-index:-1;
+    pointer-events:none;
+}
+
+/* CONTAINER */
+
+.container{
+    width:min(1100px,94%);
+    margin:auto;
+    padding:25px 0 100px;
+}
+
+/* HEADER */
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:28px;
 }
 
 .logo{
- font-size:16px;
- font-weight:800;
+    font-size:27px;
+    font-weight:900;
+    letter-spacing:3px;
 }
 
-.live{
- font-size:11px;
- color:#55ff98;
+.logo span{
+    color:#00f5ff;
+    text-shadow:
+        0 0 8px #00f5ff,
+        0 0 25px #00f5ff;
 }
 
-.live.error{
- color:#ff6767;
+.version{
+    font-size:11px;
+    color:#80939c;
+    border:1px solid #20343a;
+    padding:7px 10px;
+    border-radius:20px;
+    background:#081014aa;
 }
 
-/* KATLAR */
+/* HERO */
 
-.layers{
- position:absolute;
- z-index:5000;
- top:76px;
- left:10px;
-
- width:190px;
-
- padding:10px;
-
- background:rgba(7,14,18,.96);
- border:1px solid #405057;
- border-radius:15px;
-
- color:white;
-
- box-shadow:0 5px 25px #0009;
+.hero{
+    text-align:center;
+    padding:25px 10px 35px;
 }
 
-.layers-title{
- color:#819097;
- font-size:10px;
- margin-bottom:5px;
+.hero small{
+    color:#00eaff;
+    letter-spacing:4px;
+    font-size:10px;
 }
 
-.layer{
- height:37px;
-
- display:flex;
- align-items:center;
- justify-content:space-between;
-
- border-bottom:1px solid #29363b;
-
- font-size:13px;
+.hero h1{
+    margin-top:10px;
+    font-size:clamp(34px,8vw,70px);
+    line-height:1;
+    letter-spacing:-2px;
 }
 
-.layer:last-child{
- border-bottom:0;
+.hero h1 span{
+    color:#00f5ff;
+    text-shadow:
+        0 0 10px #00f5ff,
+        0 0 35px rgba(0,245,255,.6);
 }
 
-/* SWITCH */
-
-.switch{
- width:38px;
- height:21px;
-
- border-radius:20px;
- background:#303a3f;
-
- position:relative;
+.hero p{
+    margin:15px auto 0;
+    max-width:600px;
+    color:#8c9ba2;
+    font-size:14px;
+    line-height:1.6;
 }
 
-.switch.on{
- background:#168548;
-}
-
-.switch:after{
- content:"";
-
- position:absolute;
-
- width:17px;
- height:17px;
-
- left:2px;
- top:2px;
-
- background:#fff;
-
- border-radius:50%;
-
- transition:.2s;
-}
-
-.switch.on:after{
- left:19px;
-}
-
-/* ARAMA */
+/* SEARCH */
 
 .search{
- position:absolute;
-
- z-index:5000;
-
- top:76px;
- left:210px;
- right:65px;
+    margin:0 auto 22px;
+    max-width:600px;
+    position:relative;
 }
 
 .search input{
- width:100%;
- height:43px;
-
- border-radius:12px;
-
- border:1px solid #405057;
-
- background:rgba(7,14,18,.96);
-
- color:#fff;
-
- outline:none;
-
- padding:0 12px;
-
- font-size:12px;
+    width:100%;
+    height:52px;
+    border-radius:15px;
+    border:1px solid #23434a;
+    outline:none;
+    background:#071015dd;
+    color:white;
+    padding:0 18px;
+    font-size:14px;
+    box-shadow:
+        0 0 25px rgba(0,255,255,.05);
 }
 
-.search input::placeholder{
- color:#77858b;
+.search input:focus{
+    border-color:#00eaff;
+    box-shadow:
+        0 0 20px rgba(0,234,255,.15);
 }
 
-/* BUTONLAR */
+/* KATEGORİ */
+
+.categories{
+    display:flex;
+    gap:8px;
+    overflow:auto;
+    padding:4px 2px 14px;
+    margin-bottom:8px;
+}
+
+.categories button{
+    flex:none;
+    border:1px solid #233c42;
+    background:#071014cc;
+    color:#9aabb0;
+    padding:9px 14px;
+    border-radius:20px;
+    font-size:11px;
+}
+
+.categories button.active{
+    color:#001012;
+    background:#00eaff;
+    border-color:#00eaff;
+    box-shadow:0 0 15px rgba(0,234,255,.3);
+}
+
+/* TOOL GRID */
 
 .tools{
- position:absolute;
-
- z-index:5000;
-
- top:128px;
- right:10px;
-
- display:flex;
- flex-direction:column;
-
- gap:7px;
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(155px,1fr));
+    gap:12px;
 }
 
+/* CARD */
+
 .tool{
- width:44px;
- height:44px;
+    position:relative;
+    min-height:150px;
+    padding:18px;
+    border:1px solid #1e343a;
+    border-radius:18px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15,27,32,.95),
+            rgba(5,10,14,.92)
+        );
+    overflow:hidden;
+    cursor:pointer;
+    transition:.2s;
+}
 
- border:1px solid #405057;
- border-radius:12px;
-
- background:rgba(7,14,18,.96);
-
- color:white;
-
- font-size:19px;
-
- box-shadow:0 4px 15px #0008;
+.tool::before{
+    content:"";
+    position:absolute;
+    width:80px;
+    height:80px;
+    right:-25px;
+    top:-25px;
+    background:#00eaff;
+    filter:blur(45px);
+    opacity:.12;
 }
 
 .tool:active{
- transform:scale(.92);
+    transform:scale(.97);
 }
 
-/* PANEL */
-
-.panel{
- position:absolute;
-
- z-index:5000;
-
- left:10px;
- right:10px;
- bottom:10px;
-
- max-height:44vh;
-
- overflow:auto;
-
- background:rgba(7,14,18,.98);
-
- border:1px solid #405057;
- border-radius:18px;
-
- padding:13px;
-
- color:white;
-
- box-shadow:0 -5px 25px #000a;
+.tool:hover{
+    transform:translateY(-3px);
+    border-color:#00d9e8;
+    box-shadow:
+        0 0 25px rgba(0,234,255,.1);
 }
 
-.panel-title{
- display:flex;
- align-items:center;
- justify-content:space-between;
-
- font-size:15px;
- font-weight:800;
-
- margin-bottom:9px;
+.icon{
+    width:44px;
+    height:44px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:13px;
+    background:#0b1b20;
+    border:1px solid #21444c;
+    font-size:22px;
+    margin-bottom:15px;
 }
 
-.closePanel{
- width:30px;
- height:30px;
-
- border:0;
- border-radius:8px;
-
- background:#29353a;
-
- color:white;
-
- font-size:15px;
- font-weight:bold;
+.tool h3{
+    font-size:14px;
 }
 
-.empty{
- color:#839096;
-
- font-size:12px;
-
- line-height:1.7;
-}
-
-.hidden{
- display:none!important;
+.tool p{
+    margin-top:6px;
+    color:#708087;
+    font-size:10px;
+    line-height:1.5;
 }
 
 .badge{
- display:inline-block;
-
- padding:5px 8px;
-
- border-radius:7px;
-
- background:#16472e;
-
- color:#66ff9e;
-
- font-size:10px;
-
- margin-bottom:9px;
+    position:absolute;
+    right:12px;
+    top:12px;
+    font-size:8px;
+    color:#00eaff;
+    border:1px solid #15505a;
+    padding:4px 6px;
+    border-radius:8px;
 }
 
-.grid{
- display:grid;
+/* FOOTER */
 
- grid-template-columns:1fr 1fr;
-
- gap:7px;
+footer{
+    text-align:center;
+    margin-top:50px;
+    color:#53636a;
+    font-size:10px;
 }
 
-.item{
- background:#141e22;
-
- border-radius:8px;
-
- padding:8px;
+footer strong{
+    color:#00eaff;
+    text-shadow:0 0 10px rgba(0,234,255,.5);
 }
 
-.full{
- grid-column:1/3;
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.72);
+    backdrop-filter:blur(12px);
+    display:none;
+    justify-content:center;
+    align-items:flex-end;
+    z-index:100;
 }
 
-.label{
- display:block;
-
- color:#819096;
-
- font-size:9px;
+.modal.show{
+    display:flex;
 }
 
-.value{
- display:block;
-
- margin-top:3px;
-
- font-size:12px;
- font-weight:700;
-
- word-break:break-word;
+.modalBox{
+    width:min(600px,100%);
+    max-height:85vh;
+    overflow:auto;
+    background:#081014;
+    border:1px solid #24515a;
+    border-radius:25px 25px 0 0;
+    padding:22px;
+    box-shadow:
+        0 -10px 60px rgba(0,234,255,.12);
 }
 
-.copy{
- width:100%;
- height:42px;
-
- margin-top:9px;
-
- border:0;
- border-radius:10px;
-
- background:#187542;
-
- color:white;
-
- font-weight:bold;
+.modalHeader{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
 }
 
-/* UÇAK */
-
-.air-icon{
- background:transparent!important;
- border:0!important;
+.modalHeader h2{
+    font-size:19px;
 }
 
-.plane{
- width:34px;
- height:34px;
-
- display:flex;
- align-items:center;
- justify-content:center;
-
- font-size:23px;
-
- filter:drop-shadow(0 2px 4px #000);
+.close{
+    width:40px;
+    height:40px;
+    border:1px solid #29434a;
+    border-radius:12px;
+    background:#101c20;
+    color:white;
+    font-size:20px;
 }
 
-/* YÜKLENİYOR */
+/* INPUT */
 
-.loading{
- position:absolute;
-
- z-index:6000;
-
- top:50%;
- left:50%;
-
- transform:translate(-50%,-50%);
-
- background:#10191d;
-
- border:1px solid #405057;
-
- color:white;
-
- padding:14px 18px;
-
- border-radius:12px;
-
- font-size:12px;
-
- display:none;
+.field{
+    margin-bottom:12px;
 }
+
+.field label{
+    display:block;
+    color:#71838a;
+    font-size:10px;
+    margin-bottom:6px;
+}
+
+.field input,
+.field textarea,
+.field select{
+    width:100%;
+    border:1px solid #203d43;
+    border-radius:12px;
+    background:#050b0e;
+    color:white;
+    padding:12px;
+    outline:none;
+}
+
+.field textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+.action{
+    width:100%;
+    border:0;
+    background:#00ddea;
+    color:#001012;
+    font-weight:bold;
+    padding:13px;
+    border-radius:12px;
+    margin-top:5px;
+}
+
+/* SONUÇ */
+
+.result{
+    margin-top:12px;
+    padding:14px;
+    border-radius:12px;
+    background:#0d1b20;
+    border:1px solid #21434a;
+    color:#00eaff;
+    word-break:break-word;
+    font-size:13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:500px){
+
+    .container{
+        padding-top:18px;
+    }
+
+    header{
+        margin-bottom:10px;
+    }
+
+    .tools{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .tool{
+        min-height:145px;
+        padding:15px;
+    }
+
+    .hero{
+        padding:25px 5px;
+    }
+
+}
+
 </style>
 </head>
 
 <body>
 
-<div id="map"></div>
+<div class="neonBrand">REVALTON</div>
 
-<div class="top">
- <div class="logo">◈ MGRS AIR MAP</div>
- <div id="live" class="live">● BAĞLANIYOR</div>
-</div>
+<div class="container">
 
-<div class="layers">
+<header>
 
- <div class="layers-title">KATMANLAR</div>
+    <div class="logo">
+        REVA<span>LTON</span>
+    </div>
 
- <div class="layer">
-  <span>✈️ Uçaklar</span>
-  <div id="airSwitch"
-       class="switch on"
-       onclick="toggleAircraft()"></div>
- </div>
+    <div class="version">
+        v1.0
+    </div>
 
- <div class="layer">
-  <span>🚁 Helikopter</span>
-  <div id="heliSwitch"
-       class="switch on"
-       onclick="toggleHelicopters()"></div>
- </div>
+</header>
 
- <div class="layer">
-  <span>📐 MGRS Grid</span>
-  <div id="gridSwitch"
-       class="switch"
-       onclick="toggleGrid()"></div>
- </div>
 
-</div>
+<section class="hero">
+
+    <small>REVALTON TARAFINDAN</small>
+
+    <h1>
+        TOOL<span>BOX</span>
+    </h1>
+
+    <p>
+        Günlük işler için hızlı, basit ve modern
+        web araçları.
+    </p>
+
+</section>
+
 
 <div class="search">
- <input
-  id="search"
-  placeholder="Çağrı kodu / ICAO / tescil ara..."
-  onkeydown="searchAircraft(event)"
- >
-</div>
 
-<div class="tools">
-
- <button class="tool" onclick="locateMe()">📍</button>
-
- <button class="tool" onclick="refreshAircraft()">🔄</button>
-
- <button class="tool" onclick="map.zoomIn()">+</button>
-
- <button class="tool" onclick="map.zoomOut()">−</button>
+    <input
+        id="search"
+        placeholder="🔎 Araç ara..."
+        oninput="searchTools()"
+    >
 
 </div>
 
-<div id="panel" class="panel">
 
- <div class="panel-title">
+<div class="categories">
 
-  <span>SEÇİLEN NESNE</span>
+    <button
+        class="active"
+        onclick="category('all',this)">
+        Tümü
+    </button>
 
-  <button class="closePanel"
-          onclick="closePanel()">✕</button>
+    <button
+        onclick="category('text',this)">
+        Metin
+    </button>
 
- </div>
+    <button
+        onclick="category('calc',this)">
+        Hesap
+    </button>
 
- <div id="empty" class="empty">
+    <button
+        onclick="category('generator',this)">
+        Üretici
+    </button>
 
-  Haritadaki bir uçak veya noktaya dokun.
-
-  <br><br>
-
-  ✈️ Uçak<br>
-  🚁 Helikopter<br>
-  📐 MGRS<br>
-  📐 UTM<br>
-  📍 Enlem / Boylam<br>
-  🛫 İrtifa<br>
-  💨 Hız<br>
-  🧭 Yön
-
- </div>
-
- <div id="details" class="hidden">
-
-  <div id="badge" class="badge">UÇAK</div>
-
-  <div class="grid">
-
-   <div class="item full">
-    <span class="label">MGRS</span>
-    <span id="mgrs" class="value">-</span>
-   </div>
-
-   <div class="item">
-    <span class="label">UTM ZONE</span>
-    <span id="zone" class="value">-</span>
-   </div>
-
-   <div class="item">
-    <span class="label">EASTING</span>
-    <span id="east" class="value">-</span>
-   </div>
-
-   <div class="item">
-    <span class="label">NORTHING</span>
-    <span id="north" class="value">-</span>
-   </div>
-
-   <div class="item">
-    <span class="label">ENLEM</span>
-    <span id="lat" class="value">-</span>
-   </div>
-
-   <div class="item">
-    <span class="label">BOYLAM</span>
-    <span id="lon" class="value">-</span>
-   </div>
-
-   <div class="item">
-    <span class="label">ÇAĞRI KODU</span>
-    <span id="callsign" class="value">-</span>
-   </div>
-
-   <div class="item">
-    <span class="label">ICAO</span>
-    <span id="icao" class="value">-</span>
-   </div>
-
-   <div class="item">
-    <span class="label">TESCİL</span>
-    <span id="registration" class="value">-</span>
-   </div>
-
-   <div class="item">
-    <span class="label">MODEL</span>
-    <span id="model" class="value">-</span>
-   </div>
-
-   <div class="item">
-    <span class="label">İRTİFA</span>
-    <span id="altitude" class="value">-</span>
-   </div>
-
-   <div class="item">
-    <span class="label">HIZ</span>
-    <span id="speed" class="value">-</span>
-   </div>
-
-   <div class="item">
-    <span class="label">YÖN</span>
-    <span id="heading" class="value">-</span>
-   </div>
-
-   <div class="item">
-    <span class="label">VERTİKAL HIZ</span>
-    <span id="vertical" class="value">-</span>
-   </div>
-
-   <div class="item">
-    <span class="label">SQUAWK</span>
-    <span id="squawk" class="value">-</span>
-   </div>
-
-   <div class="item">
-    <span class="label">DURUM</span>
-    <span id="statusText" class="value">-</span>
-   </div>
-
-  </div>
-
-  <button class="copy"
-          onclick="copyCoordinates()">
-   📋 MGRS / UTM KOPYALA
-  </button>
-
- </div>
+    <button
+        onclick="category('other',this)">
+        Diğer
+    </button>
 
 </div>
 
-<div id="loading" class="loading">
- ✈️ Hava araçları aranıyor...
+
+<div class="tools" id="tools">
+
+
+    <div
+        class="tool"
+        data-name="hesap makinesi hesap"
+        data-category="calc"
+        onclick="openTool('calc')">
+
+        <div class="icon">🧮</div>
+
+        <h3>Hesap Makinesi</h3>
+
+        <p>
+            Hızlı matematik işlemleri.
+        </p>
+
+        <div class="badge">HESAP</div>
+
+    </div>
+
+
+    <div
+        class="tool"
+        data-name="karakter kelime sayacı metin"
+        data-category="text"
+        onclick="openTool('counter')">
+
+        <div class="icon">🔢</div>
+
+        <h3>Metin Sayacı</h3>
+
+        <p>
+            Kelime ve karakter sayısını bul.
+        </p>
+
+        <div class="badge">METİN</div>
+
+    </div>
+
+
+    <div
+        class="tool"
+        data-name="şifre password güvenlik"
+        data-category="generator"
+        onclick="openTool('password')">
+
+        <div class="icon">🔐</div>
+
+        <h3>Şifre Üretici</h3>
+
+        <p>
+            Rastgele güçlü şifre oluştur.
+        </p>
+
+        <div class="badge">ÜRET</div>
+
+    </div>
+
+
+    <div
+        class="tool"
+        data-name="qr kare kod"
+        data-category="generator"
+        onclick="openTool('qr')">
+
+        <div class="icon">▣</div>
+
+        <h3>QR Oluşturucu</h3>
+
+        <p>
+            Metin veya link için QR oluştur.
+        </p>
+
+        <div class="badge">QR</div>
+
+    </div>
+
+
+    <div
+        class="tool"
+        data-name="not notepad yazı"
+        data-category="text"
+        onclick="openTool('notes')">
+
+        <div class="icon">📝</div>
+
+        <h3>Not Defteri</h3>
+
+        <p>
+            Notlarını cihazında sakla.
+        </p>
+
+        <div class="badge">NOT</div>
+
+    </div>
+
+
+    <div
+        class="tool"
+        data-name="kronometre zaman timer"
+        data-category="other"
+        onclick="openTool('timer')">
+
+        <div class="icon">⏱️</div>
+
+        <h3>Kronometre</h3>
+
+        <p>
+            Basit ve büyük ekranlı kronometre.
+        </p>
+
+        <div class="badge">ZAMAN</div>
+
+    </div>
+
+
+    <div
+        class="tool"
+        data-name="tarih gün hesapla"
+        data-category="calc"
+        onclick="openTool('date')">
+
+        <div class="icon">📅</div>
+
+        <h3>Tarih Hesapla</h3>
+
+        <p>
+            İki tarih arasındaki süreyi bul.
+        </p>
+
+        <div class="badge">TARİH</div>
+
+    </div>
+
+
+    <div
+        class="tool"
+        data-name="yüzde hesaplama"
+        data-category="calc"
+        onclick="openTool('percent')">
+
+        <div class="icon">％</div>
+
+        <h3>Yüzde Hesapla</h3>
+
+        <p>
+            Yüzde ve indirim hesaplamaları.
+        </p>
+
+        <div class="badge">HESAP</div>
+
+    </div>
+
+
 </div>
+
+
+<footer>
+
+    <div>
+        Crafted with ⚡ by
+        <strong>REVALTON</strong>
+    </div>
+
+    <div style="margin-top:7px">
+        © 2026 Revalton Tools
+    </div>
+
+</footer>
+
+</div>
+
+
+<!-- MODAL -->
+
+<div
+    class="modal"
+    id="modal"
+    onclick="outsideClose(event)">
+
+    <div
+        class="modalBox"
+        id="modalBox">
+
+    </div>
+
+</div>
+
 
 <script>
 
-/* =====================================================
- HARİTA
-===================================================== */
+/* =========================
+   ARAÇLAR
+========================= */
 
-const map=L.map("map",{
- zoomControl:false
-}).setView(
- [35.1856,33.3823],
- 9
-);
+function openTool(tool){
 
-L.tileLayer(
- "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
- {
-  maxZoom:19,
-  attribution:"© OpenStreetMap"
- }
-).addTo(map);
+    const modal=
+        document.getElementById("modal");
 
+    const box=
+        document.getElementById("modalBox");
 
-/* =====================================================
- KATMANLAR
-===================================================== */
 
-const aircraftLayer=L.layerGroup().addTo(map);
+    modal.classList.add("show");
 
-const helicopterLayer=L.layerGroup().addTo(map);
 
-const gridLayer=L.layerGroup();
+    if(tool==="calc"){
 
-let aircraftOn=true;
+        box.innerHTML=`
 
-let helicopterOn=true;
+        <div class="modalHeader">
 
-let gridOn=false;
+            <h2>🧮 Hesap Makinesi</h2>
 
-let aircraftData=[];
+            <button
+                class="close"
+                onclick="closeModal()">
+                ×
+            </button>
 
-let markers={};
+        </div>
 
-let selected=null;
+        <div class="field">
 
-let panelTimer=null;
+            <label>İşlem</label>
 
+            <input
+                id="calcInput"
+                placeholder="Örn: 25*4+10">
 
-/* =====================================================
- UTM
-===================================================== */
+        </div>
 
-function getUTM(lat,lon){
+        <button
+            class="action"
+            onclick="calculate()">
+            HESAPLA
+        </button>
 
- let zone=Math.floor((lon+180)/6)+1;
+        <div
+            class="result"
+            id="calcResult">
+            Sonuç burada görünecek.
+        </div>
 
- if(lon===180) zone=60;
-
- let epsg=
-  lat>=0
-  ?
-  "EPSG:"+(32600+zone)
-  :
-  "EPSG:"+(32700+zone);
-
- let xy=proj4(
-  "EPSG:4326",
-  epsg,
-  [lon,lat]
- );
-
- return{
-  zone,
-  hemisphere:lat>=0?"N":"S",
-  easting:xy[0],
-  northing:xy[1]
- };
-}
-
-
-/* =====================================================
- MGRS
-===================================================== */
-
-function getMGRS(lat,lon){
-
- const u=getUTM(lat,lon);
-
- const bands="CDEFGHJKLMNPQRSTUVWXX";
-
- let bi=Math.floor((lat+80)/8);
-
- bi=Math.max(
-  0,
-  Math.min(19,bi)
- );
-
- const band=bands[bi];
-
- const cols=[
-  "ABCDEFGH",
-  "JKLMNPQR",
-  "STUVWXYZ"
- ];
-
- const set=(u.zone-1)%3;
-
- const col=Math.floor(
-  u.easting/100000
- );
-
- const colLetter=
-  cols[set][col-1]||"?";
-
- const rows=[
-  "ABCDEFGHJKLMNPQR",
-  "FGHJKLMNPQRSTUV",
-  "ABCDEFGHJKLMNPQR"
- ];
-
- let row=
-  Math.floor(u.northing/100000)%20;
-
- if(u.zone%2===0){
-  row=(row+5)%20;
- }
-
- const rowLetter=
-  rows[set][row]||"?";
-
- const east=
-  Math.floor(u.easting%100000)
-  .toString()
-  .padStart(5,"0");
-
- const north=
-  Math.floor(u.northing%100000)
-  .toString()
-  .padStart(5,"0");
-
- return(
-  u.zone+
-  band+
-  " "+
-  colLetter+
-  rowLetter+
-  " "+
-  east+
-  " "+
-  north
- );
-}
-
-
-/* =====================================================
- PANEL
-===================================================== */
-
-function showObject(d){
-
- selected=d;
-
- const u=getUTM(
-  d.lat,
-  d.lon
- );
-
- document
-  .getElementById("empty")
-  .classList.add("hidden");
-
- document
-  .getElementById("details")
-  .classList.remove("hidden");
-
- document.getElementById("badge").innerText=
-  d.type||"UÇAK";
-
- document.getElementById("mgrs").innerText=
-  getMGRS(d.lat,d.lon);
-
- document.getElementById("zone").innerText=
-  u.zone+" "+u.hemisphere;
-
- document.getElementById("east").innerText=
-  Math.round(u.easting)+" m";
-
- document.getElementById("north").innerText=
-  Math.round(u.northing)+" m";
-
- document.getElementById("lat").innerText=
-  Number(d.lat).toFixed(6);
-
- document.getElementById("lon").innerText=
-  Number(d.lon).toFixed(6);
-
- document.getElementById("callsign").innerText=
-  d.callsign||"—";
-
- document.getElementById("icao").innerText=
-  d.icao||"—";
-
- document.getElementById("registration").innerText=
-  d.registration||"—";
-
- document.getElementById("model").innerText=
-  d.model||"—";
-
- document.getElementById("altitude").innerText=
-  d.altitude!=null
-  ?
-  Math.round(d.altitude)+" m"
-  :
-  "—";
-
- document.getElementById("speed").innerText=
-  d.speed!=null
-  ?
-  Math.round(d.speed)+" km/h"
-  :
-  "—";
-
- document.getElementById("heading").innerText=
-  d.heading!=null
-  ?
-  Math.round(d.heading)+"°"
-  :
-  "—";
-
- document.getElementById("vertical").innerText=
-  d.vertical!=null
-  ?
-  Math.round(d.vertical)+" ft/min"
-  :
-  "—";
-
- document.getElementById("squawk").innerText=
-  d.squawk||"—";
-
- document.getElementById("statusText").innerText=
-  d.status||"HAVADA";
-
-
- if(panelTimer)
-  clearTimeout(panelTimer);
-
- panelTimer=setTimeout(
-  closePanel,
-  15000
- );
-}
-
-
-function closePanel(){
-
- document
-  .getElementById("details")
-  .classList.add("hidden");
-
- document
-  .getElementById("empty")
-  .classList.remove("hidden");
-
- selected=null;
-
- if(panelTimer){
-  clearTimeout(panelTimer);
-  panelTimer=null;
- }
-}
-
-
-/* =====================================================
- HARİTA NOKTASI
-===================================================== */
-
-map.on("click",function(e){
-
- showObject({
-  type:"SEÇİLEN NOKTA",
-  lat:e.latlng.lat,
-  lon:e.latlng.lng,
-  status:"HARİTA"
- });
-
-});
-
-
-/* =====================================================
- ADSB.LOL VERİSİ
-===================================================== */
-
-async function getAircraftFromAPI(lat,lon){
-
- /*
- İlk endpoint
- */
- const url1=
-  "https://api.adsb.lol/v2/lat/"+
-  lat.toFixed(4)+
-  "/lon/"+
-  lon.toFixed(4)+
-  "/dist/250";
-
- try{
-
-  const r=await fetch(
-   url1,
-   {
-    cache:"no-store"
-   }
-  );
-
-  if(r.ok){
-
-   const d=await r.json();
-
-   if(Array.isArray(d.ac)){
-    return d.ac;
-   }
-
-  }
-
- }catch(e){
-  console.log("İlk ADSB endpoint:",e);
- }
-
-
- /*
- Yedek endpoint
- */
-
- const url2=
-  "https://api.adsb.lol/v2/point/"+
-  lat.toFixed(4)+
-  "/"+
-  lon.toFixed(4)+
-  "/250";
-
- const r2=await fetch(
-  url2,
-  {
-   cache:"no-store"
-  }
- );
-
- if(!r2.ok){
-  throw new Error(
-   "ADSB API HTTP "+r2.status
-  );
- }
-
- const d2=await r2.json();
-
- return Array.isArray(d2.ac)
-  ? d2.ac
-  : [];
-}
-
-
-/* =====================================================
- UÇAKLARI GETİR
-===================================================== */
-
-async function refreshAircraft(){
-
- const loading=
-  document.getElementById("loading");
-
- loading.style.display="block";
-
-
- try{
-
-  /*
-  HARİTANIN MERKEZİ
-  */
-
-  const center=map.getCenter();
-
-  const raw=
-   await getAircraftFromAPI(
-    center.lat,
-    center.lng
-   );
-
-
-  aircraftLayer.clearLayers();
-
-  helicopterLayer.clearLayers();
-
-  markers={};
-
-  aircraftData=[];
-
-
-  raw.forEach(function(a){
-
-   /*
-   Pozisyon yoksa çizme
-   */
-
-   if(
-    a.lat==null||
-    a.lon==null
-   ){
-    return;
-   }
-
-
-   /*
-   Gerçek ADS-B alanları
-   */
-
-   const lat=Number(a.lat);
-
-   const lon=Number(a.lon);
-
-   const callsign=
-    (a.flight||"").trim();
-
-   const icao=
-    a.hex||"";
-
-   const registration=
-    a.r||"";
-
-   const model=
-    a.t||"";
-
-   /*
-   gs = knots
-   */
-
-   const speed=
-    a.gs!=null
-    ?
-    Number(a.gs)*1.852
-    :
-    null;
-
-
-   /*
-   alt_baro = feet
-   */
-
-   const altitude=
-    typeof a.alt_baro==="number"
-    ?
-    Number(a.alt_baro)*0.3048
-    :
-    null;
-
-
-   const heading=
-    a.track!=null
-    ?
-    Number(a.track)
-    :
-    null;
-
-
-   const vertical=
-    a.baro_rate!=null
-    ?
-    Number(a.baro_rate)*60/100
-    :
-    null;
-
-
-   /*
-   HELİKOPTER TESPİTİ
-
-   ADS-B category:
-   A7/A8/A9 ve
-   bazı rotorcraft tipleri.
-   */
-
-   const category=
-    String(a.category||"")
-    .toUpperCase();
-
-   const typeUpper=
-    model.toUpperCase();
-
-
-   const isHelicopter=
-    category==="A7"||
-    category==="A8"||
-    category==="A9"||
-    typeUpper.startsWith("H")||
-    typeUpper.includes("EC35")||
-    typeUpper.includes("EC45")||
-    typeUpper.includes("AS32")||
-    typeUpper.includes("B06")||
-    typeUpper.includes("B407");
-
-
-   const data={
-
-    type:
-     isHelicopter
-     ?
-     "HELİKOPTER"
-     :
-     "UÇAK",
-
-    lat:lat,
-
-    lon:lon,
-
-    callsign:callsign,
-
-    icao:icao,
-
-    registration:registration,
-
-    model:model,
-
-    altitude:altitude,
-
-    speed:speed,
-
-    heading:heading,
-
-    vertical:vertical,
-
-    squawk:a.squawk||"",
-
-    status:
-     a.on_ground
-     ?
-     "YERDE"
-     :
-     "HAVADA"
-
-   };
-
-
-   aircraftData.push(data);
-
-
-   /*
-   İKON
-   */
-
-   const emoji=
-    isHelicopter
-    ?
-    "🚁"
-    :
-    "✈️";
-
-
-   const rotation=
-    heading!=null
-    ?
-    heading
-    :
-    0;
-
-
-   const icon=L.divIcon({
-
-    className:"air-icon",
-
-    html:
-     `<div class="plane"
-       style="transform:rotate(${rotation}deg)">
-       ${emoji}
-      </div>`,
-
-    iconSize:[34,34],
-
-    iconAnchor:[17,17]
-
-   });
-
-
-   const marker=L.marker(
-    [lat,lon],
-    {
-     icon:icon
-    }
-   );
-
-
-   marker.on(
-    "click",
-    function(e){
-
-     L.DomEvent.stopPropagation(e);
-
-     showObject(data);
-
-    }
-   );
-
-
-   if(isHelicopter){
-
-    if(helicopterOn){
-
-     helicopterLayer.addLayer(
-      marker
-     );
+        `;
 
     }
 
-   }else{
 
-    if(aircraftOn){
+    if(tool==="counter"){
 
-     aircraftLayer.addLayer(
-      marker
-     );
+        box.innerHTML=`
+
+        <div class="modalHeader">
+
+            <h2>🔢 Metin Sayacı</h2>
+
+            <button
+                class="close"
+                onclick="closeModal()">
+                ×
+            </button>
+
+        </div>
+
+        <div class="field">
+
+            <textarea
+                id="counterText"
+                oninput="countText()"
+                placeholder="Metnini buraya yaz..."></textarea>
+
+        </div>
+
+        <div
+            class="result"
+            id="counterResult">
+            0 karakter • 0 kelime
+        </div>
+
+        `;
 
     }
 
-   }
+
+    if(tool==="password"){
+
+        box.innerHTML=`
+
+        <div class="modalHeader">
+
+            <h2>🔐 Şifre Üretici</h2>
+
+            <button
+                class="close"
+                onclick="closeModal()">
+                ×
+            </button>
+
+        </div>
+
+        <div class="field">
+
+            <label>Uzunluk</label>
+
+            <input
+                type="number"
+                id="passLength"
+                value="16"
+                min="6"
+                max="64">
+
+        </div>
+
+        <button
+            class="action"
+            onclick="generatePassword()">
+            ŞİFRE OLUŞTUR
+        </button>
+
+        <div
+            class="result"
+            id="passwordResult">
+            Şifren burada görünecek.
+        </div>
+
+        `;
+
+    }
 
 
-   markers[icao]=marker;
+    if(tool==="qr"){
 
-  });
+        box.innerHTML=`
+
+        <div class="modalHeader">
+
+            <h2>▣ QR Oluşturucu</h2>
+
+            <button
+                class="close"
+                onclick="closeModal()">
+                ×
+            </button>
+
+        </div>
+
+        <div class="field">
+
+            <label>Metin / Link</label>
+
+            <input
+                id="qrText"
+                placeholder="https://...">
+
+        </div>
+
+        <button
+            class="action"
+            onclick="generateQR()">
+            QR OLUŞTUR
+        </button>
+
+        <div
+            class="result"
+            id="qrResult">
+        </div>
+
+        `;
+
+    }
 
 
-  /*
-  DURUM
-  */
+    if(tool==="notes"){
 
-  const count=aircraftData.length;
+        box.innerHTML=`
 
-  const live=
-   document.getElementById("live");
+        <div class="modalHeader">
 
-  if(count>0){
+            <h2>📝 Not Defteri</h2>
 
-   live.innerText=
-    "● "+
-    count+
-    " HAVA ARACI";
+            <button
+                class="close"
+                onclick="closeModal()">
+                ×
+            </button>
 
-   live.classList.remove("error");
+        </div>
 
-  }else{
+        <div class="field">
 
-   live.innerText=
-    "● BU ALANDA VERİ YOK";
+            <textarea
+                id="notes"
+                placeholder="Notunu yaz..."></textarea>
 
-   live.classList.remove("error");
+        </div>
 
-  }
+        <button
+            class="action"
+            onclick="saveNotes()">
+            KAYDET
+        </button>
+
+        <div
+            class="result"
+            id="noteResult">
+            Notlar cihazında saklanır.
+        </div>
+
+        `;
+
+        document.getElementById("notes").value=
+            localStorage.getItem("revalton_notes")||"";
+
+    }
 
 
- }catch(error){
+    if(tool==="timer"){
 
-  console.error(
-   "Uçak API hatası:",
-   error
-  );
+        box.innerHTML=`
 
-  const live=
-   document.getElementById("live");
+        <div class="modalHeader">
 
-  live.innerText=
-   "● API BAĞLANTISI YOK";
+            <h2>⏱️ Kronometre</h2>
 
-  live.classList.add("error");
+            <button
+                class="close"
+                onclick="closeModal()">
+                ×
+            </button>
 
- }finally{
+        </div>
 
-  loading.style.display="none";
+        <div
+            style="
+            text-align:center;
+            font-size:45px;
+            font-weight:bold;
+            padding:30px 0"
+            id="timerDisplay">
+            00:00:00
+        </div>
 
- }
+        <button
+            class="action"
+            onclick="toggleTimer()"
+            id="timerButton">
+            BAŞLAT
+        </button>
+
+        `;
+
+    }
+
+
+    if(tool==="percent"){
+
+        box.innerHTML=`
+
+        <div class="modalHeader">
+
+            <h2>％ Yüzde Hesapla</h2>
+
+            <button
+                class="close"
+                onclick="closeModal()">
+                ×
+            </button>
+
+        </div>
+
+        <div class="field">
+
+            <label>Sayı</label>
+
+            <input
+                type="number"
+                id="percentNumber"
+                placeholder="100">
+
+        </div>
+
+        <div class="field">
+
+            <label>Yüzde</label>
+
+            <input
+                type="number"
+                id="percentValue"
+                placeholder="20">
+
+        </div>
+
+        <button
+            class="action"
+            onclick="percentCalc()">
+            HESAPLA
+        </button>
+
+        <div
+            class="result"
+            id="percentResult">
+        </div>
+
+        `;
+
+    }
+
+
+    if(tool==="date"){
+
+        box.innerHTML=`
+
+        <div class="modalHeader">
+
+            <h2>📅 Tarih Hesapla</h2>
+
+            <button
+                class="close"
+                onclick="closeModal()">
+                ×
+            </button>
+
+        </div>
+
+        <div class="field">
+
+            <label>Başlangıç</label>
+
+            <input
+                type="date"
+                id="date1">
+
+        </div>
+
+        <div class="field">
+
+            <label>Bitiş</label>
+
+            <input
+                type="date"
+                id="date2">
+
+        </div>
+
+        <button
+            class="action"
+            onclick="dateCalc()">
+            HESAPLA
+        </button>
+
+        <div
+            class="result"
+            id="dateResult">
+        </div>
+
+        `;
+
+    }
 
 }
 
 
-/* =====================================================
- SWITCHLER
-===================================================== */
+/* =========================
+   KAPAT
+========================= */
 
-function toggleAircraft(){
+function closeModal(){
 
- aircraftOn=!aircraftOn;
+    document
+        .getElementById("modal")
+        .classList.remove("show");
 
- document
-  .getElementById("airSwitch")
-  .classList.toggle(
-   "on",
-   aircraftOn
-  );
-
- if(aircraftOn)
-  map.addLayer(aircraftLayer);
- else
-  map.removeLayer(aircraftLayer);
 }
 
+function outsideClose(e){
 
-function toggleHelicopters(){
-
- helicopterOn=!helicopterOn;
-
- document
-  .getElementById("heliSwitch")
-  .classList.toggle(
-   "on",
-   helicopterOn
-  );
-
- if(helicopterOn)
-  map.addLayer(helicopterLayer);
- else
-  map.removeLayer(helicopterLayer);
-}
-
-
-/* =====================================================
- MGRS GRID
-===================================================== */
-
-function toggleGrid(){
-
- gridOn=!gridOn;
-
- document
-  .getElementById("gridSwitch")
-  .classList.toggle(
-   "on",
-   gridOn
-  );
-
- if(gridOn){
-
-  drawGrid();
-
-  map.addLayer(gridLayer);
-
- }else{
-
-  map.removeLayer(gridLayer);
-
- }
-}
-
-
-function drawGrid(){
-
- gridLayer.clearLayers();
-
- const b=map.getBounds();
-
- const west=Math.floor(b.getWest());
-
- const east=Math.ceil(b.getEast());
-
- const south=Math.floor(b.getSouth());
-
- const north=Math.ceil(b.getNorth());
-
-
- /*
- Çok uzak zoomda sistemi
- yormasın.
- */
-
- if(
-  east-west>25||
-  north-south>25
- ){
-  return;
- }
-
-
- for(
-  let lat=south;
-  lat<=north;
-  lat++
- ){
-
-  L.polyline(
-   [
-    [lat,west],
-    [lat,east]
-   ],
-   {
-    color:"#00ff88",
-    weight:1,
-    opacity:.20
-   }
-  ).addTo(gridLayer);
-
- }
-
-
- for(
-  let lon=west;
-  lon<=east;
-  lon++
- ){
-
-  L.polyline(
-   [
-    [south,lon],
-    [north,lon]
-   ],
-   {
-    color:"#00ff88",
-    weight:1,
-    opacity:.20
-   }
-  ).addTo(gridLayer);
-
- }
+    if(e.target.id==="modal"){
+        closeModal();
+    }
 
 }
 
 
-map.on(
- "moveend",
- function(){
+/* =========================
+   HESAP
+========================= */
 
-  if(gridOn)
-   drawGrid();
+function calculate(){
 
- }
-);
+    const input=
+        document.getElementById("calcInput").value;
 
+    try{
 
-/* =====================================================
- KONUM
-===================================================== */
+        const result=
+            Function(
+                '"use strict";return ('+
+                input+
+                ')'
+            )();
 
-function locateMe(){
+        document.getElementById("calcResult")
+            .innerText=
+            "Sonuç: "+result;
 
- if(!navigator.geolocation){
+    }
+    catch{
 
-  alert(
-   "Bu cihaz konum özelliğini desteklemiyor."
-  );
+        document.getElementById("calcResult")
+            .innerText=
+            "Geçersiz işlem.";
 
-  return;
- }
-
-
- navigator.geolocation.getCurrentPosition(
-
-  function(position){
-
-   const lat=
-    position.coords.latitude;
-
-   const lon=
-    position.coords.longitude;
-
-
-   map.setView(
-    [lat,lon],
-    10
-   );
-
-
-   L.marker(
-    [lat,lon]
-   )
-   .addTo(map)
-   .bindPopup(
-    "📍 BENİM KONUMUM"
-   )
-   .openPopup();
-
-
-   showObject({
-
-    type:"BENİM KONUMUM",
-
-    lat:lat,
-
-    lon:lon,
-
-    status:"GPS"
-
-   });
-
-
-   refreshAircraft();
-
-  },
-
-  function(){
-
-   alert(
-    "Konum izni verilmedi."
-   );
-
-  },
-
-  {
-   enableHighAccuracy:true,
-   timeout:10000,
-   maximumAge:0
-  }
-
- );
+    }
 
 }
 
 
-/* =====================================================
- ARAMA
-===================================================== */
+/* =========================
+   METİN
+========================= */
 
-function searchAircraft(event){
+function countText(){
 
- if(event.key!=="Enter")
-  return;
+    const text=
+        document.getElementById(
+            "counterText"
+        ).value;
 
- const q=
-  event.target.value
-  .toLowerCase()
-  .trim();
+    const chars=text.length;
 
- if(!q)
-  return;
+    const words=
+        text.trim()
+        ?
+        text.trim().split(/\s+/).length
+        :
+        0;
 
-
- const found=
-  aircraftData.find(
-   a=>
-
-   (a.callsign||"")
-   .toLowerCase()
-   .includes(q)
-
-   ||
-
-   (a.icao||"")
-   .toLowerCase()
-   .includes(q)
-
-   ||
-
-   (a.registration||"")
-   .toLowerCase()
-   .includes(q)
-
-   ||
-
-   (a.model||"")
-   .toLowerCase()
-   .includes(q)
-  );
-
-
- if(!found){
-
-  alert(
-   "Canlı veride bulunamadı."
-  );
-
-  return;
- }
-
-
- map.setView(
-  [found.lat,found.lon],
-  12
- );
-
-
- showObject(found);
-
-
- if(markers[found.icao]){
-
-  markers[found.icao].openPopup();
-
- }
+    document.getElementById(
+        "counterResult"
+    ).innerText=
+        chars+
+        " karakter • "+
+        words+
+        " kelime";
 
 }
 
 
-/* =====================================================
- KOPYALA
-===================================================== */
+/* =========================
+   ŞİFRE
+========================= */
 
-function copyCoordinates(){
+function generatePassword(){
 
- if(!selected)
-  return;
+    const length=
+        Math.max(
+            6,
+            Math.min(
+                64,
+                Number(
+                    document.getElementById(
+                        "passLength"
+                    ).value
+                )
+            )
+        );
 
+    const chars=
+        "ABCDEFGHJKLMNPQRSTUVWXYZ"+
+        "abcdefghijkmnopqrstuvwxyz"+
+        "23456789"+
+        "!@#$%^&*";
 
- const u=
-  getUTM(
-   selected.lat,
-   selected.lon
-  );
+    let password="";
 
- const mgrs=
-  getMGRS(
-   selected.lat,
-   selected.lon
-  );
+    for(
+        let i=0;
+        i<length;
+        i++
+    ){
 
+        password+=
+            chars[
+                Math.floor(
+                    Math.random()*chars.length
+                )
+            ];
 
- const text=
-`MGRS: ${mgrs}
-UTM: ${u.zone} ${u.hemisphere}
-EASTING: ${Math.round(u.easting)} m
-NORTHING: ${Math.round(u.northing)} m
-ENLEM: ${Number(selected.lat).toFixed(6)}
-BOYLAM: ${Number(selected.lon).toFixed(6)}
-NESNE: ${selected.type||""}
-ÇAĞRI: ${selected.callsign||""}
-ICAO: ${selected.icao||""}`;
+    }
 
-
- if(
-  navigator.clipboard
- ){
-
-  navigator.clipboard
-   .writeText(text);
-
- }else{
-
-  prompt(
-   "Kopyala:",
-   text
-  );
-
- }
-
-
- document
-  .getElementById("live")
-  .innerText=
-  "● KOPYALANDI";
-
-
- setTimeout(
-  function(){
-
-   document
-    .getElementById("live")
-    .innerText=
-    "● CANLI";
-
-  },
-  1500
- );
+    document.getElementById(
+        "passwordResult"
+    ).innerText=
+        password;
 
 }
 
 
-/* =====================================================
- BAŞLANGIÇ
-===================================================== */
+/* =========================
+   QR
+========================= */
 
-refreshAircraft();
+function generateQR(){
+
+    const text=
+        document.getElementById(
+            "qrText"
+        ).value.trim();
+
+    if(!text){
+
+        alert("Bir metin veya link gir.");
+
+        return;
+
+    }
+
+    const encoded=
+        encodeURIComponent(text);
+
+    document.getElementById(
+        "qrResult"
+    ).innerHTML=
+
+        `<img
+        style="
+        width:200px;
+        max-width:100%;
+        display:block;
+        margin:auto;
+        background:white;
+        padding:10px;
+        border-radius:10px"
+        src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encoded}"
+        alt="QR">`;
+
+}
 
 
-/*
-30 saniyede bir yenile.
-*/
+/* =========================
+   NOT
+========================= */
 
-setInterval(
- function(){
+function saveNotes(){
 
-  refreshAircraft();
+    const text=
+        document.getElementById(
+            "notes"
+        ).value;
 
- },
- 30000
-);
+    localStorage.setItem(
+        "revalton_notes",
+        text
+    );
+
+    document.getElementById(
+        "noteResult"
+    ).innerText=
+        "✓ Not kaydedildi.";
+
+}
+
+
+/* =========================
+   YÜZDE
+========================= */
+
+function percentCalc(){
+
+    const number=
+        Number(
+            document.getElementById(
+                "percentNumber"
+            ).value
+        );
+
+    const percent=
+        Number(
+            document.getElementById(
+                "percentValue"
+            ).value
+        );
+
+    const result=
+        number*percent/100;
+
+    document.getElementById(
+        "percentResult"
+    ).innerText=
+        "%"+percent+
+        " = "+
+        result;
+
+}
+
+
+/* =========================
+   TARİH
+========================= */
+
+function dateCalc(){
+
+    const a=
+        new Date(
+            document.getElementById(
+                "date1"
+            ).value
+        );
+
+    const b=
+        new Date(
+            document.getElementById(
+                "date2"
+            ).value
+        );
+
+
+    if(
+        isNaN(a)||
+        isNaN(b)
+    ){
+
+        document.getElementById(
+            "dateResult"
+        ).innerText=
+            "İki tarihi de seç.";
+
+        return;
+
+    }
+
+
+    const diff=
+        Math.abs(
+            b-a
+        );
+
+    const days=
+        Math.floor(
+            diff/
+            (1000*60*60*24)
+        );
+
+
+    document.getElementById(
+        "dateResult"
+    ).innerText=
+        days+
+        " gün";
+
+}
+
+
+/* =========================
+   KRONOMETRE
+========================= */
+
+let timerRunning=false;
+let timerSeconds=0;
+let timerInterval=null;
+
+
+function toggleTimer(){
+
+    const button=
+        document.getElementById(
+            "timerButton"
+        );
+
+
+    if(!timerRunning){
+
+        timerRunning=true;
+
+        button.innerText="DURDUR";
+
+
+        timerInterval=
+            setInterval(()=>{
+
+                timerSeconds++;
+
+                const h=
+                    Math.floor(
+                        timerSeconds/3600
+                    );
+
+                const m=
+                    Math.floor(
+                        (timerSeconds%3600)/60
+                    );
+
+                const s=
+                    timerSeconds%60;
+
+
+                document.getElementById(
+                    "timerDisplay"
+                ).innerText=
+
+                    String(h).padStart(2,"0")+
+                    ":"+
+                    String(m).padStart(2,"0")+
+                    ":"+
+                    String(s).padStart(2,"0");
+
+            },1000);
+
+    }
+    else{
+
+        timerRunning=false;
+
+        clearInterval(timerInterval);
+
+        button.innerText="BAŞLAT";
+
+    }
+
+}
+
+
+/* =========================
+   ARAMA
+========================= */
+
+function searchTools(){
+
+    const q=
+        document.getElementById(
+            "search"
+        ).value
+        .toLowerCase()
+        .trim();
+
+
+    document
+        .querySelectorAll(".tool")
+        .forEach(tool=>{
+
+            const name=
+                tool.dataset.name;
+
+            tool.style.display=
+                name.includes(q)
+                ?
+                ""
+                :
+                "none";
+
+        });
+
+}
+
+
+/* =========================
+   KATEGORİ
+========================= */
+
+function category(cat,button){
+
+    document
+        .querySelectorAll(".categories button")
+        .forEach(b=>{
+            b.classList.remove("active");
+        });
+
+    button.classList.add("active");
+
+
+    document
+        .querySelectorAll(".tool")
+        .forEach(tool=>{
+
+            if(cat==="all"){
+
+                tool.style.display="";
+
+            }
+            else{
+
+                tool.style.display=
+                    tool.dataset.category===cat
+                    ?
+                    ""
+                    :
+                    "none";
+
+            }
+
+        });
+
+}
 
 </script>
 
