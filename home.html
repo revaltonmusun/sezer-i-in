@@ -3,1552 +3,649 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-
-<title>Revalton Tools</title>
+<title>REVALTON</title>
 
 <style>
-
 *{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-    -webkit-tap-highlight-color:transparent;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
 html,body{
-    width:100%;
-    min-height:100%;
-    font-family:Arial,Helvetica,sans-serif;
-    color:white;
-    background:#03040a;
+  min-height:100%;
 }
 
 body{
-    overflow-x:hidden;
+  background:#020307;
+  color:white;
+  font-family:Arial,Helvetica,sans-serif;
+  overflow-x:hidden;
 }
 
 /* NEON ARKA PLAN */
 
-body::before{
-    content:"";
-    position:fixed;
-    inset:-30%;
-    background:
-        radial-gradient(
-            circle at 50% 110%,
-            rgba(0,255,255,.28),
-            transparent 30%
-        ),
-        radial-gradient(
-            circle at 20% 80%,
-            rgba(0,120,255,.16),
-            transparent 25%
-        ),
-        radial-gradient(
-            circle at 80% 70%,
-            rgba(150,0,255,.16),
-            transparent 25%
-        );
-    filter:blur(35px);
-    pointer-events:none;
-    z-index:-3;
+.bg{
+  position:fixed;
+  inset:0;
+  z-index:-5;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 15%,rgba(0,255,255,.12),transparent 30%),
+    radial-gradient(circle at 10% 80%,rgba(0,100,255,.10),transparent 30%),
+    radial-gradient(circle at 90% 70%,rgba(150,0,255,.09),transparent 30%);
+}
+
+.light{
+  position:absolute;
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  filter:blur(100px);
+  opacity:.3;
+  animation:float 8s ease-in-out infinite alternate;
+}
+
+.l1{
+  background:#00eaff;
+  left:-120px;
+  bottom:-100px;
+}
+
+.l2{
+  background:#185cff;
+  right:-120px;
+  top:20%;
+  animation-delay:2s;
+}
+
+.l3{
+  background:#8a00ff;
+  left:40%;
+  bottom:-150px;
+  animation-delay:4s;
+}
+
+@keyframes float{
+  from{
+    transform:translate(0,0) scale(1);
+  }
+  to{
+    transform:translate(60px,-50px) scale(1.25);
+  }
 }
 
 /* GRID */
 
-body::after{
-    content:"";
-    position:fixed;
-    inset:0;
-    background-image:
-        linear-gradient(
-            rgba(0,255,255,.035) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(0,255,255,.035) 1px,
-            transparent 1px
-        );
-    background-size:40px 40px;
-    mask-image:linear-gradient(
-        to bottom,
-        transparent,
-        black 30%,
-        black 70%,
-        transparent
-    );
-    pointer-events:none;
-    z-index:-2;
+.gridbg{
+  position:fixed;
+  inset:0;
+  z-index:-4;
+  opacity:.18;
+  background-image:
+    linear-gradient(rgba(0,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,255,.035) 1px,transparent 1px);
+  background-size:45px 45px;
 }
 
-/* ALT REVALTON */
-
-.neonBrand{
-    position:fixed;
-    left:50%;
-    bottom:-8px;
-    transform:translateX(-50%);
-    font-size:clamp(55px,17vw,190px);
-    font-weight:1000;
-    letter-spacing:10px;
-    white-space:nowrap;
-    color:transparent;
-    -webkit-text-stroke:1px rgba(0,255,255,.45);
-
-    background:
-        linear-gradient(
-            180deg,
-            rgba(255,255,255,.85),
-            rgba(0,255,255,.2)
-        );
-
-    -webkit-background-clip:text;
-    background-clip:text;
-
-    filter:
-        drop-shadow(0 0 8px rgba(0,255,255,.45))
-        drop-shadow(0 0 35px rgba(0,150,255,.35));
-
-    opacity:.25;
-    z-index:-1;
-    pointer-events:none;
-}
-
-/* CONTAINER */
+/* ANA */
 
 .container{
-    width:min(1100px,94%);
-    margin:auto;
-    padding:25px 0 100px;
+  width:min(850px,92%);
+  margin:auto;
+  padding:45px 0 70px;
 }
 
-/* HEADER */
-
-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:28px;
-}
+/* LOGO */
 
 .logo{
-    font-size:27px;
-    font-weight:900;
-    letter-spacing:3px;
+  text-align:center;
+  font-size:clamp(45px,13vw,95px);
+  font-weight:1000;
+  letter-spacing:8px;
+  color:#fff;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 15px #00f5ff,
+    0 0 35px #00f5ff,
+    0 0 70px rgba(0,245,255,.5);
+  animation:logoGlow 3s ease-in-out infinite alternate;
 }
 
-.logo span{
-    color:#00f5ff;
+@keyframes logoGlow{
+  from{
     text-shadow:
-        0 0 8px #00f5ff,
-        0 0 25px #00f5ff;
-}
-
-.version{
-    font-size:11px;
-    color:#80939c;
-    border:1px solid #20343a;
-    padding:7px 10px;
-    border-radius:20px;
-    background:#081014aa;
-}
-
-/* HERO */
-
-.hero{
-    text-align:center;
-    padding:25px 10px 35px;
-}
-
-.hero small{
-    color:#00eaff;
-    letter-spacing:4px;
-    font-size:10px;
-}
-
-.hero h1{
-    margin-top:10px;
-    font-size:clamp(34px,8vw,70px);
-    line-height:1;
-    letter-spacing:-2px;
-}
-
-.hero h1 span{
-    color:#00f5ff;
+      0 0 5px #fff,
+      0 0 15px #00f5ff,
+      0 0 35px #00f5ff;
+  }
+  to{
     text-shadow:
-        0 0 10px #00f5ff,
-        0 0 35px rgba(0,245,255,.6);
+      0 0 8px #fff,
+      0 0 25px #00f5ff,
+      0 0 55px #00f5ff,
+      0 0 90px #008cff;
+  }
 }
 
-.hero p{
-    margin:15px auto 0;
-    max-width:600px;
-    color:#8c9ba2;
-    font-size:14px;
-    line-height:1.6;
+.sub{
+  text-align:center;
+  margin-top:10px;
+  color:#61777e;
+  font-size:9px;
+  letter-spacing:5px;
 }
 
-/* SEARCH */
+/* AI */
 
-.search{
-    margin:0 auto 22px;
-    max-width:600px;
-    position:relative;
+.ai{
+  margin-top:40px;
+  padding:20px;
+  border:1px solid rgba(0,245,255,.2);
+  border-radius:25px;
+  background:rgba(5,12,18,.72);
+  backdrop-filter:blur(15px);
+  box-shadow:
+    0 0 40px rgba(0,245,255,.06),
+    inset 0 0 25px rgba(0,245,255,.02);
 }
 
-.search input{
-    width:100%;
-    height:52px;
-    border-radius:15px;
-    border:1px solid #23434a;
-    outline:none;
-    background:#071015dd;
-    color:white;
-    padding:0 18px;
-    font-size:14px;
-    box-shadow:
-        0 0 25px rgba(0,255,255,.05);
+.aiTop{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:15px;
 }
 
-.search input:focus{
-    border-color:#00eaff;
-    box-shadow:
-        0 0 20px rgba(0,234,255,.15);
+.aiIcon{
+  width:43px;
+  height:43px;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:21px;
+  background:#071a21;
+  border:1px solid #1a4c57;
+  box-shadow:0 0 20px rgba(0,245,255,.15);
 }
 
-/* KATEGORİ */
-
-.categories{
-    display:flex;
-    gap:8px;
-    overflow:auto;
-    padding:4px 2px 14px;
-    margin-bottom:8px;
+.aiTitle strong{
+  font-size:14px;
 }
 
-.categories button{
+.aiTitle small{
+  display:block;
+  color:#60757d;
+  margin-top:4px;
+  font-size:9px;
+}
+
+.aiBox{
+  display:flex;
+  gap:8px;
+}
+
+.aiBox input{
+  flex:1;
+}
+
+input{
+  width:100%;
+  height:52px;
+  padding:0 16px;
+  color:#fff;
+  background:#02070b;
+  border:1px solid #1b3941;
+  border-radius:14px;
+  outline:none;
+}
+
+input:focus{
+  border-color:#00eaff;
+  box-shadow:0 0 15px rgba(0,245,255,.1);
+}
+
+button{
+  border:0;
+  cursor:pointer;
+}
+
+.aiBtn{
+  width:52px;
+  border-radius:14px;
+  background:#00eaff;
+  color:#001014;
+  font-size:20px;
+  font-weight:bold;
+}
+
+/* AI CEVAP */
+
+.aiAnswer{
+  display:none;
+  margin-top:12px;
+  padding:15px;
+  border-radius:14px;
+  background:#071219;
+  border:1px solid #173a43;
+  color:#9cb2b9;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.aiAnswer.show{
+  display:block;
+}
+
+/* ARAMA */
+
+.searchArea{
+  margin-top:18px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.searchCard{
+  padding:20px;
+  border:1px solid rgba(0,245,255,.15);
+  border-radius:22px;
+  background:rgba(5,12,18,.76);
+  backdrop-filter:blur(12px);
+  transition:.25s;
+}
+
+.searchCard:hover{
+  transform:translateY(-3px);
+  border-color:rgba(0,245,255,.45);
+  box-shadow:0 10px 35px rgba(0,245,255,.08);
+}
+
+.searchHead{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:13px;
+}
+
+.searchIcon{
+  width:40px;
+  height:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  font-size:19px;
+  background:#08151c;
+}
+
+.google .searchIcon{
+  box-shadow:0 0 15px rgba(66,133,244,.18);
+}
+
+.spotify .searchIcon{
+  box-shadow:0 0 15px rgba(29,185,84,.18);
+}
+
+.youtube .searchIcon{
+  box-shadow:0 0 15px rgba(255,0,0,.18);
+}
+
+.searchHead strong{
+  font-size:13px;
+}
+
+.searchHead small{
+  display:block;
+  margin-top:3px;
+  color:#5e7279;
+  font-size:8px;
+}
+
+.searchButton{
+  margin-top:8px;
+  width:100%;
+  height:45px;
+  border-radius:12px;
+  font-weight:bold;
+  background:#0b1b22;
+  color:#d9faff;
+  border:1px solid #1b424b;
+}
+
+.searchButton:hover{
+  background:#00eaff;
+  color:#001014;
+}
+
+/* FULL WIDTH YOUTUBE */
+
+.youtube{
+  grid-column:1/-1;
+}
+
+/* ALT */
+
+.bottom{
+  margin-top:50px;
+  text-align:center;
+}
+
+.bottomText{
+  color:rgba(0,245,255,.18);
+  font-size:clamp(50px,15vw,130px);
+  font-weight:1000;
+  letter-spacing:10px;
+  user-select:none;
+}
+
+/* MOBİL */
+
+@media(max-width:600px){
+
+  .container{
+    padding-top:30px;
+  }
+
+  .searchArea{
+    grid-template-columns:1fr;
+  }
+
+  .youtube{
+    grid-column:auto;
+  }
+
+  .aiBox{
+    flex-direction:row;
+  }
+
+  .aiBtn{
     flex:none;
-    border:1px solid #233c42;
-    background:#071014cc;
-    color:#9aabb0;
-    padding:9px 14px;
-    border-radius:20px;
-    font-size:11px;
+  }
 }
-
-.categories button.active{
-    color:#001012;
-    background:#00eaff;
-    border-color:#00eaff;
-    box-shadow:0 0 15px rgba(0,234,255,.3);
-}
-
-/* TOOL GRID */
-
-.tools{
-    display:grid;
-    grid-template-columns:
-        repeat(auto-fit,minmax(155px,1fr));
-    gap:12px;
-}
-
-/* CARD */
-
-.tool{
-    position:relative;
-    min-height:150px;
-    padding:18px;
-    border:1px solid #1e343a;
-    border-radius:18px;
-    background:
-        linear-gradient(
-            145deg,
-            rgba(15,27,32,.95),
-            rgba(5,10,14,.92)
-        );
-    overflow:hidden;
-    cursor:pointer;
-    transition:.2s;
-}
-
-.tool::before{
-    content:"";
-    position:absolute;
-    width:80px;
-    height:80px;
-    right:-25px;
-    top:-25px;
-    background:#00eaff;
-    filter:blur(45px);
-    opacity:.12;
-}
-
-.tool:active{
-    transform:scale(.97);
-}
-
-.tool:hover{
-    transform:translateY(-3px);
-    border-color:#00d9e8;
-    box-shadow:
-        0 0 25px rgba(0,234,255,.1);
-}
-
-.icon{
-    width:44px;
-    height:44px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    border-radius:13px;
-    background:#0b1b20;
-    border:1px solid #21444c;
-    font-size:22px;
-    margin-bottom:15px;
-}
-
-.tool h3{
-    font-size:14px;
-}
-
-.tool p{
-    margin-top:6px;
-    color:#708087;
-    font-size:10px;
-    line-height:1.5;
-}
-
-.badge{
-    position:absolute;
-    right:12px;
-    top:12px;
-    font-size:8px;
-    color:#00eaff;
-    border:1px solid #15505a;
-    padding:4px 6px;
-    border-radius:8px;
-}
-
-/* FOOTER */
-
-footer{
-    text-align:center;
-    margin-top:50px;
-    color:#53636a;
-    font-size:10px;
-}
-
-footer strong{
-    color:#00eaff;
-    text-shadow:0 0 10px rgba(0,234,255,.5);
-}
-
-/* MODAL */
-
-.modal{
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.72);
-    backdrop-filter:blur(12px);
-    display:none;
-    justify-content:center;
-    align-items:flex-end;
-    z-index:100;
-}
-
-.modal.show{
-    display:flex;
-}
-
-.modalBox{
-    width:min(600px,100%);
-    max-height:85vh;
-    overflow:auto;
-    background:#081014;
-    border:1px solid #24515a;
-    border-radius:25px 25px 0 0;
-    padding:22px;
-    box-shadow:
-        0 -10px 60px rgba(0,234,255,.12);
-}
-
-.modalHeader{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:20px;
-}
-
-.modalHeader h2{
-    font-size:19px;
-}
-
-.close{
-    width:40px;
-    height:40px;
-    border:1px solid #29434a;
-    border-radius:12px;
-    background:#101c20;
-    color:white;
-    font-size:20px;
-}
-
-/* INPUT */
-
-.field{
-    margin-bottom:12px;
-}
-
-.field label{
-    display:block;
-    color:#71838a;
-    font-size:10px;
-    margin-bottom:6px;
-}
-
-.field input,
-.field textarea,
-.field select{
-    width:100%;
-    border:1px solid #203d43;
-    border-radius:12px;
-    background:#050b0e;
-    color:white;
-    padding:12px;
-    outline:none;
-}
-
-.field textarea{
-    min-height:120px;
-    resize:vertical;
-}
-
-.action{
-    width:100%;
-    border:0;
-    background:#00ddea;
-    color:#001012;
-    font-weight:bold;
-    padding:13px;
-    border-radius:12px;
-    margin-top:5px;
-}
-
-/* SONUÇ */
-
-.result{
-    margin-top:12px;
-    padding:14px;
-    border-radius:12px;
-    background:#0d1b20;
-    border:1px solid #21434a;
-    color:#00eaff;
-    word-break:break-word;
-    font-size:13px;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:500px){
-
-    .container{
-        padding-top:18px;
-    }
-
-    header{
-        margin-bottom:10px;
-    }
-
-    .tools{
-        grid-template-columns:1fr 1fr;
-    }
-
-    .tool{
-        min-height:145px;
-        padding:15px;
-    }
-
-    .hero{
-        padding:25px 5px;
-    }
-
-}
-
 </style>
 </head>
 
 <body>
 
-<div class="neonBrand">REVALTON</div>
+<div class="bg">
+  <div class="light l1"></div>
+  <div class="light l2"></div>
+  <div class="light l3"></div>
+</div>
+
+<div class="gridbg"></div>
 
 <div class="container">
 
-<header>
+  <!-- LOGO -->
 
-    <div class="logo">
-        REVA<span>LTON</span>
+  <div class="logo">
+    REVALTON
+  </div>
+
+  <div class="sub">
+    SMART DIGITAL SPACE
+  </div>
+
+
+  <!-- AI -->
+
+  <section class="ai">
+
+    <div class="aiTop">
+
+      <div class="aiIcon">
+        🤖
+      </div>
+
+      <div class="aiTitle">
+        <strong>REVALTON AI</strong>
+        <small>Yapay zekâ asistanı</small>
+      </div>
+
     </div>
 
-    <div class="version">
-        v1.0
+    <div class="aiBox">
+
+      <input
+        id="aiInput"
+        placeholder="Bir şey sor..."
+        onkeydown="if(event.key==='Enter')askAI()"
+      >
+
+      <button
+        class="aiBtn"
+        onclick="askAI()">
+        ➜
+      </button>
+
     </div>
-
-</header>
-
-
-<section class="hero">
-
-    <small>REVALTON TARAFINDAN</small>
-
-    <h1>
-        TOOL<span>BOX</span>
-    </h1>
-
-    <p>
-        Günlük işler için hızlı, basit ve modern
-        web araçları.
-    </p>
-
-</section>
-
-
-<div class="search">
-
-    <input
-        id="search"
-        placeholder="🔎 Araç ara..."
-        oninput="searchTools()"
-    >
-
-</div>
-
-
-<div class="categories">
-
-    <button
-        class="active"
-        onclick="category('all',this)">
-        Tümü
-    </button>
-
-    <button
-        onclick="category('text',this)">
-        Metin
-    </button>
-
-    <button
-        onclick="category('calc',this)">
-        Hesap
-    </button>
-
-    <button
-        onclick="category('generator',this)">
-        Üretici
-    </button>
-
-    <button
-        onclick="category('other',this)">
-        Diğer
-    </button>
-
-</div>
-
-
-<div class="tools" id="tools">
-
 
     <div
-        class="tool"
-        data-name="hesap makinesi hesap"
-        data-category="calc"
-        onclick="openTool('calc')">
+      class="aiAnswer"
+      id="aiAnswer">
+    </div>
 
-        <div class="icon">🧮</div>
+  </section>
 
-        <h3>Hesap Makinesi</h3>
 
-        <p>
-            Hızlı matematik işlemleri.
-        </p>
+  <!-- ARAMA ALANLARI -->
 
-        <div class="badge">HESAP</div>
+  <section class="searchArea">
+
+
+    <!-- GOOGLE -->
+
+    <div class="searchCard google">
+
+      <div class="searchHead">
+
+        <div class="searchIcon">
+          🔎
+        </div>
+
+        <div>
+          <strong>Google</strong>
+          <small>WEB ARAMASI</small>
+        </div>
+
+      </div>
+
+      <input
+        id="googleInput"
+        placeholder="Google'da ara..."
+        onkeydown="if(event.key==='Enter')googleSearch()"
+      >
+
+      <button
+        class="searchButton"
+        onclick="googleSearch()">
+        GOOGLE'DA ARA
+      </button>
 
     </div>
 
 
-    <div
-        class="tool"
-        data-name="karakter kelime sayacı metin"
-        data-category="text"
-        onclick="openTool('counter')">
+    <!-- SPOTIFY -->
 
-        <div class="icon">🔢</div>
+    <div class="searchCard spotify">
 
-        <h3>Metin Sayacı</h3>
+      <div class="searchHead">
 
-        <p>
-            Kelime ve karakter sayısını bul.
-        </p>
+        <div class="searchIcon">
+          🎵
+        </div>
 
-        <div class="badge">METİN</div>
+        <div>
+          <strong>Spotify</strong>
+          <small>MÜZİK ARA</small>
+        </div>
 
-    </div>
+      </div>
 
+      <input
+        id="spotifyInput"
+        placeholder="Şarkı, sanatçı..."
+        onkeydown="if(event.key==='Enter')spotifySearch()"
+      >
 
-    <div
-        class="tool"
-        data-name="şifre password güvenlik"
-        data-category="generator"
-        onclick="openTool('password')">
-
-        <div class="icon">🔐</div>
-
-        <h3>Şifre Üretici</h3>
-
-        <p>
-            Rastgele güçlü şifre oluştur.
-        </p>
-
-        <div class="badge">ÜRET</div>
+      <button
+        class="searchButton"
+        onclick="spotifySearch()">
+        SPOTIFY'DA ARA
+      </button>
 
     </div>
 
 
-    <div
-        class="tool"
-        data-name="qr kare kod"
-        data-category="generator"
-        onclick="openTool('qr')">
+    <!-- YOUTUBE -->
 
-        <div class="icon">▣</div>
+    <div class="searchCard youtube">
 
-        <h3>QR Oluşturucu</h3>
+      <div class="searchHead">
 
-        <p>
-            Metin veya link için QR oluştur.
-        </p>
+        <div class="searchIcon">
+          ▶️
+        </div>
 
-        <div class="badge">QR</div>
+        <div>
+          <strong>YouTube</strong>
+          <small>VİDEO ARA</small>
+        </div>
 
-    </div>
+      </div>
 
+      <input
+        id="youtubeInput"
+        placeholder="YouTube'da video ara..."
+        onkeydown="if(event.key==='Enter')youtubeSearch()"
+      >
 
-    <div
-        class="tool"
-        data-name="not notepad yazı"
-        data-category="text"
-        onclick="openTool('notes')">
-
-        <div class="icon">📝</div>
-
-        <h3>Not Defteri</h3>
-
-        <p>
-            Notlarını cihazında sakla.
-        </p>
-
-        <div class="badge">NOT</div>
+      <button
+        class="searchButton"
+        onclick="youtubeSearch()">
+        YOUTUBE'DA ARA
+      </button>
 
     </div>
 
+  </section>
 
-    <div
-        class="tool"
-        data-name="kronometre zaman timer"
-        data-category="other"
-        onclick="openTool('timer')">
 
-        <div class="icon">⏱️</div>
+  <!-- ALT REVALTON -->
 
-        <h3>Kronometre</h3>
+  <div class="bottom">
 
-        <p>
-            Basit ve büyük ekranlı kronometre.
-        </p>
-
-        <div class="badge">ZAMAN</div>
-
+    <div class="bottomText">
+      REVALTON
     </div>
 
-
-    <div
-        class="tool"
-        data-name="tarih gün hesapla"
-        data-category="calc"
-        onclick="openTool('date')">
-
-        <div class="icon">📅</div>
-
-        <h3>Tarih Hesapla</h3>
-
-        <p>
-            İki tarih arasındaki süreyi bul.
-        </p>
-
-        <div class="badge">TARİH</div>
-
-    </div>
-
-
-    <div
-        class="tool"
-        data-name="yüzde hesaplama"
-        data-category="calc"
-        onclick="openTool('percent')">
-
-        <div class="icon">％</div>
-
-        <h3>Yüzde Hesapla</h3>
-
-        <p>
-            Yüzde ve indirim hesaplamaları.
-        </p>
-
-        <div class="badge">HESAP</div>
-
-    </div>
-
-
-</div>
-
-
-<footer>
-
-    <div>
-        Crafted with ⚡ by
-        <strong>REVALTON</strong>
-    </div>
-
-    <div style="margin-top:7px">
-        © 2026 Revalton Tools
-    </div>
-
-</footer>
-
-</div>
-
-
-<!-- MODAL -->
-
-<div
-    class="modal"
-    id="modal"
-    onclick="outsideClose(event)">
-
-    <div
-        class="modalBox"
-        id="modalBox">
-
-    </div>
+  </div>
 
 </div>
 
 
 <script>
 
-/* =========================
-   ARAÇLAR
-========================= */
+/* GOOGLE */
 
-function openTool(tool){
+function googleSearch(){
 
-    const modal=
-        document.getElementById("modal");
+  const q =
+    document.getElementById("googleInput")
+    .value
+    .trim();
 
-    const box=
-        document.getElementById("modalBox");
+  if(!q)return;
 
-
-    modal.classList.add("show");
-
-
-    if(tool==="calc"){
-
-        box.innerHTML=`
-
-        <div class="modalHeader">
-
-            <h2>🧮 Hesap Makinesi</h2>
-
-            <button
-                class="close"
-                onclick="closeModal()">
-                ×
-            </button>
-
-        </div>
-
-        <div class="field">
-
-            <label>İşlem</label>
-
-            <input
-                id="calcInput"
-                placeholder="Örn: 25*4+10">
-
-        </div>
-
-        <button
-            class="action"
-            onclick="calculate()">
-            HESAPLA
-        </button>
-
-        <div
-            class="result"
-            id="calcResult">
-            Sonuç burada görünecek.
-        </div>
-
-        `;
-
-    }
-
-
-    if(tool==="counter"){
-
-        box.innerHTML=`
-
-        <div class="modalHeader">
-
-            <h2>🔢 Metin Sayacı</h2>
-
-            <button
-                class="close"
-                onclick="closeModal()">
-                ×
-            </button>
-
-        </div>
-
-        <div class="field">
-
-            <textarea
-                id="counterText"
-                oninput="countText()"
-                placeholder="Metnini buraya yaz..."></textarea>
-
-        </div>
-
-        <div
-            class="result"
-            id="counterResult">
-            0 karakter • 0 kelime
-        </div>
-
-        `;
-
-    }
-
-
-    if(tool==="password"){
-
-        box.innerHTML=`
-
-        <div class="modalHeader">
-
-            <h2>🔐 Şifre Üretici</h2>
-
-            <button
-                class="close"
-                onclick="closeModal()">
-                ×
-            </button>
-
-        </div>
-
-        <div class="field">
-
-            <label>Uzunluk</label>
-
-            <input
-                type="number"
-                id="passLength"
-                value="16"
-                min="6"
-                max="64">
-
-        </div>
-
-        <button
-            class="action"
-            onclick="generatePassword()">
-            ŞİFRE OLUŞTUR
-        </button>
-
-        <div
-            class="result"
-            id="passwordResult">
-            Şifren burada görünecek.
-        </div>
-
-        `;
-
-    }
-
-
-    if(tool==="qr"){
-
-        box.innerHTML=`
-
-        <div class="modalHeader">
-
-            <h2>▣ QR Oluşturucu</h2>
-
-            <button
-                class="close"
-                onclick="closeModal()">
-                ×
-            </button>
-
-        </div>
-
-        <div class="field">
-
-            <label>Metin / Link</label>
-
-            <input
-                id="qrText"
-                placeholder="https://...">
-
-        </div>
-
-        <button
-            class="action"
-            onclick="generateQR()">
-            QR OLUŞTUR
-        </button>
-
-        <div
-            class="result"
-            id="qrResult">
-        </div>
-
-        `;
-
-    }
-
-
-    if(tool==="notes"){
-
-        box.innerHTML=`
-
-        <div class="modalHeader">
-
-            <h2>📝 Not Defteri</h2>
-
-            <button
-                class="close"
-                onclick="closeModal()">
-                ×
-            </button>
-
-        </div>
-
-        <div class="field">
-
-            <textarea
-                id="notes"
-                placeholder="Notunu yaz..."></textarea>
-
-        </div>
-
-        <button
-            class="action"
-            onclick="saveNotes()">
-            KAYDET
-        </button>
-
-        <div
-            class="result"
-            id="noteResult">
-            Notlar cihazında saklanır.
-        </div>
-
-        `;
-
-        document.getElementById("notes").value=
-            localStorage.getItem("revalton_notes")||"";
-
-    }
-
-
-    if(tool==="timer"){
-
-        box.innerHTML=`
-
-        <div class="modalHeader">
-
-            <h2>⏱️ Kronometre</h2>
-
-            <button
-                class="close"
-                onclick="closeModal()">
-                ×
-            </button>
-
-        </div>
-
-        <div
-            style="
-            text-align:center;
-            font-size:45px;
-            font-weight:bold;
-            padding:30px 0"
-            id="timerDisplay">
-            00:00:00
-        </div>
-
-        <button
-            class="action"
-            onclick="toggleTimer()"
-            id="timerButton">
-            BAŞLAT
-        </button>
-
-        `;
-
-    }
-
-
-    if(tool==="percent"){
-
-        box.innerHTML=`
-
-        <div class="modalHeader">
-
-            <h2>％ Yüzde Hesapla</h2>
-
-            <button
-                class="close"
-                onclick="closeModal()">
-                ×
-            </button>
-
-        </div>
-
-        <div class="field">
-
-            <label>Sayı</label>
-
-            <input
-                type="number"
-                id="percentNumber"
-                placeholder="100">
-
-        </div>
-
-        <div class="field">
-
-            <label>Yüzde</label>
-
-            <input
-                type="number"
-                id="percentValue"
-                placeholder="20">
-
-        </div>
-
-        <button
-            class="action"
-            onclick="percentCalc()">
-            HESAPLA
-        </button>
-
-        <div
-            class="result"
-            id="percentResult">
-        </div>
-
-        `;
-
-    }
-
-
-    if(tool==="date"){
-
-        box.innerHTML=`
-
-        <div class="modalHeader">
-
-            <h2>📅 Tarih Hesapla</h2>
-
-            <button
-                class="close"
-                onclick="closeModal()">
-                ×
-            </button>
-
-        </div>
-
-        <div class="field">
-
-            <label>Başlangıç</label>
-
-            <input
-                type="date"
-                id="date1">
-
-        </div>
-
-        <div class="field">
-
-            <label>Bitiş</label>
-
-            <input
-                type="date"
-                id="date2">
-
-        </div>
-
-        <button
-            class="action"
-            onclick="dateCalc()">
-            HESAPLA
-        </button>
-
-        <div
-            class="result"
-            id="dateResult">
-        </div>
-
-        `;
-
-    }
+  window.location.href =
+    "https://www.google.com/search?q="+
+    encodeURIComponent(q);
 
 }
 
 
-/* =========================
-   KAPAT
-========================= */
+/* SPOTIFY */
 
-function closeModal(){
+function spotifySearch(){
 
-    document
-        .getElementById("modal")
-        .classList.remove("show");
+  const q =
+    document.getElementById("spotifyInput")
+    .value
+    .trim();
 
-}
+  if(!q)return;
 
-function outsideClose(e){
-
-    if(e.target.id==="modal"){
-        closeModal();
-    }
+  window.location.href =
+    "https://open.spotify.com/search/"+
+    encodeURIComponent(q);
 
 }
 
 
-/* =========================
-   HESAP
-========================= */
+/* YOUTUBE */
 
-function calculate(){
+function youtubeSearch(){
 
-    const input=
-        document.getElementById("calcInput").value;
+  const q =
+    document.getElementById("youtubeInput")
+    .value
+    .trim();
 
-    try{
+  if(!q)return;
 
-        const result=
-            Function(
-                '"use strict";return ('+
-                input+
-                ')'
-            )();
-
-        document.getElementById("calcResult")
-            .innerText=
-            "Sonuç: "+result;
-
-    }
-    catch{
-
-        document.getElementById("calcResult")
-            .innerText=
-            "Geçersiz işlem.";
-
-    }
+  window.location.href =
+    "https://www.youtube.com/results?search_query="+
+    encodeURIComponent(q);
 
 }
 
 
-/* =========================
-   METİN
-========================= */
+/* AI */
 
-function countText(){
+function askAI(){
 
-    const text=
-        document.getElementById(
-            "counterText"
-        ).value;
+  const input =
+    document.getElementById("aiInput");
 
-    const chars=text.length;
+  const answer =
+    document.getElementById("aiAnswer");
 
-    const words=
-        text.trim()
-        ?
-        text.trim().split(/\s+/).length
-        :
-        0;
+  const q=input.value.trim();
 
-    document.getElementById(
-        "counterResult"
-    ).innerText=
-        chars+
-        " karakter • "+
-        words+
-        " kelime";
+  if(!q)return;
 
-}
+  answer.classList.add("show");
 
-
-/* =========================
-   ŞİFRE
-========================= */
-
-function generatePassword(){
-
-    const length=
-        Math.max(
-            6,
-            Math.min(
-                64,
-                Number(
-                    document.getElementById(
-                        "passLength"
-                    ).value
-                )
-            )
-        );
-
-    const chars=
-        "ABCDEFGHJKLMNPQRSTUVWXYZ"+
-        "abcdefghijkmnopqrstuvwxyz"+
-        "23456789"+
-        "!@#$%^&*";
-
-    let password="";
-
-    for(
-        let i=0;
-        i<length;
-        i++
-    ){
-
-        password+=
-            chars[
-                Math.floor(
-                    Math.random()*chars.length
-                )
-            ];
-
-    }
-
-    document.getElementById(
-        "passwordResult"
-    ).innerText=
-        password;
+  answer.innerHTML=`
+    <b style="color:#00eaff">
+      REVALTON AI
+    </b>
+    <br><br>
+    AI arayüzü hazır. Gerçek yapay zekâ cevapları
+    almak için bu bölüme bir AI API bağlantısı
+    eklemek gerekiyor.
+    <br><br>
+    Şu an sorduğun:
+    <br>
+    <span style="color:white">
+      ${escapeHTML(q)}
+    </span>
+  `;
 
 }
 
 
-/* =========================
-   QR
-========================= */
-
-function generateQR(){
-
-    const text=
-        document.getElementById(
-            "qrText"
-        ).value.trim();
-
-    if(!text){
-
-        alert("Bir metin veya link gir.");
-
-        return;
-
-    }
-
-    const encoded=
-        encodeURIComponent(text);
-
-    document.getElementById(
-        "qrResult"
-    ).innerHTML=
-
-        `<img
-        style="
-        width:200px;
-        max-width:100%;
-        display:block;
-        margin:auto;
-        background:white;
-        padding:10px;
-        border-radius:10px"
-        src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encoded}"
-        alt="QR">`;
-
-}
-
-
-/* =========================
-   NOT
-========================= */
-
-function saveNotes(){
-
-    const text=
-        document.getElementById(
-            "notes"
-        ).value;
-
-    localStorage.setItem(
-        "revalton_notes",
-        text
-    );
-
-    document.getElementById(
-        "noteResult"
-    ).innerText=
-        "✓ Not kaydedildi.";
-
-}
-
-
-/* =========================
-   YÜZDE
-========================= */
-
-function percentCalc(){
-
-    const number=
-        Number(
-            document.getElementById(
-                "percentNumber"
-            ).value
-        );
-
-    const percent=
-        Number(
-            document.getElementById(
-                "percentValue"
-            ).value
-        );
-
-    const result=
-        number*percent/100;
-
-    document.getElementById(
-        "percentResult"
-    ).innerText=
-        "%"+percent+
-        " = "+
-        result;
-
-}
-
-
-/* =========================
-   TARİH
-========================= */
-
-function dateCalc(){
-
-    const a=
-        new Date(
-            document.getElementById(
-                "date1"
-            ).value
-        );
-
-    const b=
-        new Date(
-            document.getElementById(
-                "date2"
-            ).value
-        );
-
-
-    if(
-        isNaN(a)||
-        isNaN(b)
-    ){
-
-        document.getElementById(
-            "dateResult"
-        ).innerText=
-            "İki tarihi de seç.";
-
-        return;
-
-    }
-
-
-    const diff=
-        Math.abs(
-            b-a
-        );
-
-    const days=
-        Math.floor(
-            diff/
-            (1000*60*60*24)
-        );
-
-
-    document.getElementById(
-        "dateResult"
-    ).innerText=
-        days+
-        " gün";
-
-}
-
-
-/* =========================
-   KRONOMETRE
-========================= */
-
-let timerRunning=false;
-let timerSeconds=0;
-let timerInterval=null;
-
-
-function toggleTimer(){
-
-    const button=
-        document.getElementById(
-            "timerButton"
-        );
-
-
-    if(!timerRunning){
-
-        timerRunning=true;
-
-        button.innerText="DURDUR";
-
-
-        timerInterval=
-            setInterval(()=>{
-
-                timerSeconds++;
-
-                const h=
-                    Math.floor(
-                        timerSeconds/3600
-                    );
-
-                const m=
-                    Math.floor(
-                        (timerSeconds%3600)/60
-                    );
-
-                const s=
-                    timerSeconds%60;
-
-
-                document.getElementById(
-                    "timerDisplay"
-                ).innerText=
-
-                    String(h).padStart(2,"0")+
-                    ":"+
-                    String(m).padStart(2,"0")+
-                    ":"+
-                    String(s).padStart(2,"0");
-
-            },1000);
-
-    }
-    else{
-
-        timerRunning=false;
-
-        clearInterval(timerInterval);
-
-        button.innerText="BAŞLAT";
-
-    }
-
-}
-
-
-/* =========================
-   ARAMA
-========================= */
-
-function searchTools(){
-
-    const q=
-        document.getElementById(
-            "search"
-        ).value
-        .toLowerCase()
-        .trim();
-
-
-    document
-        .querySelectorAll(".tool")
-        .forEach(tool=>{
-
-            const name=
-                tool.dataset.name;
-
-            tool.style.display=
-                name.includes(q)
-                ?
-                ""
-                :
-                "none";
-
-        });
-
-}
-
-
-/* =========================
-   KATEGORİ
-========================= */
-
-function category(cat,button){
-
-    document
-        .querySelectorAll(".categories button")
-        .forEach(b=>{
-            b.classList.remove("active");
-        });
-
-    button.classList.add("active");
-
-
-    document
-        .querySelectorAll(".tool")
-        .forEach(tool=>{
-
-            if(cat==="all"){
-
-                tool.style.display="";
-
-            }
-            else{
-
-                tool.style.display=
-                    tool.dataset.category===cat
-                    ?
-                    ""
-                    :
-                    "none";
-
-            }
-
-        });
+function escapeHTML(text){
+
+  return text
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
 
 }
 
