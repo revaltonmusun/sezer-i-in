@@ -6,17 +6,13 @@
 <title>REVALTON</title>
 
 <style>
-*{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
 body{
-    min-height:100vh;
     background:#020409;
-    color:white;
-    font-family:Arial,sans-serif;
+    color:#fff;
+    font-family:Arial,Helvetica,sans-serif;
+    min-height:100vh;
     overflow-x:hidden;
 }
 
@@ -25,11 +21,11 @@ body:before{
     position:fixed;
     width:500px;
     height:500px;
-    left:50%;
     top:-250px;
+    left:50%;
     transform:translateX(-50%);
     background:#00eaff;
-    opacity:.10;
+    opacity:.09;
     filter:blur(130px);
     z-index:-2;
 }
@@ -40,27 +36,29 @@ body:after{
     width:450px;
     height:450px;
     right:-200px;
-    bottom:-150px;
-    background:#7200ff;
-    opacity:.09;
+    bottom:-200px;
+    background:#6500ff;
+    opacity:.08;
     filter:blur(130px);
     z-index:-2;
 }
 
 .container{
-    width:min(700px,94%);
+    width:min(720px,94%);
     margin:auto;
-    padding:40px 0 70px;
+    padding:35px 0 70px;
 }
+
+/* LOGO */
 
 .logo{
     text-align:center;
-    font-size:clamp(45px,12vw,75px);
+    font-size:clamp(42px,11vw,75px);
     font-weight:1000;
     letter-spacing:8px;
 
     text-shadow:
-        0 0 5px white,
+        0 0 5px #fff,
         0 0 15px #00eaff,
         0 0 35px #00eaff,
         0 0 70px #00eaff;
@@ -68,197 +66,374 @@ body:after{
 
 .sub{
     text-align:center;
-    margin-top:8px;
-    color:#5b7078;
+    margin-top:7px;
+    color:#566b73;
     font-size:9px;
     letter-spacing:5px;
 }
 
+/* CARD */
+
 .card{
-    margin-top:25px;
+    margin-top:24px;
     padding:18px;
-
-    background:
-        linear-gradient(
-            145deg,
-            #09121aeF,
-            #03070bee
-        );
-
-    border:1px solid #00eaff22;
     border-radius:24px;
+
+    background:#071016e8;
+
+    border:1px solid #00eaff20;
 
     box-shadow:
         0 20px 60px #0009,
         inset 0 0 30px #00eaff05;
 }
 
-.cardTitle{
+.title{
     display:flex;
     align-items:center;
-    gap:12px;
+    gap:11px;
     margin-bottom:15px;
 }
 
 .icon{
-    width:45px;
-    height:45px;
+    width:43px;
+    height:43px;
+    border-radius:13px;
 
     display:flex;
     align-items:center;
     justify-content:center;
 
-    border-radius:14px;
+    background:#07171d;
+    border:1px solid #00eaff20;
 
-    background:#06151b;
-    border:1px solid #00eaff22;
-
-    font-size:22px;
+    font-size:21px;
 }
 
-.cardTitle strong{
+.title strong{
     font-size:14px;
 }
 
-.cardTitle small{
+.title small{
     display:block;
     margin-top:4px;
-    color:#5d7279;
+    color:#60747b;
     font-size:9px;
-    letter-spacing:1px;
 }
 
-/* SPOTIFY */
+/* ======================
+   STEAM MOCK PROFILE
+====================== */
 
-.spotifyBox{
-    overflow:hidden;
+.steam{
+    background:
+        linear-gradient(
+            145deg,
+            #182735,
+            #0d141c
+        );
+
     border-radius:17px;
-    border:1px solid #1a343a;
-    background:#000;
+    overflow:hidden;
+
+    border:1px solid #30465b;
+
+    box-shadow:
+        0 15px 40px #0008;
 }
 
-.spotifyBox iframe{
+/* PROFILE HEADER */
+
+.steamHeader{
+    height:170px;
+
+    position:relative;
+
+    background:
+        linear-gradient(
+            180deg,
+            #1c3347,
+            #101b25
+        );
+
+    overflow:hidden;
+}
+
+.steamHeader:before{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background:
+        radial-gradient(
+            circle at 80% 20%,
+            #4e8db055,
+            transparent 35%
+        ),
+        linear-gradient(
+            120deg,
+            transparent,
+            #00a8ff0b
+        );
+}
+
+.headerLines{
+    position:absolute;
+    inset:0;
+    opacity:.15;
+
+    background:
+        linear-gradient(
+            135deg,
+            transparent 45%,
+            #6ab0e633 46%,
+            transparent 47%
+        );
+
+    background-size:50px 50px;
+}
+
+/* AVATAR */
+
+.steamAvatar{
+    position:absolute;
+    left:20px;
+    bottom:-38px;
+
+    width:105px;
+    height:105px;
+
+    border:5px solid #182735;
+
+    border-radius:7px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #00a8ff,
+            #123e59
+        );
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:45px;
+
+    box-shadow:
+        0 8px 25px #0009;
+}
+
+/* PROFILE INFO */
+
+.steamInfo{
+    padding:53px 20px 20px;
+}
+
+.steamName{
+    font-size:27px;
+    font-weight:bold;
+}
+
+.realName{
+    color:#8094a3;
+    font-size:11px;
+    margin-top:5px;
+}
+
+.status{
+    margin-top:9px;
+
+    color:#57cbde;
+
+    font-size:10px;
+}
+
+.status span{
+    display:inline-block;
+
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:#57cbde;
+
+    box-shadow:0 0 10px #57cbde;
+
+    margin-right:5px;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+
+    margin-top:18px;
+}
+
+.stat{
+    background:#0b151e;
+    border:1px solid #253847;
+    border-radius:10px;
+    padding:12px 7px;
+    text-align:center;
+}
+
+.stat b{
+    display:block;
+    color:#fff;
+    font-size:16px;
+}
+
+.stat span{
+    color:#718494;
+    font-size:8px;
+    margin-top:4px;
+    display:block;
+}
+
+/* TABS */
+
+.tabs{
+    display:flex;
+    gap:3px;
+
+    margin-top:18px;
+
+    border-bottom:1px solid #263946;
+}
+
+.tab{
+    padding:10px 13px;
+
+    color:#718493;
+
+    font-size:10px;
+
+    cursor:pointer;
+}
+
+.tab.active{
+    color:#fff;
+    border-bottom:2px solid #67c1f5;
+}
+
+/* GAME */
+
+.games{
+    margin-top:15px;
+}
+
+.game{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:10px;
+
+    margin-bottom:8px;
+
+    background:#0b151d;
+
+    border:1px solid #1d303d;
+
+    border-radius:10px;
+}
+
+.gameIcon{
+    width:55px;
+    height:38px;
+
+    border-radius:6px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #263f52,
+            #0d1a24
+        );
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:19px;
+}
+
+.gameInfo{
+    flex:1;
+}
+
+.gameName{
+    font-size:11px;
+    font-weight:bold;
+}
+
+.gameHours{
+    color:#6d818e;
+    font-size:8px;
+    margin-top:4px;
+}
+
+.progress{
+    width:70px;
+}
+
+.bar{
+    height:4px;
+    border-radius:5px;
+    background:#172832;
+    overflow:hidden;
+}
+
+.fill{
+    height:100%;
+    width:72%;
+    background:#67c1f5;
+}
+
+.progress small{
+    color:#687d89;
+    font-size:7px;
+}
+
+/* ======================
+   SPOTIFY
+====================== */
+
+.spotify{
+    border-radius:17px;
+    overflow:hidden;
+    background:#000;
+    border:1px solid #1b3930;
+}
+
+.spotify iframe{
     display:block;
     width:100%;
     height:352px;
     border:0;
 }
 
-/* STEAM */
-
-.steamProfile{
-    padding:18px;
-
-    border-radius:18px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #101b29,
-            #071019
-        );
-
-    border:1px solid #2a4561;
-}
-
-.steamTop{
-    display:flex;
-    align-items:center;
-    gap:15px;
-}
-
-.steamAvatar{
-    width:78px;
-    height:78px;
-
-    border-radius:14px;
-
-    object-fit:cover;
-
-    background:#172331;
-
-    border:2px solid #29445d;
-
-    box-shadow:
-        0 0 25px #4c9cff18;
-}
-
-.steamInfo{
-    flex:1;
-}
-
-.steamLabel{
-    color:#66c0f4;
-    font-size:9px;
-    letter-spacing:2px;
-    margin-bottom:6px;
-}
-
-.steamName{
-    font-size:21px;
-    font-weight:bold;
-}
-
-.steamId{
-    color:#667988;
-    font-size:9px;
-    margin-top:6px;
-    word-break:break-all;
-}
-
-.steamStatus{
-    display:flex;
-    gap:8px;
-    align-items:center;
-
-    margin-top:16px;
-    padding-top:13px;
-
-    border-top:1px solid #ffffff0c;
-
-    color:#71818c;
-    font-size:10px;
-}
-
-.dot{
-    width:7px;
-    height:7px;
-    border-radius:50%;
-    background:#62d84e;
-    box-shadow:0 0 10px #62d84e;
-}
-
-.steamNote{
-    margin-top:15px;
-
-    padding:12px;
-
-    border-radius:12px;
-
-    background:#07111a;
-
-    color:#647784;
-
-    font-size:10px;
-    line-height:1.5;
-}
-
 /* FOOTER */
 
 .footer{
-    margin-top:60px;
     text-align:center;
+    margin-top:60px;
 }
 
 .footerLogo{
-    color:#00eaff0c;
-    font-size:50px;
+    font-size:45px;
     font-weight:1000;
     letter-spacing:7px;
+    color:#00eaff0b;
 }
 
 .footerText{
-    color:#293940;
+    color:#2b3c43;
     font-size:8px;
     letter-spacing:3px;
     margin-top:5px;
@@ -266,21 +441,31 @@ body:after{
 
 @media(max-width:600px){
 
-    .container{
-        padding-top:28px;
-    }
-
-    .spotifyBox iframe{
-        height:352px;
+    .steamHeader{
+        height:145px;
     }
 
     .steamAvatar{
-        width:65px;
-        height:65px;
+        width:88px;
+        height:88px;
+        font-size:38px;
+        bottom:-34px;
+    }
+
+    .steamInfo{
+        padding-top:48px;
     }
 
     .steamName{
-        font-size:17px;
+        font-size:22px;
+    }
+
+    .tab{
+        padding:9px 8px;
+    }
+
+    .progress{
+        display:none;
     }
 }
 </style>
@@ -300,37 +485,193 @@ body:after{
 
 
     <!-- =========================
+         STEAM
+    ========================== -->
+
+    <section class="card">
+
+        <div class="title">
+
+            <div class="icon">
+                🎮
+            </div>
+
+            <div>
+                <strong>STEAM PROFILE</strong>
+                <small>REVALTON</small>
+            </div>
+
+        </div>
+
+
+        <div class="steam">
+
+            <!-- HEADER -->
+
+            <div class="steamHeader">
+
+                <div class="headerLines"></div>
+
+                <div class="steamAvatar">
+                    🎮
+                </div>
+
+            </div>
+
+
+            <!-- INFO -->
+
+            <div class="steamInfo">
+
+                <div class="steamName">
+                    REVALTON
+                </div>
+
+                <div class="realName">
+                    Steam Community Profile
+                </div>
+
+                <div class="status">
+                    <span></span>
+                    Online
+                </div>
+
+
+                <!-- STATS -->
+
+                <div class="stats">
+
+                    <div class="stat">
+                        <b>—</b>
+                        <span>SEVİYE</span>
+                    </div>
+
+                    <div class="stat">
+                        <b>—</b>
+                        <span>OYUNLAR</span>
+                    </div>
+
+                    <div class="stat">
+                        <b>—</b>
+                        <span>ROZETLER</span>
+                    </div>
+
+                </div>
+
+
+                <!-- TABS -->
+
+                <div class="tabs">
+
+                    <div class="tab active">
+                        PROFİL
+                    </div>
+
+                    <div class="tab">
+                        OYUNLAR
+                    </div>
+
+                    <div class="tab">
+                        ROZETLER
+                    </div>
+
+                    <div class="tab">
+                        ENVANTER
+                    </div>
+
+                </div>
+
+
+                <!-- GAMES -->
+
+                <div class="games">
+
+                    <div class="game">
+
+                        <div class="gameIcon">
+                            🎮
+                        </div>
+
+                        <div class="gameInfo">
+
+                            <div class="gameName">
+                                Steam Oyunları
+                            </div>
+
+                            <div class="gameHours">
+                                Oyun bilgileri burada görünecek
+                            </div>
+
+                        </div>
+
+                        <div class="progress">
+
+                            <div class="bar">
+                                <div class="fill"></div>
+                            </div>
+
+                            <small>
+                                REVALTON
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="game">
+
+                        <div class="gameIcon">
+                            🏆
+                        </div>
+
+                        <div class="gameInfo">
+
+                            <div class="gameName">
+                                Başarımlar
+                            </div>
+
+                            <div class="gameHours">
+                                Steam profil görünümü
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
          SPOTIFY
     ========================== -->
 
     <section class="card">
 
-        <div class="cardTitle">
+        <div class="title">
 
             <div class="icon">
                 🎵
             </div>
 
             <div>
-
-                <strong>
-                    MY SPOTIFY
-                </strong>
-
-                <small>
-                    PROFİLİM
-                </small>
-
+                <strong>SPOTIFY PROFILE</strong>
+                <small>REVALTON</small>
             </div>
 
         </div>
 
 
-        <div class="spotifyBox">
+        <div class="spotify">
 
             <iframe
                 src="https://open.spotify.com/embed/user/31uu6xdiovwzfem6s3dfojm34qny"
-                title="Revalton Spotify"
                 loading="lazy"
                 allow="
                     autoplay;
@@ -346,104 +687,7 @@ body:after{
     </section>
 
 
-    <!-- =========================
-         STEAM
-    ========================== -->
-
-    <section class="card">
-
-        <div class="cardTitle">
-
-            <div class="icon">
-                🎮
-            </div>
-
-            <div>
-
-                <strong>
-                    MY STEAM
-                </strong>
-
-                <small>
-                    PROFİLİM
-                </small>
-
-            </div>
-
-        </div>
-
-
-        <div class="steamProfile">
-
-            <div class="steamTop">
-
-                <!--
-                Steam'in gerçek avatarını
-                API olmadan güvenilir şekilde
-                çekemediğimiz için Steam tarzı
-                avatar alanı kullanıyoruz.
-                -->
-
-                <div
-                    class="steamAvatar"
-                    style="
-                        display:flex;
-                        align-items:center;
-                        justify-content:center;
-                        font-size:35px;
-                    "
-                >
-                    🎮
-                </div>
-
-
-                <div class="steamInfo">
-
-                    <div class="steamLabel">
-                        STEAM PROFILE
-                    </div>
-
-                    <div class="steamName">
-                        REVALTON
-                    </div>
-
-                    <div class="steamId">
-                        SteamID:
-                        76561198995176440
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <div class="steamStatus">
-
-                <span class="dot"></span>
-
-                Steam profili bağlı
-
-            </div>
-
-
-            <div class="steamNote">
-
-                🎮 Steam profilin Revalton içinde
-                gösteriliyor.
-
-                <br><br>
-
-                Profil avatarı, oyun listesi ve
-                son oynanan oyunları otomatik
-                çekmek için Steam Web API
-                bağlantısı gerekir.
-
-            </div>
-
-        </div>
-
-    </section>
-
+    <!-- FOOTER -->
 
     <div class="footer">
 
