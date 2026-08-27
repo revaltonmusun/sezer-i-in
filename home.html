@@ -2,645 +2,705 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>REVALTON</title>
 
 <style>
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-html,body{
-  min-height:100%;
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
 body{
-  background:#020307;
-  color:white;
-  font-family:Arial,Helvetica,sans-serif;
-  overflow-x:hidden;
+    min-height:100vh;
+    background:#020409;
+    color:#fff;
+    font-family:Arial,sans-serif;
+    overflow-x:hidden;
 }
 
-/* NEON ARKA PLAN */
-
-.bg{
-  position:fixed;
-  inset:0;
-  z-index:-5;
-  overflow:hidden;
-  background:
-    radial-gradient(circle at 50% 15%,rgba(0,255,255,.12),transparent 30%),
-    radial-gradient(circle at 10% 80%,rgba(0,100,255,.10),transparent 30%),
-    radial-gradient(circle at 90% 70%,rgba(150,0,255,.09),transparent 30%);
+body:before{
+    content:"";
+    position:fixed;
+    inset:-30%;
+    z-index:-2;
+    background:
+    radial-gradient(circle at 50% 15%,#00eaff22,transparent 25%),
+    radial-gradient(circle at 10% 90%,#0066ff20,transparent 30%),
+    radial-gradient(circle at 90% 70%,#8a00ff18,transparent 30%);
+    filter:blur(45px);
+    animation:bg 10s infinite alternate;
 }
 
-.light{
-  position:absolute;
-  width:300px;
-  height:300px;
-  border-radius:50%;
-  filter:blur(100px);
-  opacity:.3;
-  animation:float 8s ease-in-out infinite alternate;
+@keyframes bg{
+    to{transform:translate(40px,-30px) scale(1.1)}
 }
-
-.l1{
-  background:#00eaff;
-  left:-120px;
-  bottom:-100px;
-}
-
-.l2{
-  background:#185cff;
-  right:-120px;
-  top:20%;
-  animation-delay:2s;
-}
-
-.l3{
-  background:#8a00ff;
-  left:40%;
-  bottom:-150px;
-  animation-delay:4s;
-}
-
-@keyframes float{
-  from{
-    transform:translate(0,0) scale(1);
-  }
-  to{
-    transform:translate(60px,-50px) scale(1.25);
-  }
-}
-
-/* GRID */
-
-.gridbg{
-  position:fixed;
-  inset:0;
-  z-index:-4;
-  opacity:.18;
-  background-image:
-    linear-gradient(rgba(0,255,255,.035) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(0,255,255,.035) 1px,transparent 1px);
-  background-size:45px 45px;
-}
-
-/* ANA */
 
 .container{
-  width:min(850px,92%);
-  margin:auto;
-  padding:45px 0 70px;
+    width:min(900px,94%);
+    margin:auto;
+    padding:35px 0 80px;
 }
-
-/* LOGO */
 
 .logo{
-  text-align:center;
-  font-size:clamp(45px,13vw,95px);
-  font-weight:1000;
-  letter-spacing:8px;
-  color:#fff;
-  text-shadow:
-    0 0 5px #fff,
-    0 0 15px #00f5ff,
-    0 0 35px #00f5ff,
-    0 0 70px rgba(0,245,255,.5);
-  animation:logoGlow 3s ease-in-out infinite alternate;
+    text-align:center;
+    font-size:clamp(45px,12vw,90px);
+    font-weight:1000;
+    letter-spacing:8px;
+    text-shadow:
+    0 0 8px #fff,
+    0 0 20px #00eaff,
+    0 0 50px #00eaff;
+    animation:glow 2.5s infinite alternate;
 }
 
-@keyframes logoGlow{
-  from{
-    text-shadow:
-      0 0 5px #fff,
-      0 0 15px #00f5ff,
-      0 0 35px #00f5ff;
-  }
-  to{
-    text-shadow:
-      0 0 8px #fff,
-      0 0 25px #00f5ff,
-      0 0 55px #00f5ff,
-      0 0 90px #008cff;
-  }
+@keyframes glow{
+    to{
+        text-shadow:
+        0 0 10px #fff,
+        0 0 30px #00eaff,
+        0 0 70px #008cff;
+    }
 }
 
 .sub{
-  text-align:center;
-  margin-top:10px;
-  color:#61777e;
-  font-size:9px;
-  letter-spacing:5px;
+    text-align:center;
+    color:#60757c;
+    font-size:9px;
+    letter-spacing:5px;
+    margin-top:8px;
 }
 
-/* AI */
-
-.ai{
-  margin-top:40px;
-  padding:20px;
-  border:1px solid rgba(0,245,255,.2);
-  border-radius:25px;
-  background:rgba(5,12,18,.72);
-  backdrop-filter:blur(15px);
-  box-shadow:
-    0 0 40px rgba(0,245,255,.06),
-    inset 0 0 25px rgba(0,245,255,.02);
+.card{
+    margin-top:25px;
+    padding:20px;
+    border-radius:24px;
+    background:#050b11dd;
+    border:1px solid #00eaff25;
+    box-shadow:0 15px 50px #0008;
+    backdrop-filter:blur(15px);
 }
 
-.aiTop{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin-bottom:15px;
+.title{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:15px;
 }
 
-.aiIcon{
-  width:43px;
-  height:43px;
-  border-radius:14px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:21px;
-  background:#071a21;
-  border:1px solid #1a4c57;
-  box-shadow:0 0 20px rgba(0,245,255,.15);
+.icon{
+    width:42px;
+    height:42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:13px;
+    background:#071a20;
+    font-size:20px;
 }
 
-.aiTitle strong{
-  font-size:14px;
+.title strong{
+    font-size:14px;
 }
 
-.aiTitle small{
-  display:block;
-  color:#60757d;
-  margin-top:4px;
-  font-size:9px;
+.title small{
+    display:block;
+    color:#60757c;
+    margin-top:3px;
+    font-size:9px;
 }
 
-.aiBox{
-  display:flex;
-  gap:8px;
+.search{
+    display:flex;
+    gap:8px;
 }
 
-.aiBox input{
-  flex:1;
+.search input{
+    flex:1;
+    height:50px;
+    border-radius:14px;
+    border:1px solid #17353d;
+    background:#020609;
+    color:#fff;
+    padding:0 15px;
+    outline:none;
 }
 
-input{
-  width:100%;
-  height:52px;
-  padding:0 16px;
-  color:#fff;
-  background:#02070b;
-  border:1px solid #1b3941;
-  border-radius:14px;
-  outline:none;
+.search input:focus{
+    border-color:#00eaff;
+    box-shadow:0 0 18px #00eaff18;
 }
 
-input:focus{
-  border-color:#00eaff;
-  box-shadow:0 0 15px rgba(0,245,255,.1);
+.search button{
+    width:52px;
+    border:0;
+    border-radius:14px;
+    background:#00eaff;
+    color:#001014;
+    font-size:20px;
+    font-weight:bold;
 }
 
-button{
-  border:0;
-  cursor:pointer;
+.results{
+    margin-top:15px;
+    display:none;
 }
 
-.aiBtn{
-  width:52px;
-  border-radius:14px;
-  background:#00eaff;
-  color:#001014;
-  font-size:20px;
-  font-weight:bold;
+.results.show{
+    display:block;
 }
 
-/* AI CEVAP */
-
-.aiAnswer{
-  display:none;
-  margin-top:12px;
-  padding:15px;
-  border-radius:14px;
-  background:#071219;
-  border:1px solid #173a43;
-  color:#9cb2b9;
-  font-size:12px;
-  line-height:1.6;
+.result{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px;
+    border-radius:15px;
+    margin-bottom:7px;
+    background:#071016;
+    border:1px solid #102a31;
+    cursor:pointer;
+    transition:.2s;
 }
 
-.aiAnswer.show{
-  display:block;
+.result:hover{
+    transform:translateX(4px);
+    border-color:#00eaff55;
+    background:#0a171e;
 }
 
-/* ARAMA */
-
-.searchArea{
-  margin-top:18px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
+.cover{
+    width:52px;
+    height:52px;
+    border-radius:9px;
+    object-fit:cover;
+    background:#101820;
 }
 
-.searchCard{
-  padding:20px;
-  border:1px solid rgba(0,245,255,.15);
-  border-radius:22px;
-  background:rgba(5,12,18,.76);
-  backdrop-filter:blur(12px);
-  transition:.25s;
+.info{
+    min-width:0;
+    flex:1;
 }
 
-.searchCard:hover{
-  transform:translateY(-3px);
-  border-color:rgba(0,245,255,.45);
-  box-shadow:0 10px 35px rgba(0,245,255,.08);
+.song{
+    font-weight:bold;
+    font-size:13px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
 }
 
-.searchHead{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin-bottom:13px;
+.artist{
+    margin-top:5px;
+    color:#70868e;
+    font-size:10px;
 }
 
-.searchIcon{
-  width:40px;
-  height:40px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:12px;
-  font-size:19px;
-  background:#08151c;
+.play{
+    color:#00eaff;
+    font-size:20px;
 }
 
-.google .searchIcon{
-  box-shadow:0 0 15px rgba(66,133,244,.18);
+.player{
+    margin-top:15px;
+    display:none;
 }
 
-.spotify .searchIcon{
-  box-shadow:0 0 15px rgba(29,185,84,.18);
+.player.show{
+    display:block;
 }
 
-.youtube .searchIcon{
-  box-shadow:0 0 15px rgba(255,0,0,.18);
+.playerBox{
+    border-radius:17px;
+    overflow:hidden;
+    background:#000;
+    border:1px solid #00eaff25;
 }
 
-.searchHead strong{
-  font-size:13px;
+.player iframe{
+    display:block;
+    width:100%;
+    height:152px;
+    border:0;
 }
 
-.searchHead small{
-  display:block;
-  margin-top:3px;
-  color:#5e7279;
-  font-size:8px;
+.empty{
+    text-align:center;
+    color:#53666d;
+    padding:25px 10px;
+    font-size:11px;
 }
 
-.searchButton{
-  margin-top:8px;
-  width:100%;
-  height:45px;
-  border-radius:12px;
-  font-weight:bold;
-  background:#0b1b22;
-  color:#d9faff;
-  border:1px solid #1b424b;
+.loading{
+    color:#00eaff;
+    text-align:center;
+    padding:20px;
 }
 
-.searchButton:hover{
-  background:#00eaff;
-  color:#001014;
+.links{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
 }
 
-/* FULL WIDTH YOUTUBE */
-
-.youtube{
-  grid-column:1/-1;
+.link{
+    padding:18px;
+    border-radius:20px;
+    border:1px solid #00eaff18;
+    background:#050b11dd;
 }
 
-/* ALT */
+.link input{
+    width:100%;
+    height:45px;
+    border-radius:12px;
+    background:#020609;
+    border:1px solid #17353d;
+    color:#fff;
+    padding:0 12px;
+    margin-top:10px;
+    outline:none;
+}
+
+.link button{
+    width:100%;
+    height:43px;
+    margin-top:8px;
+    border:0;
+    border-radius:11px;
+    background:#0b1b22;
+    color:#dfffff;
+    border:1px solid #1b414a;
+}
+
+.link button:hover{
+    background:#00eaff;
+    color:#001014;
+}
 
 .bottom{
-  margin-top:50px;
-  text-align:center;
+    text-align:center;
+    margin-top:55px;
+    font-size:60px;
+    font-weight:1000;
+    letter-spacing:8px;
+    color:#00eaff12;
 }
-
-.bottomText{
-  color:rgba(0,245,255,.18);
-  font-size:clamp(50px,15vw,130px);
-  font-weight:1000;
-  letter-spacing:10px;
-  user-select:none;
-}
-
-/* MOBİL */
 
 @media(max-width:600px){
+    .links{
+        grid-template-columns:1fr;
+    }
 
-  .container{
-    padding-top:30px;
-  }
-
-  .searchArea{
-    grid-template-columns:1fr;
-  }
-
-  .youtube{
-    grid-column:auto;
-  }
-
-  .aiBox{
-    flex-direction:row;
-  }
-
-  .aiBtn{
-    flex:none;
-  }
+    .search button{
+        width:50px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="bg">
-  <div class="light l1"></div>
-  <div class="light l2"></div>
-  <div class="light l3"></div>
-</div>
-
-<div class="gridbg"></div>
-
 <div class="container">
 
-  <!-- LOGO -->
+    <div class="logo">REVALTON</div>
 
-  <div class="logo">
-    REVALTON
-  </div>
-
-  <div class="sub">
-    SMART DIGITAL SPACE
-  </div>
-
-
-  <!-- AI -->
-
-  <section class="ai">
-
-    <div class="aiTop">
-
-      <div class="aiIcon">
-        🤖
-      </div>
-
-      <div class="aiTitle">
-        <strong>REVALTON AI</strong>
-        <small>Yapay zekâ asistanı</small>
-      </div>
-
-    </div>
-
-    <div class="aiBox">
-
-      <input
-        id="aiInput"
-        placeholder="Bir şey sor..."
-        onkeydown="if(event.key==='Enter')askAI()"
-      >
-
-      <button
-        class="aiBtn"
-        onclick="askAI()">
-        ➜
-      </button>
-
-    </div>
-
-    <div
-      class="aiAnswer"
-      id="aiAnswer">
-    </div>
-
-  </section>
-
-
-  <!-- ARAMA ALANLARI -->
-
-  <section class="searchArea">
-
-
-    <!-- GOOGLE -->
-
-    <div class="searchCard google">
-
-      <div class="searchHead">
-
-        <div class="searchIcon">
-          🔎
-        </div>
-
-        <div>
-          <strong>Google</strong>
-          <small>WEB ARAMASI</small>
-        </div>
-
-      </div>
-
-      <input
-        id="googleInput"
-        placeholder="Google'da ara..."
-        onkeydown="if(event.key==='Enter')googleSearch()"
-      >
-
-      <button
-        class="searchButton"
-        onclick="googleSearch()">
-        GOOGLE'DA ARA
-      </button>
-
+    <div class="sub">
+        SMART DIGITAL SPACE
     </div>
 
 
     <!-- SPOTIFY -->
 
-    <div class="searchCard spotify">
+    <section class="card">
 
-      <div class="searchHead">
+        <div class="title">
 
-        <div class="searchIcon">
-          🎵
+            <div class="icon">🎵</div>
+
+            <div>
+                <strong>REVALTON MUSIC</strong>
+                <small>SPOTIFY ARA</small>
+            </div>
+
         </div>
 
-        <div>
-          <strong>Spotify</strong>
-          <small>MÜZİK ARA</small>
+        <div class="search">
+
+            <input
+                id="spotifySearch"
+                placeholder="Şarkı, sanatçı veya albüm yaz..."
+                autocomplete="off"
+            >
+
+            <button onclick="searchSpotify()">⌕</button>
+
         </div>
 
-      </div>
+        <div id="spotifyResults" class="results"></div>
 
-      <input
-        id="spotifyInput"
-        placeholder="Şarkı, sanatçı..."
-        onkeydown="if(event.key==='Enter')spotifySearch()"
-      >
+        <div id="spotifyPlayer" class="player">
 
-      <button
-        class="searchButton"
-        onclick="spotifySearch()">
-        SPOTIFY'DA ARA
-      </button>
+            <div class="playerBox">
+                <iframe
+                    id="spotifyFrame"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+                </iframe>
+            </div>
 
-    </div>
+        </div>
+
+    </section>
+
+
+    <!-- GOOGLE -->
+
+    <section class="card">
+
+        <div class="title">
+
+            <div class="icon">🔎</div>
+
+            <div>
+                <strong>GOOGLE</strong>
+                <small>ARAMA</small>
+            </div>
+
+        </div>
+
+        <div class="search">
+
+            <input
+                id="googleSearch"
+                placeholder="Google'da ara..."
+                onkeydown="if(event.key==='Enter')google()"
+            >
+
+            <button onclick="google()">⌕</button>
+
+        </div>
+
+    </section>
 
 
     <!-- YOUTUBE -->
 
-    <div class="searchCard youtube">
+    <section class="card">
 
-      <div class="searchHead">
+        <div class="title">
 
-        <div class="searchIcon">
-          ▶️
+            <div class="icon">▶️</div>
+
+            <div>
+                <strong>YOUTUBE</strong>
+                <small>ARAMA</small>
+            </div>
+
         </div>
 
-        <div>
-          <strong>YouTube</strong>
-          <small>VİDEO ARA</small>
+        <div class="search">
+
+            <input
+                id="youtubeSearch"
+                placeholder="YouTube'da ara..."
+                onkeydown="if(event.key==='Enter')youtube()"
+            >
+
+            <button onclick="youtube()">⌕</button>
+
         </div>
 
-      </div>
+    </section>
 
-      <input
-        id="youtubeInput"
-        placeholder="YouTube'da video ara..."
-        onkeydown="if(event.key==='Enter')youtubeSearch()"
-      >
 
-      <button
-        class="searchButton"
-        onclick="youtubeSearch()">
-        YOUTUBE'DA ARA
-      </button>
+    <!-- AI -->
 
+    <section class="card">
+
+        <div class="title">
+
+            <div class="icon">🤖</div>
+
+            <div>
+                <strong>REVALTON AI</strong>
+                <small>YAPAY ZEKA</small>
+            </div>
+
+        </div>
+
+        <div class="search">
+
+            <input
+                id="aiInput"
+                placeholder="Bir şey sor..."
+                onkeydown="if(event.key==='Enter')askAI()"
+            >
+
+            <button onclick="askAI()">➜</button>
+
+        </div>
+
+        <div
+            id="aiAnswer"
+            class="empty">
+            Yapay zekâ sorunu buradan sor.
+        </div>
+
+    </section>
+
+
+    <div class="bottom">
+        REVALTON
     </div>
-
-  </section>
-
-
-  <!-- ALT REVALTON -->
-
-  <div class="bottom">
-
-    <div class="bottomText">
-      REVALTON
-    </div>
-
-  </div>
 
 </div>
 
 
 <script>
 
-/* GOOGLE */
+/* =========================
+   SPOTIFY
+========================= */
 
-function googleSearch(){
+async function searchSpotify(){
 
-  const q =
-    document.getElementById("googleInput")
-    .value
-    .trim();
+    const input =
+        document.getElementById("spotifySearch");
 
-  if(!q)return;
+    const results =
+        document.getElementById("spotifyResults");
 
-  window.location.href =
-    "https://www.google.com/search?q="+
-    encodeURIComponent(q);
+    const q=input.value.trim();
+
+    if(!q)return;
+
+    results.className="results show";
+
+    results.innerHTML=
+        `<div class="loading">
+            Spotify aranıyor...
+        </div>`;
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/spotify/search?q="+
+                encodeURIComponent(q)
+            );
+
+        const data =
+            await response.json();
+
+        if(!response.ok)
+            throw new Error(data.error);
+
+        if(!data.tracks || !data.tracks.length){
+
+            results.innerHTML=
+                `<div class="empty">
+                    Sonuç bulunamadı.
+                </div>`;
+
+            return;
+        }
+
+        results.innerHTML="";
+
+        data.tracks.forEach(track=>{
+
+            const item =
+                document.createElement("div");
+
+            item.className="result";
+
+            const image =
+                track.image ||
+                "";
+
+            item.innerHTML=`
+
+                <img
+                    class="cover"
+                    src="${image}"
+                    onerror="this.style.visibility='hidden'"
+                >
+
+                <div class="info">
+
+                    <div class="song">
+                        ${escapeHTML(track.name)}
+                    </div>
+
+                    <div class="artist">
+                        ${escapeHTML(track.artist)}
+                        ·
+                        ${escapeHTML(track.album)}
+                    </div>
+
+                </div>
+
+                <div class="play">
+                    ▶
+                </div>
+            `;
+
+            item.onclick=()=>{
+                playSpotify(track.url);
+            };
+
+            results.appendChild(item);
+
+        });
+
+    }catch(error){
+
+        results.innerHTML=`
+            <div class="empty">
+                Spotify bağlantısı kurulamadı.<br>
+                ${escapeHTML(error.message)}
+            </div>
+        `;
+
+    }
+}
+
+
+/* SPOTIFY PLAYER */
+
+function playSpotify(url){
+
+    const player =
+        document.getElementById("spotifyPlayer");
+
+    const frame =
+        document.getElementById("spotifyFrame");
+
+    /*
+      Spotify embed URL'si.
+      Kullanıcı Revalton sayfasından çıkmaz.
+    */
+
+    const embed =
+        url.replace(
+            "open.spotify.com/",
+            "open.spotify.com/embed/"
+        );
+
+    frame.src =
+        embed +
+        (embed.includes("?") ? "&" : "?") +
+        "utm_source=revalton";
+
+    player.className="player show";
+
+    player.scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+}
+
+
+/* =========================
+   GOOGLE
+========================= */
+
+function google(){
+
+    const q =
+        document.getElementById("googleSearch")
+        .value.trim();
+
+    if(!q)return;
+
+    window.open(
+        "https://www.google.com/search?q="+
+        encodeURIComponent(q),
+        "_blank"
+    );
+}
+
+
+/* =========================
+   YOUTUBE
+========================= */
+
+function youtube(){
+
+    const q =
+        document.getElementById("youtubeSearch")
+        .value.trim();
+
+    if(!q)return;
+
+    window.open(
+        "https://www.youtube.com/results?search_query="+
+        encodeURIComponent(q),
+        "_blank"
+    );
+}
+
+
+/* =========================
+   AI
+========================= */
+
+async function askAI(){
+
+    const input =
+        document.getElementById("aiInput");
+
+    const answer =
+        document.getElementById("aiAnswer");
+
+    const q=input.value.trim();
+
+    if(!q)return;
+
+    answer.innerHTML=
+        `<div class="loading">
+            REVALTON AI düşünüyor...
+        </div>`;
+
+    try{
+
+        const response =
+            await fetch("/api/ai",{
+                method:"POST",
+                headers:{
+                    "Content-Type":
+                    "application/json"
+                },
+                body:JSON.stringify({
+                    message:q
+                })
+            });
+
+        const data =
+            await response.json();
+
+        if(!response.ok)
+            throw new Error(data.error);
+
+        answer.innerHTML=
+            escapeHTML(data.answer)
+            .replace(/\n/g,"<br>");
+
+    }catch(error){
+
+        answer.innerHTML=
+            "AI bağlantı hatası: "+
+            escapeHTML(error.message);
+
+    }
 
 }
 
 
-/* SPOTIFY */
-
-function spotifySearch(){
-
-  const q =
-    document.getElementById("spotifyInput")
-    .value
-    .trim();
-
-  if(!q)return;
-
-  window.location.href =
-    "https://open.spotify.com/search/"+
-    encodeURIComponent(q);
-
-}
-
-
-/* YOUTUBE */
-
-function youtubeSearch(){
-
-  const q =
-    document.getElementById("youtubeInput")
-    .value
-    .trim();
-
-  if(!q)return;
-
-  window.location.href =
-    "https://www.youtube.com/results?search_query="+
-    encodeURIComponent(q);
-
-}
-
-
-/* AI */
-
-function askAI(){
-
-  const input =
-    document.getElementById("aiInput");
-
-  const answer =
-    document.getElementById("aiAnswer");
-
-  const q=input.value.trim();
-
-  if(!q)return;
-
-  answer.classList.add("show");
-
-  answer.innerHTML=`
-    <b style="color:#00eaff">
-      REVALTON AI
-    </b>
-    <br><br>
-    AI arayüzü hazır. Gerçek yapay zekâ cevapları
-    almak için bu bölüme bir AI API bağlantısı
-    eklemek gerekiyor.
-    <br><br>
-    Şu an sorduğun:
-    <br>
-    <span style="color:white">
-      ${escapeHTML(q)}
-    </span>
-  `;
-
-}
-
+/* =========================
+   GÜVENLİ HTML
+========================= */
 
 function escapeHTML(text){
 
-  return text
+    return String(text)
     .replaceAll("&","&amp;")
     .replaceAll("<","&lt;")
     .replaceAll(">","&gt;")
@@ -648,6 +708,21 @@ function escapeHTML(text){
     .replaceAll("'","&#039;");
 
 }
+
+
+/* ENTER = SPOTIFY */
+
+document
+.getElementById("spotifySearch")
+.addEventListener(
+    "keydown",
+    function(e){
+
+        if(e.key==="Enter")
+            searchSpotify();
+
+    }
+);
 
 </script>
 
