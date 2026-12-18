@@ -3,34 +3,39 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>İstanbul Ejderhası 3D</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no">
+<title>Dragon of Istanbul 3D</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#102c45;font-family:Arial;color:white}
+body{margin:0;overflow:hidden;background:#142b40;font-family:Arial;color:white;touch-action:none}
 canvas{display:block}
-#ui{position:fixed;top:15px;left:15px;z-index:2;pointer-events:none}
-#ui h2{margin:0 0 8px}
-#stats{font-size:13px}
-#controls{position:fixed;bottom:15px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:end;z-index:3}
+#hud{position:fixed;top:15px;left:15px;z-index:2;text-shadow:0 2px 6px black;pointer-events:none}
+#hud h2{margin:0;font-size:16px;letter-spacing:2px}
+#stats{font-size:12px;margin-top:8px}
+#controls{position:fixed;bottom:15px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:end;z-index:3}
 .pad{display:grid;grid-template-columns:55px 55px 55px;gap:5px}
-button{background:#123d59dd;color:white;border:1px solid #ffffff77;border-radius:12px;padding:15px;font-weight:bold;touch-action:none}
+button{background:#102e48dd;color:white;border:1px solid #ffffff88;border-radius:13px;padding:15px;font-weight:bold;touch-action:none}
 #up{grid-column:2}
 #left{grid-column:1}
 #down{grid-column:2}
 #right{grid-column:3}
-.actions{display:flex;gap:5px}
-#intro{position:fixed;inset:0;z-index:5;background:#071827dd;display:grid;place-items:center}
-.panel{background:#12354c;padding:25px;border-radius:20px;text-align:center;max-width:380px;margin:20px}
-#start{background:#e77b34;color:#111;font-size:17px}
+.actions{display:flex;gap:6px}
+#intro{position:fixed;inset:0;z-index:5;background:linear-gradient(#142d4477,#071827ee);display:grid;place-items:center}
+.panel{background:#102c43ed;padding:27px;border:1px solid #ffffff55;border-radius:20px;text-align:center;max-width:380px;margin:20px}
+.panel h1{font-size:30px}
+.panel p{font-size:14px;line-height:1.6;color:#d5e5ee}
+#start{background:#e47b34;color:#111;font-size:17px;padding:15px 25px;border:0}
+#message{position:fixed;top:15%;width:100%;text-align:center;font-weight:bold;pointer-events:none;text-shadow:0 2px 5px black}
 </style>
 </head>
 <body>
 
-<div id="ui">
-<h2>🐉 BOĞAZIN EJDERHASI</h2>
-<div id="stats">Hız: <span id="speed">0</span> | Yükseklik: <span id="height">120</span> m</div>
+<div id="hud">
+<h2>🐉 DRAGON OF ISTANBUL</h2>
+<div id="stats">HIZ: <span id="speed">0</span> KM/H · İRTİFA: <span id="height">120</span> M</div>
 </div>
+
+<div id="message"></div>
 
 <div id="controls">
 <div class="pad">
@@ -40,7 +45,7 @@ button{background:#123d59dd;color:white;border:1px solid #ffffff77;border-radius
 <button id="right">▶</button>
 </div>
 <div class="actions">
-<button id="fire">🔥 ATEŞ</button>
+<button id="fire">🔥 ALEV</button>
 <button id="boost">⚡ HIZ</button>
 </div>
 </div>
@@ -48,249 +53,353 @@ button{background:#123d59dd;color:white;border:1px solid #ffffff77;border-radius
 <div id="intro">
 <div class="panel">
 <h1>🐉 İstanbul Ejderhası</h1>
-<p>İstanbul Boğazı üzerinde ejderhana bin ve uçmaya başla!</p>
-<p>Köprüleri keşfet, Kız Kulesi'nin üzerinden geç ve alev püskürt.</p>
+<p>İstanbul Boğazı üzerinde uçmaya hazır mısın?</p>
+<p>Ejderhanı kontrol et, köprülerin arasından geç, Kız Kulesi'ni keşfet ve gökyüzünde ateş püskürt.</p>
 <button id="start">EJDERHAYA BİN</button>
+<p>WASD veya ekran kontrollerini kullan.</p>
 </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
 
-<script>
+<script type="module">
+import * as THREE from 'three';
+import {Water} from 'three/addons/objects/Water.js';
+import {Sky} from 'three/addons/objects/Sky.js';
+
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x87b6c8);
-scene.fog=new THREE.Fog(0x87b6c8,180,850);
+scene.background=new THREE.Color(0x9bb7ce);
+scene.fog=new THREE.Fog(0x9bb7ce,300,1500);
 
-const camera=new THREE.PerspectiveCamera(
-65,innerWidth/innerHeight,.1,1500
-);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,3000);
 
-const renderer=new THREE.WebGLRenderer({antialias:true});
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.1;
 document.body.appendChild(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0xffffff,0x40534b,1.5));
+const hemi=new THREE.HemisphereLight(0xc5e7ff,0x574331,1.5);
+scene.add(hemi);
 
-const sun=new THREE.DirectionalLight(0xffe1b4,2);
-sun.position.set(-100,180,80);
+const sun=new THREE.DirectionalLight(0xffc58b,3);
+sun.position.set(-180,220,-100);
 sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
 scene.add(sun);
 
-function material(color){
-return new THREE.MeshStandardMaterial({color});
-}
+const sky=new Sky();
+sky.scale.setScalar(10000);
+scene.add(sky);
+sky.material.uniforms.turbidity.value=9;
+sky.material.uniforms.rayleigh.value=2;
+sky.material.uniforms.mieCoefficient.value=.005;
+sky.material.uniforms.sunPosition.value.set(-.7,.35,-.5);
 
-const water=material(0x236b82);
-const stone=material(0xc4b296);
-const red=material(0xa33e2c);
-const gold=material(0xe4b96c);
-const roof=material(0x8c5141);
+const M=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
 
-const sea=new THREE.Mesh(
-new THREE.PlaneGeometry(1800,1800),
-water
-);
-sea.rotation.x=-Math.PI/2;
-sea.position.y=-5;
-scene.add(sea);
+const gold=M(0xe4b66e);
+const stone=M(0xc8b69b);
+const roof=M(0x8e5140);
+const glass=M(0x354e60,.3,.2);
 
-function box(parent,x,y,z,w,h,d,m){
-const o=new THREE.Mesh(
-new THREE.BoxGeometry(w,h,d),m
-);
+function add(parent,geo,mat,x=0,y=0,z=0){
+const o=new THREE.Mesh(geo,mat);
 o.position.set(x,y,z);
 o.castShadow=true;
+o.receiveShadow=true;
 parent.add(o);
 return o;
 }
 
-function sphere(parent,x,y,z,sx,sy,sz,m){
-const o=new THREE.Mesh(
-new THREE.SphereGeometry(1,16,12),m
-);
-o.position.set(x,y,z);
+function box(parent,x,y,z,w,h,d,mat){
+return add(parent,new THREE.BoxGeometry(w,h,d),mat,x,y,z);
+}
+
+function sphere(parent,x,y,z,sx,sy,sz,mat){
+const o=add(parent,new THREE.SphereGeometry(1,20,16),mat,x,y,z);
 o.scale.set(sx,sy,sz);
-o.castShadow=true;
-parent.add(o);
 return o;
 }
 
-// İSTANBUL KIYILARI
-for(let side of [-1,1]){
-const shore=box(scene,0,-1,side*115,1000,8,105,material(0x536e61));
-
-for(let i=0;i<90;i++){
-let x=(i-45)*11;
-let z=side*(90+Math.random()*35);
-let h=10+Math.random()*30;
-
-box(scene,x,h/2,z,6,h,7,
-material([0xd6c4a4,0xb8aa91,0xe0d4bc][i%3]));
-}
+function cylinder(parent,x,y,z,r1,r2,h,mat){
+return add(parent,new THREE.CylinderGeometry(r1,r2,h,16),mat,x,y,z);
 }
 
-// BOĞAZ KÖPRÜLERİ
-function bridge(z){
-let g=new THREE.Group();
-g.position.z=z;
+// WATER
+const normals=new THREE.TextureLoader().load(
+'https://threejs.org/examples/textures/waternormals.jpg',
+t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping}
+);
 
-box(g,0,27,0,220,3,7,stone);
+const water=new Water(new THREE.PlaneGeometry(2500,2500),{
+textureWidth:512,
+textureHeight:512,
+waterNormals:normals,
+sunDirection:new THREE.Vector3(-1,1,-1).normalize(),
+sunColor:0xffd0a0,
+waterColor:0x174c64,
+distortionScale:5,
+size:1,
+fog:true
+});
 
-for(let x of [-92,92]){
-box(g,x,14,0,5,28,8,stone);
+water.rotation.x=-Math.PI/2;
+water.position.y=-5;
+scene.add(water);
+
+// ISTANBUL CITY
+function building(x,z,w,h,d,index){
+const g=new THREE.Group();
+g.position.set(x,0,z);
+const colors=[0xd9c5a5,0xb7a58f,0xe1d0b4,0xc0ad94,0x9eaaa5];
+box(g,0,h/2,0,w,h,d,M(colors[index%colors.length]));
+box(g,0,h+.25,0,w*.85,.5,d*.85,roof);
+
+for(let y=3;y<h-2;y+=4){
+for(let xx=-w/2+1;xx<w/2;xx+=3){
+box(g,xx,y,d/2+.03,1,1.4,.08,glass);
 }
-
-for(let side of [-1,1]){
-let points=[];
-
-for(let i=0;i<=30;i++){
-let x=-110+i*220/30;
-let y=29+37*Math.sin(i/30*Math.PI);
-points.push(new THREE.Vector3(x,y,side*3.5));
-}
-
-let curve=new THREE.CatmullRomCurve3(points);
-
-g.add(new THREE.Mesh(
-new THREE.TubeGeometry(curve,60,.5,6,false),
-gold
-));
 }
 scene.add(g);
 }
 
-bridge(-40);
-bridge(80);
-bridge(205);
+for(const side of [-1,1]){
+box(scene,0,-1,side*125,1800,8,105,M(0x637463));
 
-// KIZ KULESİ
-let tower=new THREE.Group();
-tower.position.set(40,0,15);
-
-function cylinder(parent,x,y,z,r,h,m){
-let o=new THREE.Mesh(
-new THREE.CylinderGeometry(r,r,h,16),m
-);
-o.position.set(x,y,z);
-parent.add(o);
+for(let i=0;i<145;i++){
+const x=(i-72)*11+(Math.random()-.5)*5;
+const z=side*(85+Math.random()*65);
+building(x,z,6+Math.random()*7,12+Math.random()*40,6+Math.random()*8,i);
 }
 
-cylinder(tower,0,5,0,8,10,stone);
-cylinder(tower,0,15,0,5,12,stone);
+for(let i=0;i<25;i++){
+building((i-12)*60,side*210,18,20+Math.random()*30,15,i);
+}
+}
 
-let cap=new THREE.Mesh(
-new THREE.ConeGeometry(5,9,12),roof
-);
-cap.position.y=25;
-tower.add(cap);
+// MOSQUES
+function mosque(x,z,scale=1){
+const g=new THREE.Group();
+g.position.set(x,0,z);
+g.scale.setScalar(scale);
+
+cylinder(g,0,9,0,13,16,18,stone);
+sphere(g,0,19,0,13,5,13,stone);
+
+const dome=add(g,new THREE.SphereGeometry(1,24,16,0,Math.PI*2,0,Math.PI/2),roof,0,22,0);
+dome.scale.set(9,8,9);
+
+for(const dx of [-17,17]){
+cylinder(g,dx,20,0,1.1,1.5,40,stone);
+add(g,new THREE.ConeGeometry(1.3,5,8),gold,dx,43,0);
+}
+scene.add(g);
+}
+
+mosque(-270,-130,1.2);
+mosque(300,130,.9);
+mosque(70,-200,.7);
+
+// BRIDGES
+function bridge(z){
+const g=new THREE.Group();
+g.position.z=z;
+
+box(g,0,30,0,340,3,10,M(0x929b99,.4));
+
+for(const x of [-135,135]){
+box(g,x,17,0,7,32,12,stone);
+box(g,x,34,0,4,4,12,roof);
+}
+
+for(const side of [-1,1]){
+let points=[];
+for(let i=0;i<=60;i++){
+const x=-170+i*340/60;
+const y=32+62*Math.sin(i/60*Math.PI);
+points.push(new THREE.Vector3(x,y,side*5));
+}
+
+const curve=new THREE.CatmullRomCurve3(points);
+add(g,new THREE.TubeGeometry(curve,100,.7,8,false),gold);
+
+for(let i=0;i<=34;i++){
+const x=-165+i*330/34;
+const y=32+62*Math.sin((x+170)/340*Math.PI);
+add(g,new THREE.CylinderGeometry(.1,.1,y-32,6),stone,x,(y+32)/2,side*5);
+}
+}
+scene.add(g);
+}
+
+bridge(-100);
+bridge(100);
+bridge(300);
+
+// KIZ KULESI
+const island=add(scene,new THREE.CylinderGeometry(13,17,3,32),M(0x7d806e),65,-2,12);
+
+const tower=new THREE.Group();
+tower.position.set(65,0,12);
+
+cylinder(tower,0,5,0,8,10,10,stone);
+cylinder(tower,0,15,0,6,7,12,stone);
+cylinder(tower,0,25,0,4.5,5,10,stone);
+add(tower,new THREE.ConeGeometry(5.5,9,16),roof,0,34,0);
+cylinder(tower,0,42,0,.7,.8,8,gold);
 scene.add(tower);
 
-// EJDERHA
+// SHIP
+function ship(x,z){
+const g=new THREE.Group();
+g.position.set(x,-2,z);
+box(g,0,0,0,17,2,6,M(0x242e38));
+box(g,0,2,0,11,3,5,M(0xf0e9d8));
+box(g,0,4,0,5,2,4,M(0xddd4bd));
+box(g,-3,5,0,1,2,1,M(0x262b30));
+scene.add(g);
+return g;
+}
+const ships=[ship(-35,35),ship(95,-45),ship(-130,70)];
+
+// DRAGON
 const dragon=new THREE.Group();
 scene.add(dragon);
 
-sphere(dragon,0,0,0,4.2,1.45,1.65,red);
-sphere(dragon,0,-.55,0,2.7,.65,1.2,gold);
+const hide=M(0x8d211b,.5);
+const hide2=M(0xc34029,.5);
+const belly=M(0xd8a05f);
+const horn=M(0xe6c78f);
+const dark=M(0x292a2b);
 
-// KAFASI
-sphere(dragon,5,2,0,1.55,1.1,1.1,red);
+sphere(dragon,0,0,0,4.5,1.5,1.7,hide);
+sphere(dragon,0,-.55,0,3,.7,1.2,belly);
 
-// GÖZLER
-sphere(dragon,5.9,2.45,.72,.2,.2,.15,gold);
-sphere(dragon,5.9,2.45,-.72,.2,.2,.15,gold);
+// Neck and head
+sphere(dragon,3.3,.8,0,1.5,1.3,1.1,hide2);
+sphere(dragon,4.8,1.7,0,1.6,1.1,1.05,hide);
+sphere(dragon,5.9,1.4,0,1,.6,.8,hide2);
 
-// KUYRUK
-sphere(dragon,-5,0,0,3,.4,.4,red);
+// Eyes, horns, nostrils
+for(const s of [-1,1]){
+sphere(dragon,5.2,2.1,s*.8,.24,.22,.14,gold);
+sphere(dragon,5.25,2.1,s*.91,.09,.13,.06,dark);
 
-// KANATLAR
-let wings=[];
+const h=add(dragon,new THREE.ConeGeometry(.3,1.6,8),horn,4.5,3,s*.6);
+h.rotation.z=-.4;
 
-for(let side of [-1,1]){
-let geometry=new THREE.BufferGeometry();
+sphere(dragon,6.3,1.65,s*.42,.13,.1,.1,dark);
 
-let vertices=new Float32Array([
-0,0,0,
--1,0,side*7,
--2,0,side*3,
--.3,0,side*3.4
-]);
+// Legs
+const leg=sphere(dragon,1.8,-1.2,s*.95,.5,.9,.42,hide);
+leg.rotation.z=-.3;
+sphere(dragon,2.2,-1.8,s*1.05,.5,.25,.4,hide2);
 
-geometry.setAttribute(
-'position',
-new THREE.BufferAttribute(vertices,3)
-);
-
-geometry.setIndex([0,1,2,0,2,3]);
-geometry.computeVertexNormals();
-
-let wing=new THREE.Mesh(
-geometry,
-new THREE.MeshStandardMaterial({
-color:0x78352e,
-side:THREE.DoubleSide
-})
-);
-
-wing.position.set(-.5,.7,side*.6);
-dragon.add(wing);
-wings.push({wing,side});
+for(let i=0;i<3;i++){
+const claw=add(dragon,new THREE.ConeGeometry(.12,.45,7),horn,2.5,-1.85,s*(.8+i*.23));
+claw.rotation.z=Math.PI/2;
+}
 }
 
-// BİNİCİ
-let rider=new THREE.Group();
+// Tail
+for(let i=0;i<9;i++){
+sphere(dragon,-4-i*.8,-.1,0,1-.08*i,.38-.025*i,.4-.03*i,hide2);
+}
 
-sphere(rider,0,1,0,.62,.75,.55,material(0x273b4b));
-sphere(rider,.2,1.9,0,.45,.48,.43,material(0xd7a77e));
+// Back spikes
+for(let i=0;i<9;i++){
+const spike=add(dragon,new THREE.ConeGeometry(.25,.9,5),horn,-3+i*.8,1.45,0);
+spike.rotation.z=Math.PI;
+}
 
-let helmet=new THREE.Mesh(
-new THREE.SphereGeometry(.5,12,10),
-material(0x263f55)
-);
+// Wings
+const wings=[];
+for(const side of [-1,1]){
+const pivot=new THREE.Group();
+pivot.position.set(-.7,.7,side*.8);
+dragon.add(pivot);
+wings.push({pivot,side});
 
-helmet.position.y=2.2;
-rider.add(helmet);
+const shape=new THREE.Shape();
+shape.moveTo(0,0);
+shape.quadraticCurveTo(-1,2,-2.5,8);
+shape.lineTo(-3.3,7);
+shape.lineTo(-2,4);
+shape.quadraticCurveTo(-4,5.7,-5.7,6);
+shape.lineTo(-5.9,5);
+shape.lineTo(-3.4,2);
+shape.quadraticCurveTo(-5.4,3,-7,2);
+shape.lineTo(-6.5,1);
+shape.lineTo(-2,-.5);
+shape.closePath();
 
-rider.position.set(-.4,1.4,0);
+const wingmat=new THREE.MeshStandardMaterial({
+color:0xb93623,
+roughness:.65,
+side:THREE.DoubleSide
+});
+
+const membrane=add(pivot,new THREE.ShapeGeometry(shape,16),wingmat);
+membrane.rotation.x=side*Math.PI/2;
+
+for(const end of [[-2.5,8],[-5.7,6],[-6.5,1]]){
+const curve=new THREE.CatmullRomCurve3([
+new THREE.Vector3(0,0,0),
+new THREE.Vector3(end[0]/2,0,end[1]/2),
+new THREE.Vector3(end[0],0,end[1])
+]);
+add(pivot,new THREE.TubeGeometry(curve,20,.075,6,false),gold);
+}
+}
+
+// Rider
+box(dragon,-.3,1.4,0,2.8,.3,1.8,M(0x35231d));
+
+const rider=new THREE.Group();
+rider.position.set(-.1,1.55,0);
 dragon.add(rider);
 
-// ALEV
-let flames=[];
-let fire=false;
+sphere(rider,0,.5,0,.55,.8,.48,M(0x273c51));
+sphere(rider,.1,1.45,0,.42,.45,.4,M(0xc78e68));
+add(rider,new THREE.SphereGeometry(.48,16,12,0,Math.PI*2,0,Math.PI/2),M(0x26394b),.1,1.7,0);
 
-function shootFire(){
-let flame=new THREE.Mesh(
-new THREE.SphereGeometry(.5,8,8),
-new THREE.MeshBasicMaterial({color:0xff7622})
-);
+// Fire particles
+const fireParts=[];
+let fire=false,fireClock=0;
 
-flame.position.set(6,2,0);
-dragon.add(flame);
+function shoot(){
+for(let i=0;i<5;i++){
+const flame=add(dragon,new THREE.SphereGeometry(.3,8,8),
+new THREE.MeshBasicMaterial({color:[0xffe98a,0xff9a27,0xe94219][i%3]}),
+6,1.5,(Math.random()-.5)*.4);
 
-flames.push({mesh:flame,life:1});
+fireParts.push({
+flame,
+life:.7,
+velocity:new THREE.Vector3(2,(Math.random()-.5)*.3,(Math.random()-.5)*.3)
+});
+}
 }
 
-// KONTROLLER
-let keys={};
-let started=false;
-let boost=false;
-let yaw=0;
-let pitch=0;
-let speed=55;
+// CONTROLS
+const keys={};
+let yaw=0,pitch=0,speed=70;
+let boost=false,started=false;
 
 function bind(id,key){
-let b=document.getElementById(id);
-
+const b=document.getElementById(id);
 b.addEventListener('pointerdown',e=>{
 e.preventDefault();
 keys[key]=true;
 });
-
-['pointerup','pointercancel','pointerleave'].forEach(event=>{
-b.addEventListener(event,()=>{
-keys[key]=false;
-});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>{
+b.addEventListener(ev,()=>keys[key]=false);
 });
 }
 
@@ -299,120 +408,104 @@ bind('down','down');
 bind('left','left');
 bind('right','right');
 
-document.getElementById('fire').addEventListener('pointerdown',()=>{
-fire=true;
+function hold(id,callback){
+const b=document.getElementById(id);
+b.addEventListener('pointerdown',e=>{
+e.preventDefault();
+callback(true);
 });
+['pointerup','pointercancel','pointerleave'].forEach(ev=>{
+b.addEventListener(ev,()=>callback(false));
+});
+}
 
-['pointerup','pointercancel','pointerleave'].forEach(e=>{
-document.getElementById('fire').addEventListener(e,()=>{
-fire=false;
-});
-});
+hold('fire',v=>fire=v);
+hold('boost',v=>boost=v);
 
-document.getElementById('boost').addEventListener('pointerdown',()=>{
-boost=true;
-});
-
-['pointerup','pointercancel','pointerleave'].forEach(e=>{
-document.getElementById('boost').addEventListener(e,()=>{
-boost=false;
-});
-});
-
-addEventListener('keydown',e=>{
-keys[e.key.toLowerCase()]=true;
-});
-
-addEventListener('keyup',e=>{
-keys[e.key.toLowerCase()]=false;
-});
+addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 
 document.getElementById('start').onclick=()=>{
 started=true;
 document.getElementById('intro').style.display='none';
 };
 
-// OYUN DÖNGÜSÜ
+// FLIGHT
 const clock=new THREE.Clock();
-let fireTimer=0;
 
 function animate(){
-
 requestAnimationFrame(animate);
 
-let dt=Math.min(clock.getDelta(),.04);
-let t=clock.elapsedTime;
+const dt=Math.min(clock.getDelta(),.035);
+const t=clock.elapsedTime;
+
+water.material.uniforms.time.value+=dt;
+
+ships.forEach((s,i)=>{
+s.position.x+=Math.sin(t*.25+i)*dt*1.5;
+});
 
 if(started){
 
-let left=keys.left||keys.a||keys.arrowleft;
-let right=keys.right||keys.d||keys.arrowright;
-let up=keys.up||keys.w||keys.arrowup;
-let down=keys.down||keys.s||keys.arrowdown;
+const left=keys.left||keys.a||keys.arrowleft;
+const right=keys.right||keys.d||keys.arrowright;
+const up=keys.up||keys.w||keys.arrowup;
+const down=keys.down||keys.s||keys.arrowdown;
 
-yaw+=((right?1:0)-(left?1:0))*dt*1.3;
-pitch+=((up?1:0)-(down?1:0))*dt*1.1;
+yaw+=(Number(right)-Number(left))*dt*1.1;
+pitch+=(Number(up)-Number(down))*dt*.9;
+pitch=THREE.MathUtils.clamp(pitch,-.7,.7);
 
-speed+=boost?40*dt:-8*dt;
-speed=THREE.MathUtils.clamp(speed,35,140);
+speed=THREE.MathUtils.clamp(speed+(boost?45:-12)*dt,45,boost?150:95);
 
 dragon.position.x+=Math.cos(yaw)*speed*.2*dt;
 dragon.position.z+=Math.sin(yaw)*speed*.2*dt;
 dragon.position.y+=Math.sin(pitch)*speed*.08*dt;
+dragon.position.y=THREE.MathUtils.clamp(dragon.position.y,-2,120);
 
-dragon.position.y=THREE.MathUtils.clamp(
-dragon.position.y,-2,130
-);
+dragon.rotation.set(-pitch*.35,0,-yaw*.45);
 
-dragon.rotation.z=-yaw*.5;
-dragon.rotation.x=-pitch*.4;
-
-wings.forEach(w=>{
-w.wing.rotation.x=
-Math.sin(t*8)*.6*w.side;
+wings.forEach(({pivot,side})=>{
+pivot.rotation.x=side*(Math.sin(t*7)*.5-.15);
 });
 
-if(fire){
-fireTimer-=dt;
-if(fireTimer<=0){
-shootFire();
-fireTimer=.1;
+fireClock-=dt;
+if(fire&&fireClock<=0){
+shoot();
+fireClock=.1;
+}
+
+document.getElementById('speed').textContent=Math.round(speed*2.15);
+document.getElementById('height').textContent=Math.round(120+dragon.position.y*9);
+
+document.getElementById('message').textContent=
+fire?'🔥 ALEV PÜSKÜRTÜLÜYOR':boost?'⚡ TAM GAZ!':'';
+}
+
+for(let i=fireParts.length-1;i>=0;i--){
+const p=fireParts[i];
+p.life-=dt;
+p.flame.position.addScaledVector(p.velocity,dt*15);
+p.flame.scale.setScalar(Math.max(.01,p.life));
+
+if(p.life<=0){
+dragon.remove(p.flame);
+fireParts.splice(i,1);
 }
 }
 
-document.getElementById('speed').textContent=
-Math.round(speed*2);
-
-document.getElementById('height').textContent=
-Math.round(120+dragon.position.y*9);
-
-}
-
-// ALEV PARÇACIKLARI
-for(let i=flames.length-1;i>=0;i--){
-let f=flames[i];
-f.life-=dt;
-f.mesh.position.x+=20*dt;
-f.mesh.scale.setScalar(Math.max(.01,f.life));
-
-if(f.life<=0){
-dragon.remove(f.mesh);
-flames.splice(i,1);
-}
-}
-
-// TAKİP KAMERASI
-let target=new THREE.Vector3(
-dragon.position.x-23*Math.cos(yaw),
-dragon.position.y+9,
-dragon.position.z-23*Math.sin(yaw)
+// Follow camera
+const target=new THREE.Vector3(
+dragon.position.x-25*Math.cos(yaw),
+dragon.position.y+9-pitch*3,
+dragon.position.z-25*Math.sin(yaw)
 );
 
-camera.position.lerp(target,.08);
+camera.position.lerp(target,1-Math.pow(.001,dt));
 
 camera.lookAt(
 dragon.position.x+12*Math.cos(yaw),
-dragon.position.y+2,
+dragon.position.y+1.5,
 dragon.position.z+12*Math.sin(yaw)
 );
 
