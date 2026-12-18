@@ -1,707 +1,431 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>REVALTON</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>İstanbul Ejderhası 3D</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
-    background:#020409;
-    color:#fff;
-    font-family:Arial,Helvetica,sans-serif;
-    min-height:100vh;
-    overflow-x:hidden;
-}
-
-body:before{
-    content:"";
-    position:fixed;
-    width:500px;
-    height:500px;
-    top:-250px;
-    left:50%;
-    transform:translateX(-50%);
-    background:#00eaff;
-    opacity:.09;
-    filter:blur(130px);
-    z-index:-2;
-}
-
-body:after{
-    content:"";
-    position:fixed;
-    width:450px;
-    height:450px;
-    right:-200px;
-    bottom:-200px;
-    background:#6500ff;
-    opacity:.08;
-    filter:blur(130px);
-    z-index:-2;
-}
-
-.container{
-    width:min(720px,94%);
-    margin:auto;
-    padding:35px 0 70px;
-}
-
-/* LOGO */
-
-.logo{
-    text-align:center;
-    font-size:clamp(42px,11vw,75px);
-    font-weight:1000;
-    letter-spacing:8px;
-
-    text-shadow:
-        0 0 5px #fff,
-        0 0 15px #00eaff,
-        0 0 35px #00eaff,
-        0 0 70px #00eaff;
-}
-
-.sub{
-    text-align:center;
-    margin-top:7px;
-    color:#566b73;
-    font-size:9px;
-    letter-spacing:5px;
-}
-
-/* CARD */
-
-.card{
-    margin-top:24px;
-    padding:18px;
-    border-radius:24px;
-
-    background:#071016e8;
-
-    border:1px solid #00eaff20;
-
-    box-shadow:
-        0 20px 60px #0009,
-        inset 0 0 30px #00eaff05;
-}
-
-.title{
-    display:flex;
-    align-items:center;
-    gap:11px;
-    margin-bottom:15px;
-}
-
-.icon{
-    width:43px;
-    height:43px;
-    border-radius:13px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    background:#07171d;
-    border:1px solid #00eaff20;
-
-    font-size:21px;
-}
-
-.title strong{
-    font-size:14px;
-}
-
-.title small{
-    display:block;
-    margin-top:4px;
-    color:#60747b;
-    font-size:9px;
-}
-
-/* ======================
-   STEAM MOCK PROFILE
-====================== */
-
-.steam{
-    background:
-        linear-gradient(
-            145deg,
-            #182735,
-            #0d141c
-        );
-
-    border-radius:17px;
-    overflow:hidden;
-
-    border:1px solid #30465b;
-
-    box-shadow:
-        0 15px 40px #0008;
-}
-
-/* PROFILE HEADER */
-
-.steamHeader{
-    height:170px;
-
-    position:relative;
-
-    background:
-        linear-gradient(
-            180deg,
-            #1c3347,
-            #101b25
-        );
-
-    overflow:hidden;
-}
-
-.steamHeader:before{
-    content:"";
-    position:absolute;
-    inset:0;
-
-    background:
-        radial-gradient(
-            circle at 80% 20%,
-            #4e8db055,
-            transparent 35%
-        ),
-        linear-gradient(
-            120deg,
-            transparent,
-            #00a8ff0b
-        );
-}
-
-.headerLines{
-    position:absolute;
-    inset:0;
-    opacity:.15;
-
-    background:
-        linear-gradient(
-            135deg,
-            transparent 45%,
-            #6ab0e633 46%,
-            transparent 47%
-        );
-
-    background-size:50px 50px;
-}
-
-/* AVATAR */
-
-.steamAvatar{
-    position:absolute;
-    left:20px;
-    bottom:-38px;
-
-    width:105px;
-    height:105px;
-
-    border:5px solid #182735;
-
-    border-radius:7px;
-
-    background:
-        linear-gradient(
-            145deg,
-            #00a8ff,
-            #123e59
-        );
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    font-size:45px;
-
-    box-shadow:
-        0 8px 25px #0009;
-}
-
-/* PROFILE INFO */
-
-.steamInfo{
-    padding:53px 20px 20px;
-}
-
-.steamName{
-    font-size:27px;
-    font-weight:bold;
-}
-
-.realName{
-    color:#8094a3;
-    font-size:11px;
-    margin-top:5px;
-}
-
-.status{
-    margin-top:9px;
-
-    color:#57cbde;
-
-    font-size:10px;
-}
-
-.status span{
-    display:inline-block;
-
-    width:7px;
-    height:7px;
-
-    border-radius:50%;
-
-    background:#57cbde;
-
-    box-shadow:0 0 10px #57cbde;
-
-    margin-right:5px;
-}
-
-/* STATS */
-
-.stats{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:8px;
-
-    margin-top:18px;
-}
-
-.stat{
-    background:#0b151e;
-    border:1px solid #253847;
-    border-radius:10px;
-    padding:12px 7px;
-    text-align:center;
-}
-
-.stat b{
-    display:block;
-    color:#fff;
-    font-size:16px;
-}
-
-.stat span{
-    color:#718494;
-    font-size:8px;
-    margin-top:4px;
-    display:block;
-}
-
-/* TABS */
-
-.tabs{
-    display:flex;
-    gap:3px;
-
-    margin-top:18px;
-
-    border-bottom:1px solid #263946;
-}
-
-.tab{
-    padding:10px 13px;
-
-    color:#718493;
-
-    font-size:10px;
-
-    cursor:pointer;
-}
-
-.tab.active{
-    color:#fff;
-    border-bottom:2px solid #67c1f5;
-}
-
-/* GAME */
-
-.games{
-    margin-top:15px;
-}
-
-.game{
-    display:flex;
-    align-items:center;
-    gap:12px;
-
-    padding:10px;
-
-    margin-bottom:8px;
-
-    background:#0b151d;
-
-    border:1px solid #1d303d;
-
-    border-radius:10px;
-}
-
-.gameIcon{
-    width:55px;
-    height:38px;
-
-    border-radius:6px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #263f52,
-            #0d1a24
-        );
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    font-size:19px;
-}
-
-.gameInfo{
-    flex:1;
-}
-
-.gameName{
-    font-size:11px;
-    font-weight:bold;
-}
-
-.gameHours{
-    color:#6d818e;
-    font-size:8px;
-    margin-top:4px;
-}
-
-.progress{
-    width:70px;
-}
-
-.bar{
-    height:4px;
-    border-radius:5px;
-    background:#172832;
-    overflow:hidden;
-}
-
-.fill{
-    height:100%;
-    width:72%;
-    background:#67c1f5;
-}
-
-.progress small{
-    color:#687d89;
-    font-size:7px;
-}
-
-/* ======================
-   SPOTIFY
-====================== */
-
-.spotify{
-    border-radius:17px;
-    overflow:hidden;
-    background:#000;
-    border:1px solid #1b3930;
-}
-
-.spotify iframe{
-    display:block;
-    width:100%;
-    height:352px;
-    border:0;
-}
-
-/* FOOTER */
-
-.footer{
-    text-align:center;
-    margin-top:60px;
-}
-
-.footerLogo{
-    font-size:45px;
-    font-weight:1000;
-    letter-spacing:7px;
-    color:#00eaff0b;
-}
-
-.footerText{
-    color:#2b3c43;
-    font-size:8px;
-    letter-spacing:3px;
-    margin-top:5px;
-}
-
-@media(max-width:600px){
-
-    .steamHeader{
-        height:145px;
-    }
-
-    .steamAvatar{
-        width:88px;
-        height:88px;
-        font-size:38px;
-        bottom:-34px;
-    }
-
-    .steamInfo{
-        padding-top:48px;
-    }
-
-    .steamName{
-        font-size:22px;
-    }
-
-    .tab{
-        padding:9px 8px;
-    }
-
-    .progress{
-        display:none;
-    }
-}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#102c45;font-family:Arial;color:white}
+canvas{display:block}
+#ui{position:fixed;top:15px;left:15px;z-index:2;pointer-events:none}
+#ui h2{margin:0 0 8px}
+#stats{font-size:13px}
+#controls{position:fixed;bottom:15px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:end;z-index:3}
+.pad{display:grid;grid-template-columns:55px 55px 55px;gap:5px}
+button{background:#123d59dd;color:white;border:1px solid #ffffff77;border-radius:12px;padding:15px;font-weight:bold;touch-action:none}
+#up{grid-column:2}
+#left{grid-column:1}
+#down{grid-column:2}
+#right{grid-column:3}
+.actions{display:flex;gap:5px}
+#intro{position:fixed;inset:0;z-index:5;background:#071827dd;display:grid;place-items:center}
+.panel{background:#12354c;padding:25px;border-radius:20px;text-align:center;max-width:380px;margin:20px}
+#start{background:#e77b34;color:#111;font-size:17px}
 </style>
 </head>
-
 <body>
 
-<div class="container">
-
-    <div class="logo">
-        REVALTON
-    </div>
-
-    <div class="sub">
-        MY DIGITAL PROFILE
-    </div>
-
-
-    <!-- =========================
-         STEAM
-    ========================== -->
-
-    <section class="card">
-
-        <div class="title">
-
-            <div class="icon">
-                🎮
-            </div>
-
-            <div>
-                <strong>STEAM PROFILE</strong>
-                <small>REVALTON</small>
-            </div>
-
-        </div>
-
-
-        <div class="steam">
-
-            <!-- HEADER -->
-
-            <div class="steamHeader">
-
-                <div class="headerLines"></div>
-
-                <div class="steamAvatar">
-                    🎮
-                </div>
-
-            </div>
-
-
-            <!-- INFO -->
-
-            <div class="steamInfo">
-
-                <div class="steamName">
-                    REVALTON
-                </div>
-
-                <div class="realName">
-                    Steam Community Profile
-                </div>
-
-                <div class="status">
-                    <span></span>
-                    Online
-                </div>
-
-
-                <!-- STATS -->
-
-                <div class="stats">
-
-                    <div class="stat">
-                        <b>—</b>
-                        <span>SEVİYE</span>
-                    </div>
-
-                    <div class="stat">
-                        <b>—</b>
-                        <span>OYUNLAR</span>
-                    </div>
-
-                    <div class="stat">
-                        <b>—</b>
-                        <span>ROZETLER</span>
-                    </div>
-
-                </div>
-
-
-                <!-- TABS -->
-
-                <div class="tabs">
-
-                    <div class="tab active">
-                        PROFİL
-                    </div>
-
-                    <div class="tab">
-                        OYUNLAR
-                    </div>
-
-                    <div class="tab">
-                        ROZETLER
-                    </div>
-
-                    <div class="tab">
-                        ENVANTER
-                    </div>
-
-                </div>
-
-
-                <!-- GAMES -->
-
-                <div class="games">
-
-                    <div class="game">
-
-                        <div class="gameIcon">
-                            🎮
-                        </div>
-
-                        <div class="gameInfo">
-
-                            <div class="gameName">
-                                Steam Oyunları
-                            </div>
-
-                            <div class="gameHours">
-                                Oyun bilgileri burada görünecek
-                            </div>
-
-                        </div>
-
-                        <div class="progress">
-
-                            <div class="bar">
-                                <div class="fill"></div>
-                            </div>
-
-                            <small>
-                                REVALTON
-                            </small>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="game">
-
-                        <div class="gameIcon">
-                            🏆
-                        </div>
-
-                        <div class="gameInfo">
-
-                            <div class="gameName">
-                                Başarımlar
-                            </div>
-
-                            <div class="gameHours">
-                                Steam profil görünümü
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         SPOTIFY
-    ========================== -->
-
-    <section class="card">
-
-        <div class="title">
-
-            <div class="icon">
-                🎵
-            </div>
-
-            <div>
-                <strong>SPOTIFY PROFILE</strong>
-                <small>REVALTON</small>
-            </div>
-
-        </div>
-
-
-        <div class="spotify">
-
-            <iframe
-                src="https://open.spotify.com/embed/user/31uu6xdiovwzfem6s3dfojm34qny"
-                loading="lazy"
-                allow="
-                    autoplay;
-                    clipboard-write;
-                    encrypted-media;
-                    fullscreen;
-                    picture-in-picture
-                ">
-            </iframe>
-
-        </div>
-
-    </section>
-
-
-    <!-- FOOTER -->
-
-    <div class="footer">
-
-        <div class="footerLogo">
-            REVALTON
-        </div>
-
-        <div class="footerText">
-            MADE BY REVALTON
-        </div>
-
-    </div>
-
+<div id="ui">
+<h2>🐉 BOĞAZIN EJDERHASI</h2>
+<div id="stats">Hız: <span id="speed">0</span> | Yükseklik: <span id="height">120</span> m</div>
 </div>
 
+<div id="controls">
+<div class="pad">
+<button id="up">▲</button>
+<button id="left">◀</button>
+<button id="down">▼</button>
+<button id="right">▶</button>
+</div>
+<div class="actions">
+<button id="fire">🔥 ATEŞ</button>
+<button id="boost">⚡ HIZ</button>
+</div>
+</div>
+
+<div id="intro">
+<div class="panel">
+<h1>🐉 İstanbul Ejderhası</h1>
+<p>İstanbul Boğazı üzerinde ejderhana bin ve uçmaya başla!</p>
+<p>Köprüleri keşfet, Kız Kulesi'nin üzerinden geç ve alev püskürt.</p>
+<button id="start">EJDERHAYA BİN</button>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x87b6c8);
+scene.fog=new THREE.Fog(0x87b6c8,180,850);
+
+const camera=new THREE.PerspectiveCamera(
+65,innerWidth/innerHeight,.1,1500
+);
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x40534b,1.5));
+
+const sun=new THREE.DirectionalLight(0xffe1b4,2);
+sun.position.set(-100,180,80);
+sun.castShadow=true;
+scene.add(sun);
+
+function material(color){
+return new THREE.MeshStandardMaterial({color});
+}
+
+const water=material(0x236b82);
+const stone=material(0xc4b296);
+const red=material(0xa33e2c);
+const gold=material(0xe4b96c);
+const roof=material(0x8c5141);
+
+const sea=new THREE.Mesh(
+new THREE.PlaneGeometry(1800,1800),
+water
+);
+sea.rotation.x=-Math.PI/2;
+sea.position.y=-5;
+scene.add(sea);
+
+function box(parent,x,y,z,w,h,d,m){
+const o=new THREE.Mesh(
+new THREE.BoxGeometry(w,h,d),m
+);
+o.position.set(x,y,z);
+o.castShadow=true;
+parent.add(o);
+return o;
+}
+
+function sphere(parent,x,y,z,sx,sy,sz,m){
+const o=new THREE.Mesh(
+new THREE.SphereGeometry(1,16,12),m
+);
+o.position.set(x,y,z);
+o.scale.set(sx,sy,sz);
+o.castShadow=true;
+parent.add(o);
+return o;
+}
+
+// İSTANBUL KIYILARI
+for(let side of [-1,1]){
+const shore=box(scene,0,-1,side*115,1000,8,105,material(0x536e61));
+
+for(let i=0;i<90;i++){
+let x=(i-45)*11;
+let z=side*(90+Math.random()*35);
+let h=10+Math.random()*30;
+
+box(scene,x,h/2,z,6,h,7,
+material([0xd6c4a4,0xb8aa91,0xe0d4bc][i%3]));
+}
+}
+
+// BOĞAZ KÖPRÜLERİ
+function bridge(z){
+let g=new THREE.Group();
+g.position.z=z;
+
+box(g,0,27,0,220,3,7,stone);
+
+for(let x of [-92,92]){
+box(g,x,14,0,5,28,8,stone);
+}
+
+for(let side of [-1,1]){
+let points=[];
+
+for(let i=0;i<=30;i++){
+let x=-110+i*220/30;
+let y=29+37*Math.sin(i/30*Math.PI);
+points.push(new THREE.Vector3(x,y,side*3.5));
+}
+
+let curve=new THREE.CatmullRomCurve3(points);
+
+g.add(new THREE.Mesh(
+new THREE.TubeGeometry(curve,60,.5,6,false),
+gold
+));
+}
+scene.add(g);
+}
+
+bridge(-40);
+bridge(80);
+bridge(205);
+
+// KIZ KULESİ
+let tower=new THREE.Group();
+tower.position.set(40,0,15);
+
+function cylinder(parent,x,y,z,r,h,m){
+let o=new THREE.Mesh(
+new THREE.CylinderGeometry(r,r,h,16),m
+);
+o.position.set(x,y,z);
+parent.add(o);
+}
+
+cylinder(tower,0,5,0,8,10,stone);
+cylinder(tower,0,15,0,5,12,stone);
+
+let cap=new THREE.Mesh(
+new THREE.ConeGeometry(5,9,12),roof
+);
+cap.position.y=25;
+tower.add(cap);
+scene.add(tower);
+
+// EJDERHA
+const dragon=new THREE.Group();
+scene.add(dragon);
+
+sphere(dragon,0,0,0,4.2,1.45,1.65,red);
+sphere(dragon,0,-.55,0,2.7,.65,1.2,gold);
+
+// KAFASI
+sphere(dragon,5,2,0,1.55,1.1,1.1,red);
+
+// GÖZLER
+sphere(dragon,5.9,2.45,.72,.2,.2,.15,gold);
+sphere(dragon,5.9,2.45,-.72,.2,.2,.15,gold);
+
+// KUYRUK
+sphere(dragon,-5,0,0,3,.4,.4,red);
+
+// KANATLAR
+let wings=[];
+
+for(let side of [-1,1]){
+let geometry=new THREE.BufferGeometry();
+
+let vertices=new Float32Array([
+0,0,0,
+-1,0,side*7,
+-2,0,side*3,
+-.3,0,side*3.4
+]);
+
+geometry.setAttribute(
+'position',
+new THREE.BufferAttribute(vertices,3)
+);
+
+geometry.setIndex([0,1,2,0,2,3]);
+geometry.computeVertexNormals();
+
+let wing=new THREE.Mesh(
+geometry,
+new THREE.MeshStandardMaterial({
+color:0x78352e,
+side:THREE.DoubleSide
+})
+);
+
+wing.position.set(-.5,.7,side*.6);
+dragon.add(wing);
+wings.push({wing,side});
+}
+
+// BİNİCİ
+let rider=new THREE.Group();
+
+sphere(rider,0,1,0,.62,.75,.55,material(0x273b4b));
+sphere(rider,.2,1.9,0,.45,.48,.43,material(0xd7a77e));
+
+let helmet=new THREE.Mesh(
+new THREE.SphereGeometry(.5,12,10),
+material(0x263f55)
+);
+
+helmet.position.y=2.2;
+rider.add(helmet);
+
+rider.position.set(-.4,1.4,0);
+dragon.add(rider);
+
+// ALEV
+let flames=[];
+let fire=false;
+
+function shootFire(){
+let flame=new THREE.Mesh(
+new THREE.SphereGeometry(.5,8,8),
+new THREE.MeshBasicMaterial({color:0xff7622})
+);
+
+flame.position.set(6,2,0);
+dragon.add(flame);
+
+flames.push({mesh:flame,life:1});
+}
+
+// KONTROLLER
+let keys={};
+let started=false;
+let boost=false;
+let yaw=0;
+let pitch=0;
+let speed=55;
+
+function bind(id,key){
+let b=document.getElementById(id);
+
+b.addEventListener('pointerdown',e=>{
+e.preventDefault();
+keys[key]=true;
+});
+
+['pointerup','pointercancel','pointerleave'].forEach(event=>{
+b.addEventListener(event,()=>{
+keys[key]=false;
+});
+});
+}
+
+bind('up','up');
+bind('down','down');
+bind('left','left');
+bind('right','right');
+
+document.getElementById('fire').addEventListener('pointerdown',()=>{
+fire=true;
+});
+
+['pointerup','pointercancel','pointerleave'].forEach(e=>{
+document.getElementById('fire').addEventListener(e,()=>{
+fire=false;
+});
+});
+
+document.getElementById('boost').addEventListener('pointerdown',()=>{
+boost=true;
+});
+
+['pointerup','pointercancel','pointerleave'].forEach(e=>{
+document.getElementById('boost').addEventListener(e,()=>{
+boost=false;
+});
+});
+
+addEventListener('keydown',e=>{
+keys[e.key.toLowerCase()]=true;
+});
+
+addEventListener('keyup',e=>{
+keys[e.key.toLowerCase()]=false;
+});
+
+document.getElementById('start').onclick=()=>{
+started=true;
+document.getElementById('intro').style.display='none';
+};
+
+// OYUN DÖNGÜSÜ
+const clock=new THREE.Clock();
+let fireTimer=0;
+
+function animate(){
+
+requestAnimationFrame(animate);
+
+let dt=Math.min(clock.getDelta(),.04);
+let t=clock.elapsedTime;
+
+if(started){
+
+let left=keys.left||keys.a||keys.arrowleft;
+let right=keys.right||keys.d||keys.arrowright;
+let up=keys.up||keys.w||keys.arrowup;
+let down=keys.down||keys.s||keys.arrowdown;
+
+yaw+=((right?1:0)-(left?1:0))*dt*1.3;
+pitch+=((up?1:0)-(down?1:0))*dt*1.1;
+
+speed+=boost?40*dt:-8*dt;
+speed=THREE.MathUtils.clamp(speed,35,140);
+
+dragon.position.x+=Math.cos(yaw)*speed*.2*dt;
+dragon.position.z+=Math.sin(yaw)*speed*.2*dt;
+dragon.position.y+=Math.sin(pitch)*speed*.08*dt;
+
+dragon.position.y=THREE.MathUtils.clamp(
+dragon.position.y,-2,130
+);
+
+dragon.rotation.z=-yaw*.5;
+dragon.rotation.x=-pitch*.4;
+
+wings.forEach(w=>{
+w.wing.rotation.x=
+Math.sin(t*8)*.6*w.side;
+});
+
+if(fire){
+fireTimer-=dt;
+if(fireTimer<=0){
+shootFire();
+fireTimer=.1;
+}
+}
+
+document.getElementById('speed').textContent=
+Math.round(speed*2);
+
+document.getElementById('height').textContent=
+Math.round(120+dragon.position.y*9);
+
+}
+
+// ALEV PARÇACIKLARI
+for(let i=flames.length-1;i>=0;i--){
+let f=flames[i];
+f.life-=dt;
+f.mesh.position.x+=20*dt;
+f.mesh.scale.setScalar(Math.max(.01,f.life));
+
+if(f.life<=0){
+dragon.remove(f.mesh);
+flames.splice(i,1);
+}
+}
+
+// TAKİP KAMERASI
+let target=new THREE.Vector3(
+dragon.position.x-23*Math.cos(yaw),
+dragon.position.y+9,
+dragon.position.z-23*Math.sin(yaw)
+);
+
+camera.position.lerp(target,.08);
+
+camera.lookAt(
+dragon.position.x+12*Math.cos(yaw),
+dragon.position.y+2,
+dragon.position.z+12*Math.sin(yaw)
+);
+
+renderer.render(scene,camera);
+}
+
+animate();
+
+addEventListener('resize',()=>{
+camera.aspect=innerWidth/innerHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(innerWidth,innerHeight);
+});
+</script>
 </body>
 </html>
